@@ -51,16 +51,15 @@ If no role is given, ask before acting. Never mix both roles in the same session
 
 Hard rules:
 - `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `main`, when the user starts a new cycle.
-- Never edit `AGENTS.md` unless asked. It lives on `main`.
-- Only the user creates, merges or deletes long-lived branches (`main`, `test-qa`, `develop`).
+- Never edit `AGENTS.md` unless asked.
+- Only the user creates, merges or deletes branches.
 
 ## Switching role (same worktree)
 
 Before changing role or branch:
 1. `git status` must be clean. Commit or stash first, ask the user if unsure.
 2. Create or checkout the branch of the new role from the right base (see table).
-3. Rebuild and reset: `./cli.exe -b` then `./cli.exe -r`. Containers may still run the code of the other branch.
-4. Confirm the current branch and role in your first message.
+3. Confirm the current branch and role in your first message.
 
 ## Role QA
 
@@ -79,7 +78,8 @@ We report bugs and write tests proving them (validation, then regression in the 
 
 Context: fix bugs in the app, starting from a failing test that acts as the specification.
 
-- Input required: a TC id or a failing test (Bruno, Playwright or .NET). Without it, ask.
+- Input required: a JIRA ticket id (IN-XXX), a SquashTM TC (Test Case) id or a failing test (Bruno, Playwright or .NET). Without it, ask.
+- You should report imemdiately if the bug report ticket is incomplete (the bare minimum is always: missing steps, missing expected result).
 - Workflow:
   1. Reproduce: `./cli.exe -r`, run the targeted test, confirm it fails.
   2. Fix the smallest possible scope in `Backend/` or `Frontend/`.
