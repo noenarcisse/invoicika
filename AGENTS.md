@@ -78,6 +78,11 @@ We report bugs and write tests proving them (validation, then regression in the 
 
 Context: fix bugs in the app, starting from a failing test that acts as the specification.
 
+To target the correct container, use the following environment variable :
+```
+COMPOSE_PROJECT_NAME=invoicika
+```
+
 - Input required: a JIRA ticket id (IN-XXX), a SquashTM TC (Test Case) id or a failing test (Bruno, Playwright or .NET). Without it, ask.
 - You should report imemdiately if the bug report ticket is incomplete (the bare minimum is always: missing steps, missing expected result).
 - Workflow:
