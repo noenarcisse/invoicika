@@ -161,6 +161,8 @@ namespace WebAPI.Services
 
         public async Task CreateCustomerInvoiceAsync(CustomerInvoiceDto dto)
         {
+            await ValidateInvoiceCalculationAsync(dto);
+
             InvoiceStatus invoiceStatus = dto.Status.HasValue ? (InvoiceStatus)dto.Status : InvoiceStatus.Draft;
 
             var invoice = new CustomerInvoice
@@ -227,6 +229,8 @@ namespace WebAPI.Services
 
             if (existingInvoice == null) return false;
 
+            await ValidateInvoiceCalculationAsync(updatedInvoice);
+
             existingInvoice.Customer_id = updatedInvoice.Customer_id;
             existingInvoice.User_id = updatedInvoice.User_id;
             existingInvoice.InvoiceDate = updatedInvoice.InvoiceDate;
@@ -280,6 +284,51 @@ namespace WebAPI.Services
             await _context.SaveChangesAsync();
             return true;
         }
+
+        private async Task ValidateInvoiceCalculationAsync(CustomerInvoiceDto dto)
+        {
+            if (dto == null) throw new ArgumentException("Invoice data is required.");
+
+            var vat = await _context.VATs.AsNoTracking()
+                .FirstOrDefaultAsync(v => v.VatId == dto.Vat_id)
+                ?? throw new ArgumentException("VAT not found.");
+
+            var lines = dto.CustomerInvoiceLines ?? new List<CustomerInvoiceLineDto>();
+            var groups = dto.CustomerInvoiceGroupLines ?? new List<CustomerInvoiceGroupLineDto>();
+
+            var linesSubTotal = lines.Sum(l => l.Quantity * l.Price);
+            var groupsSubTotal = groups.Sum(g =>
+                (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>())
+                .Sum(gi => gi.Quantity * gi.Price));
+            var expectedSubTotal = linesSubTotal + groupsSubTotal;
+            var expectedVat = Math.Round(expectedSubTotal * vat.Percentage / 100, 2);
+            var expectedTotal = expectedSubTotal + expectedVat;
+
+            foreach (var group in groups)
+            {
+                var groupItems = group.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>();
+                var groupSubTotal = groupItems.Sum(gi => gi.Quantity * gi.Price);
+                var groupVat = Math.Round(groupSubTotal * vat.Percentage / 100, 2);
+                var groupTotal = groupSubTotal + groupVat;
+
+                if (!AmountsMatch(group.SubTotalAmount, groupSubTotal))
+                    throw new ArgumentException($"Group line '{group.Title}' subtotal does not match its items.");
+                if (!AmountsMatch(group.VatAmount, groupVat))
+                    throw new ArgumentException($"Group line '{group.Title}' VAT amount is invalid.");
+                if (!AmountsMatch(group.TotalAmount, groupTotal))
+                    throw new ArgumentException($"Group line '{group.Title}' total amount is invalid.");
+            }
+
+            if (!AmountsMatch(dto.SubTotalAmount, expectedSubTotal))
+                throw new ArgumentException("SubTotalAmount does not match the invoice lines.");
+            if (!AmountsMatch(dto.VatAmount, expectedVat))
+                throw new ArgumentException("VatAmount does not match the invoice VAT rate.");
+            if (!AmountsMatch(dto.TotalAmount, expectedTotal))
+                throw new ArgumentException("TotalAmount does not match SubTotalAmount and VatAmount.");
+        }
+
+        private static bool AmountsMatch(decimal actual, decimal expected) =>
+            Math.Abs(actual - expected) <= 0.01m;
 
         public async Task DeleteCustomerInvoiceAsync(Guid id)
         {

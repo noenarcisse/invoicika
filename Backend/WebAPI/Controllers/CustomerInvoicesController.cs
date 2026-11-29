@@ -47,8 +47,15 @@ namespace WebAPI.Controllers
         [HttpPost]
         public async Task<ActionResult> CreateCustomerInvoice([FromBody] CustomerInvoiceDto dto)
         {
-            await _service.CreateCustomerInvoiceAsync(dto);
-            return CreatedAtAction(nameof(GetCustomerInvoice), new { id = dto.CustomerInvoiceId }, dto);
+            try
+            {
+                await _service.CreateCustomerInvoiceAsync(dto);
+                return CreatedAtAction(nameof(GetCustomerInvoice), new { id = dto.CustomerInvoiceId }, dto);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         // PUT: api/CustomerInvoice/{id}
@@ -71,13 +78,20 @@ namespace WebAPI.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateInvoice(Guid id, [FromBody] CustomerInvoiceDto updatedInvoice)
         {
-            var updated = await _service.UpdateCustomerInvoiceAsync(id, updatedInvoice);
-            if (!updated)
+            try
             {
-                return NotFound();
-            }
+                var updated = await _service.UpdateCustomerInvoiceAsync(id, updatedInvoice);
+                if (!updated)
+                {
+                    return NotFound();
+                }
 
-            return NoContent();
+                return NoContent();
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpDelete("{id}")]
