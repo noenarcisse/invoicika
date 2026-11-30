@@ -87,7 +87,7 @@ func main() {
 			os.Exit(1)
 		}
 		console.Printcln(console.GREEN, "\nDB emptied entirely, DONE!")
-		err = testcli.ApplyBackupFile2(dblogs, "Backup_invoicika_003.sql")
+		err = testcli.ApplyBackupFile2(dblogs, "Backup_invoicika_004.sql")
 		if err != nil {
 			console.Printcln(console.RED, "Backup err:"+err.Error())
 			os.Exit(1)
@@ -109,7 +109,7 @@ func main() {
 			os.Exit(1)
 		}
 		console.Printcln(console.GREEN, "\nDB emptied entirely, DONE!")
-		err = testcli.ApplyBackupFile2(dblogs, "Backup_invoicika_003.sql")
+		err = testcli.ApplyBackupFile2(dblogs, "Backup_invoicika_004.sql")
 		if err != nil {
 			console.Printcln(console.RED, "Backup err:"+err.Error())
 			os.Exit(1)
