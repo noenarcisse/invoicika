@@ -58,7 +58,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
             EmailAddress = "test@test.test",
             PasswordHash = "a",
             CreationDate = DateTime.UtcNow,
-            Role = new Role { RoleName = $"TestRole_{Guid.NewGuid()}" }
+            RoleRank = RoleRank.Employee
         });
 
         ctx.Items.Add(new Item
@@ -104,7 +104,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
             EmailAddress = "test@test.test",
             PasswordHash = "a",
             CreationDate = DateTime.UtcNow,
-            Role = new Role { RoleName = $"TestRole_{Guid.NewGuid()}" }
+            RoleRank = RoleRank.Employee
         });
 
         ctx.Items.Add(new Item
@@ -150,7 +150,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
             EmailAddress = "test@test.test",
             PasswordHash = "a",
             CreationDate = DateTime.UtcNow,
-            Role = new Role { RoleName = $"TestRole_{Guid.NewGuid()}" }
+            RoleRank = RoleRank.Employee
         });
 
         ctx.Items.Add(new Item
