@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test(`IN-27 : Un employé ne doit pas atteindre la page settings/users en acces direct.`, async ({ page }) => {
+test(`IN-27 : Un employé ne doit pas atteindre la page settings/users en acces direct.`, {
+    tag: ["@bugs", "@jira-IN-27"],
+}, async ({ page }) => {
     const to = 1_000;
     await page.goto("/users/all");
     //redirection ?
