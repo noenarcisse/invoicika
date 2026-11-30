@@ -1,0 +1,14 @@
+info:
+  name: TC_ACC06_009_Unauth
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    API test with no auth
+
+    Should return 401 on endpoints, except for the sign in one.
+  type: text/markdown

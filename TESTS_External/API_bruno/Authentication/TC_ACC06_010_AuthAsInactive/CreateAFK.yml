@@ -1,0 +1,24 @@
+info:
+  name: CreateAFK
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/signup"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "AFK",
+        "emailAddress": "afk@gouv.be",
+        "password": "zzz"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

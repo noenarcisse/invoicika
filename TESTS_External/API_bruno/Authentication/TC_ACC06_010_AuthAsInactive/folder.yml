@@ -1,0 +1,18 @@
+info:
+  name: TC_ACC06_010_AuthAsInactive
+  type: folder
+  seq: 2
+
+request:
+  auth:
+    type: bearer
+    token: "{{jwt}}"
+
+docs:
+  content: |-
+    API test with an inactive account (banned or recently registered and not validated yet by an admin)
+
+    Should return 401 on endpoints, except for the sign in one.
+
+    Shouldn't be allowed to login yet.
+  type: text/markdown

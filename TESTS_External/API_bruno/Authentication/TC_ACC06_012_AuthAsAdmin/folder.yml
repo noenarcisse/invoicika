@@ -1,0 +1,16 @@
+info:
+  name: TC_ACC06_012_AuthAsAdmin
+  type: folder
+  seq: 4
+
+request:
+  auth:
+    type: bearer
+    token: "{{jwt}}"
+
+docs:
+  content: |-
+    API test with no auth
+
+    Should return 401 on endpoints, except for the sign in one.
+  type: text/markdown
