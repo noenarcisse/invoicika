@@ -21,20 +21,19 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
             Username = username,
             EmailAddress = "smitty@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         });
 
         await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         await using var ctx2 = db.CreateContext();
         var c = ctx2.Users
-            .Include(u => u.Role)
             .FirstOrDefault(c => c.Username == username);
 
         c.ShouldNotBeNull();
         c.UserId.ShouldBe(id);
         c.Username.ShouldBe(username);
-        c.Role.RoleName.ShouldBe("Admin");
+        c.RoleRank.ShouldBe(RoleRank.Admin);
 
     }
 
@@ -98,12 +97,6 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
 
         Guid roleid = Guid.NewGuid();
 
-        ctx.Roles.Add(new Role
-        {
-            RoleName = $"TestRole_{roleid}",
-            RoleId = roleid,
-            CreationDate = DateTime.UtcNow
-        });
         await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         await using var ctx2 = db.CreateContext();
@@ -113,9 +106,9 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
         var e = await Should.ThrowAsync<PostgresException>(async () =>
             await ctx2.Database.ExecuteSqlInterpolatedAsync($@"
             INSERT INTO ""Users""
-                (""UserId"", ""Username"", ""EmailAddress"", ""PasswordHash"", ""Role_id"", ""CreationDate"", ""UpdateDate"")
+                (""UserId"", ""Username"", ""EmailAddress"", ""PasswordHash"", ""RoleRank"", ""CreationDate"", ""UpdateDate"")
             VALUES
-                ({Guid.NewGuid()}, NULL, {username + "@test.com"}, {"hash"}, {roleid}, {DateTime.UtcNow}, {DateTime.UtcNow})",
+                ({Guid.NewGuid()}, NULL, {username + "@test.com"}, {"hash"}, {RoleRank.Employee}, {DateTime.UtcNow}, {DateTime.UtcNow})",
                 TestContext.Current.CancellationToken),
             "La base a accepté un user avec Username NULL : la colonne est nullable");
 
@@ -136,14 +129,14 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
             Username = username,
             EmailAddress = "smitty@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         });
         ctx.Users.Add(new User()
         {
             Username = username,
             EmailAddress = "smitty@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         });
 
 
@@ -172,14 +165,14 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
             Username = "Smitty1",
             EmailAddress = "smitty@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         });
         ctx.Users.Add(new User()
         {
             Username = "Smitty2",
             EmailAddress = "smitty@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         });
 
 
@@ -211,7 +204,7 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
             Username = "Smitty1",
             EmailAddress = "smitty1@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         };
 
         ctx.Users.Add(u1);
@@ -224,7 +217,7 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
             Username = "Smitty2",
             EmailAddress = "smitty2@test.com",
             PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
-            Role = new Role { RoleName = "Admin" }
+            RoleRank = RoleRank.Admin
         };
 
 

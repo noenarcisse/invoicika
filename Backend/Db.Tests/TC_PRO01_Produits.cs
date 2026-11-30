@@ -215,7 +215,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
                 EmailAddress = $"{Guid.NewGuid()}@test.com",
                 PasswordHash = "a",
                 CreationDate = DateTime.UtcNow,
-                Role = new Role { RoleName = $"TestRole_{Guid.NewGuid()}" }
+                RoleRank = RoleRank.Employee
             }
         };
 

@@ -25,13 +25,13 @@ public class TC_DB01_006_SuppressionItem(PostgresFixture db)
 
         await using (var ctx = db.CreateContext())
         {
-            var role = new Role { RoleName = $"Role_{Guid.NewGuid()}" };
             var user = new User
             {
                 Username = $"user_{Guid.NewGuid()}",
                 EmailAddress = $"{Guid.NewGuid()}@test.com",
                 PasswordHash = "hash",
-                Role = role
+                RoleRank = RoleRank.Employee
+
             };
             var customer = new Customer
             {

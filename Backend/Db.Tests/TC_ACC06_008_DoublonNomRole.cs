@@ -12,15 +12,15 @@ namespace Db.Tests;
 [Collection("db")]
 public class TC_ACC06_008_DoublonNomRole(PostgresFixture db)
 {
-    [Fact]
+    [Fact(Skip = "Old test for the Role table, this table has been removed entirely")]
     public async Task TC_ACC06_008_AjoutRole_DoublonNom_Rejete()
     {
         await using var ctx = db.CreateContext();
 
         string roleName = $"Role_{Guid.NewGuid()}";
 
-        ctx.Roles.Add(new Role { RoleName = roleName });
-        ctx.Roles.Add(new Role { RoleName = roleName });
+        // ctx.Roles.Add(new Role { RoleName = roleName });
+        // ctx.Roles.Add(new Role { RoleName = roleName });
 
         var e = await Should.ThrowAsync<DbUpdateException>(
         async () =>
@@ -37,13 +37,13 @@ public class TC_ACC06_008_DoublonNomRole(PostgresFixture db)
             );
     }
 
-    [Fact]
+    [Fact(Skip = "Old test for the Role table, this table has been removed entirely")]
     public async Task TC_ACC06_008_AjoutRole_DoublonNom_CasseDifferente_Rejete()
     {
         await using var ctx = db.CreateContext();
 
-        ctx.Roles.Add(new Role { RoleName = "Admin" });
-        ctx.Roles.Add(new Role { RoleName = "admin" });
+        // ctx.Roles.Add(new Role { RoleName = "Admin" });
+        // ctx.Roles.Add(new Role { RoleName = "admin" });
 
         var e = await Should.ThrowAsync<DbUpdateException>(
         async () =>

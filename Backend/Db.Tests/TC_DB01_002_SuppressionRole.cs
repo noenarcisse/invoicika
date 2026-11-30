@@ -10,17 +10,21 @@ namespace Db.Tests;
 [Collection("db")]
 public class TC_DB01_002_SuppressionRole(PostgresFixture db)
 {
+    /// <summary>
+    /// Unused, deactivated for now
+    /// </summary>
+    /// <returns></returns>
     private async Task<(Guid RoleId, Guid UserId, Guid ItemId)> SeedRoleUserItemAsync()
     {
         await using var ctx = db.CreateContext();
 
-        var role = new Role { RoleName = $"Role_{Guid.NewGuid()}" };
+        //var role = new Role { RoleName = $"Role_{Guid.NewGuid()}" };
         var user = new User
         {
             Username = $"user_{Guid.NewGuid()}",
             EmailAddress = $"{Guid.NewGuid()}@test.com",
             PasswordHash = "hash",
-            Role = role
+            // Role = role
         };
         var item = new Item
         {
@@ -34,10 +38,11 @@ public class TC_DB01_002_SuppressionRole(PostgresFixture db)
         ctx.Items.Add(item);
         await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
 
-        return (role.RoleId, user.UserId, item.ItemId);
+        // return (role.RoleId, user.UserId, item.ItemId);
+        return (Guid.NewGuid(), user.UserId, item.ItemId);
     }
 
-    [Fact]
+    [Fact(Skip = "Test de cascade sur la table Role, celle-ci n'existe plus")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_002_SuppressionRole_UserSupprime_Bug()
@@ -46,9 +51,9 @@ public class TC_DB01_002_SuppressionRole(PostgresFixture db)
 
         await using (var ctx = db.CreateContext())
         {
-            var role = await ctx.Roles.FindAsync([roleId], TestContext.Current.CancellationToken);
-            role.ShouldNotBeNull();
-            ctx.Roles.Remove(role);
+            // var role = await ctx.Roles.FindAsync([roleId], TestContext.Current.CancellationToken);
+            // role.ShouldNotBeNull();
+            // ctx.Roles.Remove(role);
 
 
             var ex = await Should.ThrowAsync<DbUpdateException>(async () =>
@@ -93,7 +98,7 @@ public class TC_DB01_002_SuppressionRole(PostgresFixture db)
         );
     }
 
-    [Fact]
+    [Fact(Skip = "Test de cascade sur la table Role, celle-ci n'existe plus")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_002_SuppressionRole_ItemSupprime_Bug()
@@ -102,9 +107,9 @@ public class TC_DB01_002_SuppressionRole(PostgresFixture db)
 
         await using (var ctx = db.CreateContext())
         {
-            var role = await ctx.Roles.FindAsync([roleId], TestContext.Current.CancellationToken);
-            role.ShouldNotBeNull();
-            ctx.Roles.Remove(role);
+            // var role = await ctx.Roles.FindAsync([roleId], TestContext.Current.CancellationToken);
+            // role.ShouldNotBeNull();
+            // ctx.Roles.Remove(role);
 
             var ex = await Should.ThrowAsync<DbUpdateException>(async () =>
                 await ctx.SaveChangesAsync(TestContext.Current.CancellationToken));

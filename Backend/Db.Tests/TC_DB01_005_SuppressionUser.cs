@@ -86,7 +86,7 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
                 Username = $"user_{Guid.NewGuid()}",
                 EmailAddress = $"{Guid.NewGuid()}@test.com",
                 PasswordHash = "hash",
-                Role = new Role { RoleName = $"Role_{Guid.NewGuid()}" }
+                RoleRank = RoleRank.Employee
             };
             var customer = new Customer { Name = $"Customer_{Guid.NewGuid()}" };
             var vat = new VAT { Percentage = 20.00m };
@@ -140,7 +140,7 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
             Username = $"user_{Guid.NewGuid()}",
             EmailAddress = $"{Guid.NewGuid()}@test.com",
             PasswordHash = "hash",
-            Role = new Role { RoleName = $"Role_{Guid.NewGuid()}" }
+            RoleRank = RoleRank.Employee
         };
         var item = new Item
         {
