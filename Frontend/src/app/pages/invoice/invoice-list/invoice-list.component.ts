@@ -44,7 +44,6 @@ export class InvoiceListComponent implements OnInit {
   loadUsers() {
     this.invoiceService.getUsers().subscribe((data: any) => {
       this.usersList = data;
-      console.log(this.usersList);
     });
   }
 
