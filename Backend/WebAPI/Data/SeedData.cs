@@ -17,25 +17,8 @@ namespace WebAPI.Data
 
             try
             {
-                if (!context.Roles.Any())
+                if (!context.Users.Any())
                 {
-                    var adminRole = new Role
-                    {
-                        RoleId = Guid.NewGuid(),
-                        RoleName = "Admin",
-                        CreationDate = DateTime.UtcNow
-                    };
-
-                    var employeeRole = new Role
-                    {
-                        RoleId = Guid.NewGuid(),
-                        RoleName = "Employee",
-                        CreationDate = DateTime.UtcNow
-                    };
-
-                    context.Roles.AddRange(adminRole, employeeRole);
-                    logger.LogInformation("Roles added to the database.");
-
                     var users = new List<User>
                     {
                         new User
@@ -44,7 +27,7 @@ namespace WebAPI.Data
                             EmailAddress = "admin1@example.com",
                             PasswordHash = HashPassword("admin1"),
                             PhotoUrl = "/uploads/admin1.png",
-                            Role_id = adminRole.RoleId,
+                            RoleRank = RoleRank.Admin,
                             CreationDate = DateTime.UtcNow
                         },
                         new User
@@ -53,7 +36,7 @@ namespace WebAPI.Data
                             EmailAddress = "admin2@example.com",
                             PasswordHash = HashPassword("admin2"),
                             PhotoUrl = "/uploads/admin2.png",
-                            Role_id = adminRole.RoleId,
+                            RoleRank = RoleRank.Admin,
                             CreationDate = DateTime.UtcNow
                         },
                         new User
@@ -62,7 +45,7 @@ namespace WebAPI.Data
                             EmailAddress = "employee1@example.com",
                             PasswordHash = HashPassword("employee1"),
                             PhotoUrl = "/uploads/employee1.jpg",
-                            Role_id = employeeRole.RoleId,
+                            RoleRank = RoleRank.Employee,
                             CreationDate = DateTime.UtcNow
                         },
                         new User
@@ -70,7 +53,7 @@ namespace WebAPI.Data
                             Username = "employee2",
                             EmailAddress = "employee2@example.com",
                             PasswordHash = HashPassword("employee2"),
-                            Role_id = employeeRole.RoleId,
+                            RoleRank = RoleRank.Employee,
                             CreationDate = DateTime.UtcNow
                         }
                     };
@@ -266,7 +249,7 @@ namespace WebAPI.Data
                 }
                 else
                 {
-                    logger.LogInformation("Roles already exist, skipping role seeding.");
+                    logger.LogInformation("Users already exist, skipping seeding.");
                 }
             }
             catch (Exception ex)

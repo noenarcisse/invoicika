@@ -20,7 +20,6 @@ namespace WebAPI.Services
     {
         private readonly InvoicikaDbContext _context;
         private readonly IConfiguration _configuration;
-        private readonly string _employeeRoleName = "Employee";
 
         public AuthService(InvoicikaDbContext context, IConfiguration configuration)
         {
@@ -37,20 +36,12 @@ namespace WebAPI.Services
                 throw new ArgumentException("Username already exists.");
             }
 
-            var role = await _context.Roles
-                .FirstOrDefaultAsync(r => r.RoleName == _employeeRoleName);
-
-            if (role == null)
-            {
-                throw new InvalidOperationException("Role 'Employee' not found.");
-            }
-
             var newUser = new User
             {
                 Username = signupDto.Username,
                 EmailAddress = signupDto.EmailAddress,
                 PasswordHash = HashPassword(signupDto.Password),
-                Role_id = role.RoleId,
+                RoleRank = RoleRank.Unactive,
                 CreationDate = DateTime.UtcNow
             };
 
@@ -63,17 +54,11 @@ namespace WebAPI.Services
         public async Task<string> LoginAsync(LoginDto loginDto)
         {
             var user = await _context.Users
-                .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.Username == loginDto.Username && u.PasswordHash == HashPassword(loginDto.Password));
 
             if (user == null)
             {
                 throw new ArgumentException("Invalid username or password.");
-            }
-
-            if (user.Role == null)
-            {
-                throw new InvalidOperationException("User role is not set.");
             }
 
             return GenerateJwtToken(user);
@@ -98,7 +83,7 @@ namespace WebAPI.Services
                 {
             new Claim(ClaimTypes.Name, user.Username),
             new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-            new Claim(ClaimTypes.Role, user.Role.RoleName)
+            new Claim(ClaimTypes.Role, user.RoleRank.ToString())
         }),
                 Expires = DateTime.UtcNow.AddDays(Convert.ToDouble(_configuration["Jwt:ExpireDays"])),
                 Issuer = _configuration["Jwt:Issuer"],

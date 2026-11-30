@@ -52,7 +52,7 @@
       <th nzColumnKey="username" nzShowSort>Username</th>
       <th nzColumnKey="emailAddress" nzShowSort>Email</th>
       <th nzColumnKey="photoUrl">Photo</th>
-      <th nzColumnKey="roleName">Role</th>
+      <th nzColumnKey="roleRank">Role</th>
       <th nzColumnKey="actions">Actions</th>
     </tr>
   </thead>
@@ -69,7 +69,7 @@
           />
         </ng-container>
       </td>
-      <td>{{ user.roleName }}</td>
+      <td>{{ roleRankLabels[user.roleRank] }}</td>
       <td>
         <a [routerLink]="['/users/edit', user.userId]">
           <span

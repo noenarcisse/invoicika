@@ -7,7 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { UserService } from 'src/app/services/user.service';
-import { RoleService } from 'src/app/services/role.service';
+import { ROLE_RANK_OPTIONS } from 'src/app/models/role-rank';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { environment } from 'src/environments/environment';
 
@@ -19,7 +19,7 @@ import { environment } from 'src/environments/environment';
 export class UserEditComponent implements OnInit {
   editUserForm: FormGroup;
   userId!: string;
-  roles: any[] = [];
+  roleOptions = ROLE_RANK_OPTIONS;
   selectedFile: File | null = null;
   selectedFilePreview: File | null = null;
   photoUrl: string | null = null;
@@ -28,7 +28,6 @@ export class UserEditComponent implements OnInit {
   constructor(
     private fb: NonNullableFormBuilder,
     private userService: UserService,
-    private roleService: RoleService,
     private router: Router,
     private route: ActivatedRoute,
     private message: NzMessageService
@@ -39,7 +38,7 @@ export class UserEditComponent implements OnInit {
         Validators.required,
         Validators.email,
       ]),
-      role_id: new FormControl<string | null>(null, [Validators.required]),
+      roleRank: new FormControl<number | null>(null, [Validators.required]),
       photoUrl: new FormControl<string | null>(null),
       passwordHash: new FormControl<string | null>(null),
     });
@@ -48,21 +47,7 @@ export class UserEditComponent implements OnInit {
 
   ngOnInit(): void {
     this.userId = this.route.snapshot.paramMap.get('userId')!;
-    this.loadRoles();
     this.loadUser();
-  }
-
-  loadRoles(): void {
-    this.roleService.getRoles().subscribe(
-      (roles) => {
-        this.roles = roles;
-        this.loadUser(); // Fetch user details after roles are loaded
-      },
-      (error) => {
-        console.error('Error fetching roles', error);
-        this.loading = false; // Set loading to false on error
-      }
-    );
   }
 
   loadUser(): void {
@@ -71,7 +56,7 @@ export class UserEditComponent implements OnInit {
         this.editUserForm.patchValue({
           username: user.username,
           emailAddress: user.emailAddress,
-          role_id: user.role_id,
+          roleRank: user.roleRank,
           photoUrl: user.photoUrl,
         });
         this.photoUrl = user.photoUrl; // Display existing photo

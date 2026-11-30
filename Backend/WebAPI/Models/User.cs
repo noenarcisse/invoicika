@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
 namespace WebAPI.Models
@@ -23,12 +22,7 @@ namespace WebAPI.Models
         [Required]
         public string PasswordHash { get; set; } 
 
-        [Required]
-        public Guid Role_id { get; set; }
-
-        [ForeignKey(nameof(Role_id))]
-        [JsonIgnore]
-        public virtual Role Role { get; set; }
+        public RoleRank RoleRank { get; set; }
 
         [Required]
         public DateTime CreationDate { get; set; } = DateTime.UtcNow;

@@ -105,8 +105,7 @@ namespace WebAPI.Controllers
                 EmailAddress = user.EmailAddress,
                 PhotoUrl = user.PhotoUrl,
                 PasswordHash = user.PasswordHash,
-                Role_id = user.Role_id,
-                RoleName = user.Role?.RoleName,
+                RoleRank = user.RoleRank,
                 CreationDate = user.CreationDate,
                 UpdateDate = user.UpdateDate
             };
@@ -122,7 +121,7 @@ namespace WebAPI.Controllers
                 EmailAddress = userDto.EmailAddress,
                 PhotoUrl = userDto.PhotoUrl,
                 PasswordHash = userDto.PasswordHash,  // Make sure to handle password securely
-                Role_id = userDto.Role_id,
+                RoleRank = userDto.RoleRank,
                 CreationDate = userDto.CreationDate ?? DateTime.UtcNow,
                 UpdateDate = userDto.UpdateDate
             };

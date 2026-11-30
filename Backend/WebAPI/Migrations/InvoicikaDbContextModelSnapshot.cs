@@ -277,28 +277,6 @@ namespace WebAPI.Migrations
                     b.ToTable("ItemGroupItems");
                 });
 
-            modelBuilder.Entity("WebAPI.Models.Role", b =>
-                {
-                    b.Property<Guid>("RoleId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreationDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("RoleName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<DateTime?>("UpdateDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("RoleId");
-
-                    b.ToTable("Roles");
-                });
-
             modelBuilder.Entity("WebAPI.Models.User", b =>
                 {
                     b.Property<Guid>("UserId")
@@ -321,8 +299,8 @@ namespace WebAPI.Migrations
                         .HasMaxLength(2048)
                         .HasColumnType("character varying(2048)");
 
-                    b.Property<Guid>("Role_id")
-                        .HasColumnType("uuid");
+                    b.Property<int>("RoleRank")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("UpdateDate")
                         .HasColumnType("timestamp with time zone");
@@ -333,8 +311,6 @@ namespace WebAPI.Migrations
                         .HasColumnType("character varying(256)");
 
                     b.HasKey("UserId");
-
-                    b.HasIndex("Role_id");
 
                     b.ToTable("Users");
                 });
@@ -473,17 +449,6 @@ namespace WebAPI.Migrations
                     b.Navigation("ItemGroup");
                 });
 
-            modelBuilder.Entity("WebAPI.Models.User", b =>
-                {
-                    b.HasOne("WebAPI.Models.Role", "Role")
-                        .WithMany("Users")
-                        .HasForeignKey("Role_id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Role");
-                });
-
             modelBuilder.Entity("CustomerInvoice", b =>
                 {
                     b.Navigation("CustomerInvoiceGroupLines");
@@ -509,11 +474,6 @@ namespace WebAPI.Migrations
             modelBuilder.Entity("WebAPI.Models.ItemGroup", b =>
                 {
                     b.Navigation("ItemGroupItems");
-                });
-
-            modelBuilder.Entity("WebAPI.Models.Role", b =>
-                {
-                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("WebAPI.Models.User", b =>

@@ -51,11 +51,11 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>Role</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback [nzErrorTip]="roleErrorTpl">
-        <nz-select formControlName="role_id" nzPlaceHolder="Select role">
+        <nz-select formControlName="roleRank" nzPlaceHolder="Select role">
           <nz-option
-            *ngFor="let role of roles"
-            [nzValue]="role.roleId"
-            [nzLabel]="role.roleName"
+            *ngFor="let option of roleOptions"
+            [nzValue]="option.value"
+            [nzLabel]="option.label"
           ></nz-option>
         </nz-select>
         <ng-template #roleErrorTpl let-control>

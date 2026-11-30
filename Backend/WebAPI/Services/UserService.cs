@@ -25,19 +25,16 @@ namespace WebAPI.Services
             _context = context;
         }
 
-        // Fetch all users including their roles
+        // Fetch all users
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            return await _context.Users
-                .Include(u => u.Role)
-                .ToListAsync();
+            return await _context.Users.ToListAsync();
         }
 
-        // Get a user by their ID including their role
+        // Get a user by their ID
         public async Task<User> GetUserByIdAsync(Guid id)
         {
             return await _context.Users
-                .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.UserId == id);
         }
 
@@ -57,7 +54,6 @@ namespace WebAPI.Services
         public async Task UpdateUserAsync(Guid id, UserDto userDto)
         {
             var user = await _context.Users
-                .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.UserId == id);
 
             if (user == null)
@@ -74,7 +70,7 @@ namespace WebAPI.Services
             user.Username = userDto.Username;
             user.EmailAddress = userDto.EmailAddress;
             user.PhotoUrl = userDto.PhotoUrl;
-            user.Role_id = userDto.Role_id;
+            user.RoleRank = userDto.RoleRank;
             user.UpdateDate = DateTime.UtcNow;
 
             // Update PasswordHash only if provided

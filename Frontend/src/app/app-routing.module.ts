@@ -49,12 +49,6 @@ const routes: Routes = [
       import('./pages/user/user.module').then((m) => m.UserModule),
   },
   {
-    path: 'roles',
-    canActivate: [AuthGuard],
-    loadChildren: () =>
-      import('./pages/roles/roles.module').then((m) => m.RolesModule),
-  },
-  {
     path: 'login',
     loadChildren: () =>
       import('./pages/login/login.module').then((m) => m.LoginModule),
