@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from 'src/app/services/user.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { Router } from '@angular/router';
-import { ROLE_RANK_LABELS } from 'src/app/models/role-rank';
+import { ROLE_RANK_LABELS, RoleRank } from 'src/app/models/role-rank';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { environment } from 'src/environments/environment';
 
@@ -18,7 +18,9 @@ export class UserListComponent implements OnInit {
   pageIndex = 1;
   total = 0;
   basePath: string;
-  roleRankLabels = ROLE_RANK_LABELS;
+  roleRankLabel(rank: number): string {
+    return ROLE_RANK_LABELS[rank as RoleRank] ?? String(rank);
+  }
 
 
   constructor(

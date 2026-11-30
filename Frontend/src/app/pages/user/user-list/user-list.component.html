@@ -69,7 +69,7 @@
           />
         </ng-container>
       </td>
-      <td>{{ roleRankLabels[user.roleRank] }}</td>
+      <td>{{ roleRankLabel(user.roleRank) }}</td>
       <td>
         <a [routerLink]="['/users/edit', user.userId]">
           <span
