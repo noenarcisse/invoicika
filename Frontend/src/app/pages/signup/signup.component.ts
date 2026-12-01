@@ -9,6 +9,8 @@ import {
 } from '@angular/forms';
 
 import { NzFormTooltipIcon } from 'ng-zorro-antd/form';
+import { Store } from '@ngxs/store';
+import { AuthActions } from '@states/auth';
 
 @Component({
   selector: 'app-signup',
@@ -31,7 +33,8 @@ export class SignupComponent {
 
   submitForm(): void {
     if (this.validateForm.valid) {
-      console.log('submit', this.validateForm.value);
+      const {username, email, password} = this.validateForm.value;
+      this.store.dispatch(new AuthActions.Signup({username, emailAddress: email, password}));
     } else {
       Object.values(this.validateForm.controls).forEach(control => {
         if (control.invalid) {
@@ -60,7 +63,7 @@ export class SignupComponent {
     e.preventDefault();
   }
 
-  constructor(private fb: NonNullableFormBuilder) {
+  constructor(private fb: NonNullableFormBuilder, private store: Store) {
     this.validateForm = this.fb.group({
       username: ['', [Validators.required]],
       email: ['', [Validators.email, Validators.required]],

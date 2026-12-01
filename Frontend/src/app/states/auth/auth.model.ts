@@ -9,6 +9,12 @@ export interface ILoginRequest {
   password: string;
 }
 
+export interface ISignupRequest {
+  username: string;
+  emailAddress: string;
+  password: string;
+}
+
 export interface AuthCurrenUser {
   username: string | null;
   userId: string | null;

@@ -98,6 +98,27 @@ export class AuthState implements NgxsOnInit {
     )
   }
 
+  @Action(AuthActions.Signup)
+  onSignup(ctx: StateContext<IAuthStateModel>, action: AuthActions.Signup) {
+    const {username, emailAddress, password} = action.request;
+    return ctx.dispatch(new AuthActions.Working()).pipe(
+      mergeMap(() => this.authService.signup(username, emailAddress, password)),
+      tap(() => {
+        this.message.success('Account created successfully.');
+        ctx.dispatch([
+          new Navigate(['/login']),
+          new AuthActions.Done()
+        ]);
+      }),
+      catchError((err) => {
+        const backendMessage = typeof err.error === 'string' ? err.error : err.error?.message || err.error?.error;
+        this.message.error(backendMessage || 'An unexpected error occurred. Please try again.');
+        ctx.dispatch(new AuthActions.Done());
+        return EMPTY;
+      })
+    )
+  }
+
   @Action(AuthActions.SetCurrenUser)
   onSetCurrentUser(ctx: StateContext<IAuthStateModel>, action: AuthActions.SetCurrenUser) {
     const userInfo = this.authService.getUserInfo();
