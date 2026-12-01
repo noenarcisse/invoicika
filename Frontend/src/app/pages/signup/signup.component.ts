@@ -33,7 +33,7 @@ export class SignupComponent {
 
   submitForm(): void {
     if (this.validateForm.valid) {
-      const {username, email, password} = this.validateForm.value;
+      const {username, email, password} = this.validateForm.getRawValue();
       this.store.dispatch(new AuthActions.Signup({username, emailAddress: email, password}));
     } else {
       Object.values(this.validateForm.controls).forEach(control => {
