@@ -5,22 +5,34 @@ info:
 
 http:
   method: POST
-  url: http://localhost:5000/api/Auth/signup
+  url: "{{apiUrl}}Auth/signup"
   body:
     type: json
-    data: |-
-      {
-        "username": "Smitty",
-        "emailAddress": "smitty@werbenjagermanjansen",
-        "password": "numero1"
-      }
+    data: ""
   auth: inherit
 
 runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const { v4: uuidv4 } = require('uuid');
+
+        const shortUuid = uuidv4().slice(0,8)
+        const name = `Smitty_${shortUuid}`
+        const email = `smitty_${shortUuid}werbenjagermanjansen`
+        const smitty = {
+          "username": name,
+          "emailAddress": email,
+          "password": "nummero1"
+        }
+
+        bru.setVar("smitty",smitty)
+        req.setBody(smitty)
+    - type: after-response
+      code: |-
+        if(res.status == 201)
+          bru.setVar("smittyId", res.body.userId)
   assertions:
-    - expression: res.status
-      operator: neq
-      value: "201"
     - expression: res.status
       operator: eq
       value: "400"
