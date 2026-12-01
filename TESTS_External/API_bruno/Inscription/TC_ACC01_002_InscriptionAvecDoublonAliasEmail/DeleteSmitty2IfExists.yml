@@ -1,12 +1,14 @@
 info:
-  name: DeleteJeanIfExist
+  name: DeleteSmitty2IfExists
   type: http
-  seq: 2
+  seq: 5
 
 http:
   method: DELETE
-  url: http://localhost:5000/api/Users/{{jean1Id}}
-  auth: inherit
+  url: "{{apiUrl}}Users/{{smitty2Id}}"
+  auth:
+    type: bearer
+    token: "{{jwt}}"
 
 settings:
   encodeUrl: true

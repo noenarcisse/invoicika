@@ -1,0 +1,35 @@
+info:
+  name: SignUp_smittyEmaildouble
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/signup"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const smitty = bru.getVar("smitty")
+        smitty.username = "smitty2"
+        req.setBody(smitty)
+    - type: after-response
+      code: |-
+        if(res.status == 201)
+          bru.setVar("smitty2Id", res.body.userId)
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

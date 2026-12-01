@@ -1,26 +1,26 @@
 info:
-  name: SignUp
+  name: SignUp_smittyBodydouble
   type: http
-  seq: 3
+  seq: 2
 
 http:
   method: POST
-  url: http://localhost:5000/api/Auth/signup
+  url: "{{apiUrl}}Auth/signup"
   body:
     type: json
-    data: |-
-      {
-        "username": "u",
-        "emailAddress": "u@u.com",
-        "password": "mot de passe F_ort"
-      }
+    data: ""
   auth: inherit
 
 runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const smitty = bru.getVar("smitty")
+        req.setBody(smitty)
   assertions:
     - expression: res.status
       operator: eq
-      value: "201"
+      value: "409"
 
 settings:
   encodeUrl: true

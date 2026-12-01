@@ -28,10 +28,6 @@ runtime:
 
         bru.setVar("smitty",smitty)
         req.setBody(smitty)
-    - type: after-response
-      code: |-
-        if(res.status == 201)
-          bru.setVar("smittyId", res.body.userId)
   assertions:
     - expression: res.status
       operator: eq

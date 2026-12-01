@@ -1,0 +1,38 @@
+info:
+  name: SignUp_smittyEmailAlias
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/signup"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const smitty = bru.getVar("smitty")
+
+        const email = `${smitty.username}+unAliasQuiPasseInapercu@werbenjagermanjansen.com`
+        smitty.username = "smitty2"
+
+        req.setBody(smitty)
+    - type: after-response
+      code: |-
+        if(res.status == 201)
+          bru.setVar("smitty2Id", res.body.userId)
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

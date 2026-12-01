@@ -1,12 +1,14 @@
 info:
-  name: DeleteUIfExists
+  name: DeleteWhitespaceManIfExists
   type: http
-  seq: 2
+  seq: 4
 
 http:
   method: DELETE
-  url: http://localhost:5000/api/Users/{{uId}}
-  auth: inherit
+  url: "{{apiUrl}}Users/{{whitespaceManId}}"
+  auth:
+    type: bearer
+    token: "{{jwt}}"
 
 settings:
   encodeUrl: true

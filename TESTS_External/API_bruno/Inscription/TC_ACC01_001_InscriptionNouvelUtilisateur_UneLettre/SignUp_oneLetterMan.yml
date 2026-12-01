@@ -1,0 +1,40 @@
+info:
+  name: SignUp_oneLetterMan
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/signup"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const oneLetterMan = {
+          "username": "u",
+          "emailAddress": "u@u.u",
+          "password": "u"
+        }
+
+        bru.setVar("oneLetterMan",oneLetterMan)
+        req.setBody(oneLetterMan)
+    - type: after-response
+      code: |-
+        if(res.status == 201)
+          bru.setVar("oneLetterManId", res.body.userId)
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
