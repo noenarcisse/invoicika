@@ -14,7 +14,7 @@
 }
 
 .signup-form {
-  width: 480px;
+  width: 360px;
 }
 
 .signup-form-margin {
@@ -23,10 +23,6 @@
 
 .signup-form-button {
   width: 100%;
-}
-
-.signup-agree {
-  margin-bottom: 16px;
 }
 
 @media (max-width: 992px) {
