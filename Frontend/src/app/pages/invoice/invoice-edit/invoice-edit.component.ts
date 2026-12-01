@@ -6,6 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import * as saveAs from 'file-saver';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { CustomerInvoiceService } from 'src/app/services/customerinvoice.service';
+import { roundAmount } from 'src/app/utils/rounding';
 
 @Component({
   selector: 'app-invoice-edit',
@@ -165,9 +166,9 @@ export class InvoiceEditComponent implements OnInit {
     this.totalAmount = this.subTotalAmount + this.vatAmount;
 
     this.validateForm.patchValue({
-      tax: this.vatAmount.toFixed(2),
-      total: this.totalAmount.toFixed(2),
-      subTotal: this.subTotalAmount.toFixed(2),
+      tax: roundAmount(this.vatAmount).toFixed(2),
+      total: roundAmount(this.totalAmount).toFixed(2),
+      subTotal: roundAmount(this.subTotalAmount).toFixed(2),
     });
   }
 

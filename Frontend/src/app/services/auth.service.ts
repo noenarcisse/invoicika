@@ -28,6 +28,10 @@ export class AuthService {
       );
   }
 
+  signup(username: string, emailAddress: string, password: string): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/signup`, { username, emailAddress, password });
+  }
+
   logout(): void {
     localStorage.removeItem('token');
     this.router.navigate(['/login']);

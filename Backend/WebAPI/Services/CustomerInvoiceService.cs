@@ -301,14 +301,14 @@ namespace WebAPI.Services
                 (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>())
                 .Sum(gi => gi.Quantity * gi.Price));
             var expectedSubTotal = linesSubTotal + groupsSubTotal;
-            var expectedVat = Math.Round(expectedSubTotal * vat.Percentage / 100, 2);
+            var expectedVat = Math.Round(expectedSubTotal * vat.Percentage / 100, 2, MidpointRounding.AwayFromZero);
             var expectedTotal = expectedSubTotal + expectedVat;
 
             foreach (var group in groups)
             {
                 var groupItems = group.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>();
                 var groupSubTotal = groupItems.Sum(gi => gi.Quantity * gi.Price);
-                var groupVat = Math.Round(groupSubTotal * vat.Percentage / 100, 2);
+                var groupVat = Math.Round(groupSubTotal * vat.Percentage / 100, 2, MidpointRounding.AwayFromZero);
                 var groupTotal = groupSubTotal + groupVat;
 
                 if (!AmountsMatch(group.SubTotalAmount, groupSubTotal))

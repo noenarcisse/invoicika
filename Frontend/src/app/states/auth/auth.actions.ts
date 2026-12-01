@@ -1,4 +1,4 @@
-import {ILoginRequest} from "./auth.model";
+import {ILoginRequest, ISignupRequest} from "./auth.model";
 
 export namespace AuthActions {
   export class Loading {
@@ -21,6 +21,13 @@ export namespace AuthActions {
     static readonly type = '[Auth] Login';
 
     constructor(public readonly request: ILoginRequest) {
+    }
+  }
+
+  export class Signup {
+    static readonly type = '[Auth] Signup';
+
+    constructor(public readonly request: ISignupRequest) {
     }
   }
 
