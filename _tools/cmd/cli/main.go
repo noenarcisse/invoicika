@@ -56,7 +56,7 @@ func main() {
 	case build:
 		// ping internet ici, le dev a fait une dependance npm i dans son dockerfile
 		// --build plante le front sans co
-		if !netutils.Ping("https://www.sonarsource.com/products/sonarqube/downloads/") {
+		if !netutils.Ping("https://duckduckgo.com/") {
 			console.Printcln(console.RED, "No internet connexion, Docker compose up with --build aborted")
 			// return
 			os.Exit(1) //faut sortir par return
