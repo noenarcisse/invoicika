@@ -66,7 +66,7 @@
     <td>{{ invoice.customerInvoiceId }}</td>
     <td>{{ getCustomerName(invoice.customer_id) }}</td>
     <td>{{ invoice.invoiceDate | date }}</td>
-    <td>{{ invoice.totalAmount | currency }}</td>
+    <td>{{ invoice.totalAmount | currency:'EUR' }}</td>
     <td>{{ getUserName(invoice.user_id) }}</td>
     <td>
       <invoice-status [status]="invoice.status"></invoice-status>

@@ -55,8 +55,8 @@
         <td>{{ item.itemName }}</td>
         <td>{{ item.itemDescription }}</td>
         <td>{{ item.quantity }}</td>
-        <td>{{ item.price | currency }}</td>
-        <td>{{ item.price * item.quantity | currency }}</td>
+        <td>{{ item.price | currency:'EUR' }}</td>
+        <td>{{ item.price * item.quantity | currency:'EUR' }}</td>
       </tr>
     </tbody>
     <tfoot>
@@ -65,21 +65,21 @@
         <td></td>
         <td></td>
         <td>Subtotal</td>
-        <td>{{ subtotal | currency }}</td>
+        <td>{{ subtotal | currency:'EUR' }}</td>
       </tr>
       <tr>
         <td></td>
         <td></td>
         <td></td>
         <td>VAT ({{ vat.percentage }}%)</td>
-        <td>{{ vatAmount | currency }}</td>
+        <td>{{ vatAmount | currency:'EUR' }}</td>
       </tr>
       <tr>
         <td></td>
         <td></td>
         <td></td>
         <td><strong>Total</strong></td>
-        <td><strong>{{ total | currency }}</strong></td>
+        <td><strong>{{ total | currency:'EUR' }}</strong></td>
       </tr>
     </tfoot>
   </nz-table>

@@ -18,8 +18,8 @@
     <tr *ngFor="let item of itemsTable.data">
       <td>{{ item.name }}</td>
       <td>{{ item.description }}</td>
-      <td>{{ item.purchasePrice | currency }}</td>
-      <td>{{ item.salePrice | currency }}</td>
+      <td>{{ item.purchasePrice | currency:'EUR' }}</td>
+      <td>{{ item.salePrice | currency:'EUR' }}</td>
       <td>{{ item.quantity }}</td>
     </tr>
   </tbody>
