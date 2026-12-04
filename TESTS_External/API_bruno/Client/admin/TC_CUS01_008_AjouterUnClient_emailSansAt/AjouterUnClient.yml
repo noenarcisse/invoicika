@@ -1,29 +1,30 @@
 info:
-  name: AjouterUnClientSansAuth copy
+  name: AjouterUnClient
   type: http
-  seq: 2
+  seq: 1
 
 http:
   method: POST
-  url: http://localhost:5000/api/Customers
+  url: "{{apiUrl}}Customers"
   body:
     type: json
     data: |-
       {
             "name": "Smitty Werbenjägermanjansen",
-            "address": "Bikini Bottom, quelquepart, Ocean Atlantique 2",
+            "address": "Bikini Bottom, quelquepart, Ocean Atlantique",
             "phoneNumber": "+81-90-1234-5678",
-            "email": "smit+anonymous@ty.com",
+            "email": "smitty-werberjagenmanjansen.co",
             "creationDate": "0001-01-01T00:00:00Z",
             "updateDate": "0001-01-01T00:00:00Z",
             "customerInvoices": []
       }
+  auth: inherit
 
 runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "409"
+      value: "400"
 
 settings:
   encodeUrl: true
@@ -32,9 +33,4 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: false
 
-docs: |-
-  Ne pas implémenter et exécuter.
-
-  Le code des auths n'est pas écrit et ne rentre pas dans les conditions d'entrée
-
-  Le bug est report dans JIRA
+docs: <br/>

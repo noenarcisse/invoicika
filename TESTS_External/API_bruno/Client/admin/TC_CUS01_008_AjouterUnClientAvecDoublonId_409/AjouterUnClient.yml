@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: http://localhost:5000/api/Customers
+  url: "{{apiUrl}}Customers"
   body:
     type: json
     data: ""

@@ -5,23 +5,21 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:5000/api/Customers/{{id}}
+  url: "{{apiUrl}}Customers/{{smitty2Id}}"
   body:
     type: json
-    data: |-
-      {
-            "customerId": "{{id}}",
-            "name": "Smitty Werbenjägermanjensen",
-            "address": "Bikini Bottom, quelquepart, Ocean Atlantique",
-            "phoneNumber": "+81-90-1234-5678",
-            "email": "{{email}}",
-            "creationDate": "0001-01-01T00:00:00Z",
-            "updateDate": "0001-01-01T00:00:00Z",
-            "customerInvoices": []
-      }
+    data: ""
   auth: inherit
 
 runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const c = { ...bru.getVar("smitty2") }
+        c.email = bru.getVar("smitty").email
+        console.log(c)
+
+        req.setBody(c)
   assertions:
     - expression: res.status
       operator: eq
@@ -33,3 +31,5 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: false
+
+docs: <br/>

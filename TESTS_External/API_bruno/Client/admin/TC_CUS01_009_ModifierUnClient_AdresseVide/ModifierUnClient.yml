@@ -1,23 +1,24 @@
 info:
-  name: ModifierUnClientSansAuth
+  name: ModifierUnClient
   type: http
   seq: 2
 
 http:
   method: PUT
-  url: http://localhost:5000/api/Customers/{{customer1.customerId}}
+  url: "{{apiUrl}}Customers/{{smittyId}}"
   body:
     type: json
     data: ""
+  auth: inherit
 
 runtime:
   scripts:
     - type: before-request
       code: |-
-        const c = bru.getVar("customer1")
+        const c = { ...bru.getVar("smitty") }
         console.log(c)
 
-        c.name = ""
+        c.address = ""
         console.log(c)
 
         req.setBody(c)
@@ -33,9 +34,4 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: false
 
-docs: |-
-  Ne pas implémenter et exécuter.
-
-  Le code des auths n'est pas écrit et ne rentre pas dans les conditions d'entrée
-
-  Le bug est report dans JIRA
+docs: <br/>
