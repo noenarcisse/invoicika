@@ -1,7 +1,14 @@
 <nz-page-header
+  *ngIf="isAdmin"
   class="site-page-header"
   (nzBack)="onBack()"
   nzBackIcon
+  nzTitle="Edit User"
+>
+</nz-page-header>
+<nz-page-header
+  *ngIf="!isAdmin"
+  class="site-page-header"
   nzTitle="Edit User"
 >
 </nz-page-header>
