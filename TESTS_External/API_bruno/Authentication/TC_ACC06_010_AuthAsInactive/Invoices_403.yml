@@ -1,18 +1,18 @@
 info:
-  name: Unauthenticated_VAT_401
+  name: Invoices_403
   type: http
-  seq: 8
+  seq: 2
 
 http:
   method: GET
-  url: "{{apiUrl}}VAT"
+  url: "{{apiUrl}}CustomerInvoices"
   auth: inherit
 
 runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "401"
+      value: "403"
 
 settings:
   encodeUrl: true

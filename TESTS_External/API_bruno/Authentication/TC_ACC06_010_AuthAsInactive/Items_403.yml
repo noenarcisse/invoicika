@@ -1,7 +1,7 @@
 info:
-  name: Unauthenticated_Items_401
+  name: Items_403
   type: http
-  seq: 6
+  seq: 5
 
 http:
   method: GET
@@ -12,7 +12,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "401"
+      value: "403"
 
 settings:
   encodeUrl: true
