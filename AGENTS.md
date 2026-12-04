@@ -25,6 +25,23 @@ The focus is a risk based testing strategy with a compliance check list. Test ca
 - Auth: `Authorization: Bearer $AGENTS_DEVIN_SQUASH_TOKEN`
 - Endpoints documentation: http://localhost:8090/squash/api/rest/latest/docs/api-documentation.html
 - test cases endpoint and method: `GET /test-cases`
+- there's no "?query=" parameters, you have to list all the cases and filters by reference and reach the case by id.
+- the structure of the response follows this model: 
+```json
+{
+  "_embedded" : {
+    "test-cases" : [ {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8090/squash/api/rest/latest/test-cases/53"
+        }
+      },
+      "_type" : "test-case",
+      "id" : 53,
+      "name" : "API - Inscription d'un utilisateur neuf",
+      "reference" : "TC_ACC01_001"
+    }, ...
+```
 
 ## JIRA
 - API base: https://onepushman.atlassian.net/rest/api/3/
@@ -45,12 +62,12 @@ If no role is given, ask before acting. Never mix both roles in the same session
 | Allowed to modify | `TESTS_External/`, `Backend/*.Tests` | `Backend/` (except `*.Tests`), `Frontend/` |
 | Forbidden to modify | `Backend/` (app code), `Frontend/` | Tests, to make them pass (unless explicitly asked) |
 | Start from | `test-qa` | `main` |
-| Branch name | `qa-agent/TC_XXX_XXX-slug` | `dev/TC_XXX_XXX-slug` |
+| Branch name | `test-qa-devin` | `dev/TC_XXX_XXX-slug` |
 | Merges into | `test-qa` (via PR validated by the user) | `main` (via PR validated by the user) |
 | Commit type | `test` | `fix` |
 
 Hard rules:
-- `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `main`, when the user starts a new cycle.
+- `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `main` or `develop`, when the user starts a new cycle.
 - Never edit `AGENTS.md` unless asked.
 - Only the user creates, merges or deletes branches.
 
@@ -77,6 +94,7 @@ We report bugs and write tests proving them (validation, then regression in the 
 ## Role DEV
 
 Context: fix bugs in the app, starting from a failing test that acts as the specification.
+Do not build the frontend, you don't have the node_modules and the user has to double checks the visuals / UX.
 
 To target the correct container, use the following environment variable :
 ```
@@ -86,7 +104,7 @@ COMPOSE_PROJECT_NAME=invoicika
 - Input required: a JIRA ticket id (IN-XXX), a SquashTM TC (Test Case) id or a failing test (Bruno, Playwright or .NET). Without it, ask.
 - You should report imemdiately if the bug report ticket is incomplete (the bare minimum is always: missing steps, missing expected result).
 - Workflow:
-  1. Reproduce: `./cli.exe -r`, run the targeted test, confirm it fails.
+  1. Reproduce: `COMPOSE_PROJECT_NAME=invoicika ./cli.exe -r`, run the targeted test, confirm it fails.
   2. Fix the smallest possible scope in `Backend/` or `Frontend/`.
   3. Rerun the targeted test, then the neighbouring tests of the same feature to detect regressions.
   4. One bug per branch and per commit.
