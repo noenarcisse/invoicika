@@ -45,8 +45,8 @@
     <tr *ngFor="let item of listOfItems">
       <td>{{ item.name }}</td>
       <td>{{ item.description }}</td>
-      <td>{{ item.purchasePrice | currency }}</td>
-      <td>{{ item.salePrice | currency }}</td>
+      <td>{{ item.purchasePrice | currency:'EUR':'symbol':'1.2-2':'fr' }}</td>
+      <td>{{ item.salePrice | currency:'EUR':'symbol':'1.2-2':'fr' }}</td>
       <td>{{ item.quantity }}</td>
       <td>
         <a [routerLink]="['/items/edit', item.itemId]">
