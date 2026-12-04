@@ -1,0 +1,7 @@
+info:
+  name: TC_CUS01_011_RecupererLaListeDeClients_200
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit

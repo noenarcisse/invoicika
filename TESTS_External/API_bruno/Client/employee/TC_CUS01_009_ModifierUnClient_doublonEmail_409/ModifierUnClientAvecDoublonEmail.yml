@@ -1,0 +1,35 @@
+info:
+  name: ModifierUnClientAvecDoublonEmail
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{apiUrl}}Customers/{{smitty2Id}}"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const c = { ...bru.getVar("smitty2") }
+        c.email = bru.getVar("smitty").email
+        console.log(c)
+
+        req.setBody(c)
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>

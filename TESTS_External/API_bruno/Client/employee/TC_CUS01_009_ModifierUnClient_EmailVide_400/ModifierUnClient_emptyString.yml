@@ -1,0 +1,55 @@
+info:
+  name: ModifierUnClient_emptyString
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{apiUrl}}Customers/{{smittyId}}"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const c = { ...bru.getVar("smitty") }
+        c.email = ""
+        console.log(c)
+
+        req.setBody(c)
+    - type: tests
+      code: |-
+        test("email is required", () => {
+          const body = res.getBody()
+          expect("errors" in body).to.be.true
+          expect("Email" in body.errors).to.be.true
+          
+          const errMsgs = Object.values(body.errors.Email)
+          
+          const err = /email field is required/i
+          
+          let found = false
+          for(const e of errMsgs){
+            console.log(e)
+            found = err.test(e)
+            if(found) break;
+          }
+          
+          expect(found).to.be.true
+        })
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>

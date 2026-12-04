@@ -1,0 +1,38 @@
+info:
+  name: ModifierUnClient
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{apiUrl}}Customers/{{smittyId}}"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const c = { ...bru.getVar("smitty") }
+        console.log(c)
+
+        // bien essayé, y'a un check dessus et ca lance 400 + text
+        c.customerId = "00000000-0000-0000-0000-000000000000"
+        console.log(c)
+
+        req.setBody(c)
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>

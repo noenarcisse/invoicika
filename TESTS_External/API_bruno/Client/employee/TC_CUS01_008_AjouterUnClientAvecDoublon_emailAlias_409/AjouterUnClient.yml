@@ -1,0 +1,39 @@
+info:
+  name: AjouterUnClient
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{apiUrl}}Customers"
+  body:
+    type: json
+    data: |-
+      {
+            "name": "Smitty Werbenjägermanjansen",
+            "address": "Bikini Bottom, quelquepart, Ocean Atlantique",
+            "phoneNumber": "+81-90-1234-5678",
+            "email": "smit@ty.com",
+            "creationDate": "0001-01-01T00:00:00Z",
+            "updateDate": "0001-01-01T00:00:00Z",
+            "customerInvoices": []
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("smittyId", res.body.customerId)
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>
