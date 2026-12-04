@@ -475,9 +475,9 @@ namespace WebAPI.Services
                                 table.Cell().Element(CellStyle).AlignRight()
                                     .Text(line.Quantity.ToString("N0", CultureInfo.InvariantCulture));
                                 table.Cell().Element(CellStyle).AlignRight()
-                                    .Text($"{line.Price.ToString("F2", CultureInfo.InvariantCulture)}€");
+                                    .Text($"{line.Price.ToString("F2", CultureInfo.InvariantCulture)} €");
                                 table.Cell().Element(CellStyle).AlignRight().Text(
-                                    $"{(line.Price * line.Quantity).ToString("F2", CultureInfo.InvariantCulture)}€");
+                                    $"{(line.Price * line.Quantity).ToString("F2", CultureInfo.InvariantCulture)} €");
 
                                 static IContainer CellStyle(IContainer container)
                                 {
@@ -503,9 +503,9 @@ namespace WebAPI.Services
                                     table.Cell().Element(GroupCellStyle).AlignRight()
                                         .Text(line.Quantity.ToString("N0", CultureInfo.InvariantCulture));
                                     table.Cell().Element(GroupCellStyle).AlignRight()
-                                        .Text($"{line.Price.ToString("F2", CultureInfo.InvariantCulture)}€");
+                                        .Text($"{line.Price.ToString("F2", CultureInfo.InvariantCulture)} €");
                                     table.Cell().Element(GroupCellStyle).AlignRight().Text(
-                                        $"{(line.Price * line.Quantity).ToString("F2", CultureInfo.InvariantCulture)}€");
+                                        $"{(line.Price * line.Quantity).ToString("F2", CultureInfo.InvariantCulture)} €");
 
                                     static IContainer GroupCellStyle(IContainer container)
                                     {
@@ -516,7 +516,7 @@ namespace WebAPI.Services
 
                                 table.Cell().ColumnSpan(4).Element(GroupFooterStyle).Text("Group Total").Italic();
                                 table.Cell().Element(GroupFooterStyle).AlignRight()
-                                    .Text($"{group.TotalAmount.ToString("F2", CultureInfo.InvariantCulture)}€").Bold();
+                                    .Text($"{group.TotalAmount.ToString("F2", CultureInfo.InvariantCulture)} €").Bold();
 
                                 static IContainer GroupFooterStyle(IContainer container)
                                 {
@@ -541,16 +541,16 @@ namespace WebAPI.Services
 
                             table.Cell().ColumnSpan(4).Element(LabelCellStyle).Text("Subtotal");
                             table.Cell().Element(ValueCellStyle).AlignRight()
-                                .Text($"{subTotal.ToString("F2", CultureInfo.InvariantCulture)}€");
+                                .Text($"{subTotal.ToString("F2", CultureInfo.InvariantCulture)} €");
 
                             table.Cell().ColumnSpan(4).Element(LabelCellStyle).Text($"VAT ({vatPercentage}%)");
                             table.Cell().Element(ValueCellStyle).AlignRight()
-                                .Text($"{vat.ToString("F2", CultureInfo.InvariantCulture)}€");
+                                .Text($"{vat.ToString("F2", CultureInfo.InvariantCulture)} €");
 
                             table.Cell().ColumnSpan(4).Element(LabelCellStyle).Text("Grand Total")
                                 .FontColor(Colors.Blue.Darken2).Bold().FontSize(12);
                             table.Cell().Element(ValueCellStyle).AlignRight()
-                                .Text($"{total.ToString("F2", CultureInfo.InvariantCulture)}€")
+                                .Text($"{total.ToString("F2", CultureInfo.InvariantCulture)} €")
                                 .FontColor(Colors.Blue.Darken2).Bold().FontSize(12);
 
                             static IContainer LabelCellStyle(IContainer container)
