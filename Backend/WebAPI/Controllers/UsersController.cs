@@ -88,9 +88,21 @@ namespace WebAPI.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteUser(Guid id)
         {
+            var target = await _userService.GetUserByIdAsync(id);
+            if (target == null)
+            {
+                return NotFound();
+            }
+
+            if (target.RoleRank >= RoleRank.Admin)
+            {
+                return Forbid();
+            }
+
             await _userService.DeleteUserAsync(id);
             return NoContent();
         }

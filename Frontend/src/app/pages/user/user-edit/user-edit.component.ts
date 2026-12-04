@@ -7,6 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { UserService } from 'src/app/services/user.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { ROLE_RANK_OPTIONS } from 'src/app/models/role-rank';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { environment } from 'src/environments/environment';
@@ -19,6 +20,7 @@ import { environment } from 'src/environments/environment';
 export class UserEditComponent implements OnInit {
   editUserForm: FormGroup;
   userId!: string;
+  isAdmin = false;
   roleOptions = ROLE_RANK_OPTIONS;
   selectedFile: File | null = null;
   selectedFilePreview: File | null = null;
@@ -30,7 +32,8 @@ export class UserEditComponent implements OnInit {
     private userService: UserService,
     private router: Router,
     private route: ActivatedRoute,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private authService: AuthService
   ) {
     this.editUserForm = this.fb.group({
       username: new FormControl<string | null>(null, [Validators.required]),
@@ -43,6 +46,7 @@ export class UserEditComponent implements OnInit {
       passwordHash: new FormControl<string | null>(null),
     });
     this.basePath = environment.apiUrl.replace('/api/', '');
+    this.isAdmin = this.authService.getUserInfo().role === 'Admin';
   }
 
   ngOnInit(): void {
@@ -102,7 +106,8 @@ export class UserEditComponent implements OnInit {
       this.userService.updateUser(this.userId, formData).subscribe({
         next: () => {
           this.message.success('User updated successfully');
-          this.router.navigate(['/users/all']);
+          const target = this.isAdmin ? '/users/all' : '/dashboard';
+          this.router.navigate([target]);
         },
         error: (err) => {
           this.message.error('Error updating user');
