@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { UsersAllPage } from "@models/UsersAllPage.ts";
 
 test(
     `IN-38 : Un employé peut atteindre la page settings/users en éditant son propre profil. Bouton Edit.`,
@@ -31,21 +30,30 @@ test(
     },
 );
 
-test(`IN-38 : Un employé peut atteindre la page settings/users en éditant son propre profil. Fleche de retour vers Users.`, async ({ page }) => {
-    const username = "Jacques Houille";
-    await page.goto("/");
+test(
+    `IN-38 : Un employé peut atteindre la page settings/users en éditant son propre profil. Fleche de retour vers Users.`,
+    {
+        tag: [
+            "@bugs",
+            "@jira-IN-38",
+        ],
+    },
+    async ({ page }) => {
+        const username = "Jacques Houille";
+        await page.goto("/");
 
-    const profileMenu = page.getByText(username);
-    await expect(profileMenu).toBeVisible();
+        const profileMenu = page.getByText(username);
+        await expect(profileMenu).toBeVisible();
 
-    await profileMenu.hover();
+        await profileMenu.hover();
 
-    const profileButton = page.getByText(/profil/i);
-    await expect(profileButton).toBeVisible();
-    await profileButton.click();
+        const profileButton = page.getByText(/profil/i);
+        await expect(profileButton).toBeVisible();
+        await profileButton.click();
 
-    await expect(page).not.toHaveURL("/users/all", { timeout: 2_000 });
+        await expect(page).not.toHaveURL("/users/all", { timeout: 2_000 });
 
-    const backArrow = page.locator('[data-icon="arrow-left"]');
-    await expect(backArrow).not.toBeVisible();
-});
+        const backArrow = page.locator('[data-icon="arrow-left"]');
+        await expect(backArrow).not.toBeVisible({ timeout: 2_000 });
+    },
+);
