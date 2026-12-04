@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { UsersAllPage } from "@models/UsersAllPage.ts";
 
 test(
     `IN-38 : Un employé peut atteindre la page settings/users en éditant son propre profil. Bouton Edit.`,
@@ -42,6 +43,8 @@ test(`IN-38 : Un employé peut atteindre la page settings/users en éditant son 
     const profileButton = page.getByText(/profil/i);
     await expect(profileButton).toBeVisible();
     await profileButton.click();
+
+    await expect(page).not.toHaveURL("/users/all", { timeout: 2_000 });
 
     const backArrow = page.locator('[data-icon="arrow-left"]');
     await expect(backArrow).not.toBeVisible();
