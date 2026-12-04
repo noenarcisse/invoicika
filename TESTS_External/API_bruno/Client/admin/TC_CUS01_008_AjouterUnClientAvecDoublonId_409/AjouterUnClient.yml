@@ -1,0 +1,44 @@
+info:
+  name: AjouterUnClient
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5000/api/Customers
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const { v4: uuidv4 } = require('uuid');
+
+        const shortUuid = uuidv4().slice(0,8)
+        const name = `Smitty_${shortUuid}`
+        const email = `smitty_${shortUuid}@werbenjagermanjansen.com`
+        const smitty = {
+              "name": name,
+              "address": "Bikini Bottom, quelquepart, Ocean Atlantique",
+              "phoneNumber": "+81-90-1234-5678",
+              "email": email,
+              "creationDate": "0001-01-01T00:00:00Z",
+              "updateDate": "0001-01-01T00:00:00Z",
+              "customerInvoices": []
+        }
+
+        req.setBody(smitty)
+    - type: after-response
+      code: bru.setVar("smittyId",res.body.customerId)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>

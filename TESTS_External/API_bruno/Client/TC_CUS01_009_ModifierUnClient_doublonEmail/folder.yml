@@ -1,7 +1,0 @@
-info:
-  name: TC_CUS01_009_ModifierUnClient_doublonEmail
-  type: folder
-  seq: 15
-
-request:
-  auth: inherit

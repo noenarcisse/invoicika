@@ -1,7 +1,0 @@
-info:
-  name: TC_CUS01_009_ModifierUnClientInexistant
-  type: folder
-  seq: 14
-
-request:
-  auth: inherit
