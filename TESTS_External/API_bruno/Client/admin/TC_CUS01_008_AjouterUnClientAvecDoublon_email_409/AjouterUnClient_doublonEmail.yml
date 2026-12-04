@@ -34,6 +34,8 @@ runtime:
 
         req.setBody(smitty)
         bru.setVar("smitty",smitty)
+    - type: after-response
+      code: bru.setVar("smitty2Id",res.body.customerId)
   assertions:
     - expression: res.status
       operator: eq
