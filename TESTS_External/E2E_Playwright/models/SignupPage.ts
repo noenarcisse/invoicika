@@ -22,8 +22,8 @@ export class SignupPage {
         this.page = p;
         this.usernameInput = p.getByPlaceholder("Username");
         this.emailInput = p.getByPlaceholder("Email");
-        this.passwordInput = p.getByPlaceholder("Password");
-        this.confirmPasswordInput = p.getByPlaceholder("Confirm password");
+        this.passwordInput = p.getByPlaceholder("Password", { exact: true });
+        this.confirmPasswordInput = p.getByPlaceholder("Confirm password", { exact: true });
         this.submitButton = p.getByRole("button", { name: /sign\s*up/i });
         this.loginLink = p.getByRole("link", { name: /log\s*in/i });
     }
@@ -51,34 +51,64 @@ export class SignupPage {
         await this.loginLink.click();
     }
 
-    async expectEmptyUsernameError() {
-        await expect(this.page.getByText(this.emptyUsernameErr))
-            .toBeVisible();
+    async expectEmptyUsernameError(soft: boolean = false) {
+        if (soft) {
+            await expect.soft(this.page.getByText(this.emptyUsernameErr))
+                .toBeVisible();
+        } else {
+            await expect(this.page.getByText(this.emptyUsernameErr))
+                .toBeVisible();
+        }
     }
 
-    async expectInvalidEmailError() {
-        await expect(this.page.getByText(this.invalidEmailErr))
-            .toBeVisible();
+    async expectInvalidEmailError(soft: boolean = false) {
+        if (soft) {
+            await expect.soft(this.page.getByText(this.invalidEmailErr))
+                .toBeVisible();
+        } else {
+            await expect(this.page.getByText(this.invalidEmailErr))
+                .toBeVisible();
+        }
     }
 
-    async expectEmptyPasswordError() {
-        await expect(this.page.getByText(this.emptyPasswordErr))
-            .toBeVisible();
+    async expectEmptyPasswordError(soft: boolean = false) {
+        if (soft) {
+            await expect.soft(this.page.getByText(this.emptyPasswordErr))
+                .toBeVisible();
+        } else {
+            await expect(this.page.getByText(this.emptyPasswordErr))
+                .toBeVisible();
+        }
     }
 
-    async expectEmptyConfirmPasswordError() {
-        await expect(this.page.getByText(this.emptyConfirmPasswordErr))
-            .toBeVisible();
+    async expectEmptyConfirmPasswordError(soft: boolean = false) {
+        if (soft) {
+            await expect.soft(this.page.getByText(this.emptyConfirmPasswordErr))
+                .toBeVisible();
+        } else {
+            await expect(this.page.getByText(this.emptyConfirmPasswordErr))
+                .toBeVisible();
+        }
     }
 
-    async expectDifferentPasswordError() {
-        await expect(this.page.getByText(this.differentPasswordErr))
-            .toBeVisible();
+    async expectDifferentPasswordError(soft: boolean = false) {
+        if (soft) {
+            await expect.soft(this.page.getByText(this.differentPasswordErr))
+                .toBeVisible();
+        } else {
+            await expect(this.page.getByText(this.differentPasswordErr))
+                .toBeVisible();
+        }
     }
 
-    async expectAlreadyExistError() {
-        await expect(this.page.getByText(this.alreadyExistErr))
-            .toBeVisible();
+    async expectAlreadyExistError(soft: boolean = false) {
+        if (soft) {
+            await expect.soft(this.page.getByText(this.alreadyExistErr))
+                .toBeVisible();
+        } else {
+            await expect(this.page.getByText(this.alreadyExistErr))
+                .toBeVisible();
+        }
     }
 
     async expectReached() {
