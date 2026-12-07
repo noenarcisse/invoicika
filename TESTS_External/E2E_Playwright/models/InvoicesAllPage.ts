@@ -32,6 +32,7 @@ export class InvoicesAllPage implements IDataList {
 
     async getAllInvoiceIds(): Promise<Set<string>> {
         const ids = new Set<string>();
+        await expect(this.page.getByText("No Data")).toBeHidden();
         await expect(this.idCells.first()).toBeVisible();
         for (const c of await this.idCells.all()) {
             const content = await c.innerText();
