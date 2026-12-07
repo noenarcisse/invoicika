@@ -19,6 +19,7 @@ runtime:
 
         const email = `${smitty.username}+unAliasQuiPasseInapercu@werbenjagermanjansen.com`
         smitty.username = "smitty2"
+        smitty.emailAddress = email
 
         req.setBody(smitty)
     - type: after-response
