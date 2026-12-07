@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebAPI.Dtos;
 using WebAPI.Models;
@@ -67,6 +68,18 @@ namespace WebAPI.Controllers
             {
                 return BadRequest("Username already exists");
             }
+
+            // An employee cannot change their own role
+            if (Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var callerId)
+                && callerId == id)
+            {
+                var caller = await _userService.GetUserByIdAsync(callerId);
+                if (caller is { RoleRank: RoleRank.Employee })
+                {
+                    userDto.RoleRank = caller.RoleRank;
+                }
+            }
+
             if (photo != null)
             {
                 var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
