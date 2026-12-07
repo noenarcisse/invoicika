@@ -35,7 +35,7 @@ export class ItemsAllPage implements IDataList {
     }
 
     async goto() {
-        await this.page.goto("/users/all");
+        await this.page.goto("/items/all");
     }
 
     async removeItem(i: number) {
@@ -44,7 +44,7 @@ export class ItemsAllPage implements IDataList {
     }
 
     async expectReached() {
-        await expect(this.page).toHaveURL("/users/all");
+        await expect(this.page).toHaveURL("/items/all");
         await expect(this.title).toBeVisible();
     }
     async hasEmptyData() {
