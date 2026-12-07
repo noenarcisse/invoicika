@@ -1,14 +1,12 @@
 info:
   name: CreateDummyAdmin
   type: http
-  seq: 3
+  seq: 2
 
 http:
   method: POST
   url: "{{apiUrl}}Users"
-  auth:
-    type: bearer
-    token: "{{jwt}}"
+  auth: inherit
 
 runtime:
   scripts:
@@ -22,7 +20,7 @@ runtime:
           username: "dummyadmin_" + suffix,
           emailAddress: "dummyadmin_" + suffix + "@test.com",
           passwordHash: "dummyhash",
-          role_id: bru.getVar("adminRoleId")
+          roleRank: 2
         };
 
         console.log(data)
