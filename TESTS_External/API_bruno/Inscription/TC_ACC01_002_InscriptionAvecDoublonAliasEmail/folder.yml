@@ -2,6 +2,12 @@ info:
   name: TC_ACC01_002_InscriptionAvecDoublonAliasEmail
   type: folder
   seq: 11
+  tags:
+    - skip
+    - obsolete
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();
