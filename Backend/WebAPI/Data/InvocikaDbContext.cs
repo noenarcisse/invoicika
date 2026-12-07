@@ -6,7 +6,7 @@ namespace WebAPI.Data
     public class InvoicikaDbContext : DbContext
     {
         public InvoicikaDbContext(DbContextOptions<InvoicikaDbContext> options)
-            : base(options) {}
+            : base(options) { }
 
         public DbSet<Customer> Customers { get; set; }
         public DbSet<CustomerInvoice> CustomerInvoices { get; set; }
@@ -23,6 +23,10 @@ namespace WebAPI.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.EmailAddress)
+                .IsUnique();
 
             modelBuilder.Entity<CustomerInvoiceLine>()
                 .HasOne(cil => cil.Item)

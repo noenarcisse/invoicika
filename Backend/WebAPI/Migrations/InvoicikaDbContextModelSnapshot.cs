@@ -83,6 +83,7 @@ namespace WebAPI.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
@@ -311,6 +312,9 @@ namespace WebAPI.Migrations
                         .HasColumnType("character varying(256)");
 
                     b.HasKey("UserId");
+
+                    b.HasIndex("EmailAddress")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });
