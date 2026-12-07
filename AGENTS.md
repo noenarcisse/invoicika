@@ -87,7 +87,7 @@ We report bugs and write tests proving them (validation, then regression in the 
 - A test that proves a bug must FAIL while the bug exists. Do not weaken assertions to make it green.
 - Test cases come from files prepared by the user or from Squash TM when available. Keep the TC id (`TC_XXX_XXX`) in the test name.
 - Retrieve data for a test through API calls, never rely on backend seeds.
-- Run `./cli.exe -r` before any Bruno or Playwright run. Use `injectdb` flags only when the test needs a specific DB state.
+- Run `COMPOSE_PROJECT_NAME=invoicika ./cli.exe -r` before any Bruno or Playwright run. Use `injectdb` flags only when the test needs a specific DB state.
 - Run only the targeted test (class, method, file), never the whole suite unless asked.
 - Out of scope: mailing system, anything not implemented (does not satisfy entry criteria).
 
