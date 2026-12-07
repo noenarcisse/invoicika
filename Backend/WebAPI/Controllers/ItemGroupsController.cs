@@ -7,7 +7,7 @@ namespace WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "Employee, Admin")]
     public class ItemGroupsController : ControllerBase
     {
         private readonly IItemGroupService _itemGroupService;
