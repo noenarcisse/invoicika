@@ -1,4 +1,5 @@
 ﻿using WebAPI.Models;
+using WebAPI.Validation;
 
 namespace WebAPI.Dtos
 {
@@ -6,6 +7,7 @@ namespace WebAPI.Dtos
     {
         public Guid UserId { get; set; }
         public string Username { get; set; }
+        [ValidEmailAddress]
         public string EmailAddress { get; set; }
         public string? PhotoUrl { get; set; }
         public string? PasswordHash { get; set; }  // In a real application, avoid exposing password hashes in DTOs
