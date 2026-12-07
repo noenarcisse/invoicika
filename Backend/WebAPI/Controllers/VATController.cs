@@ -6,7 +6,7 @@ using WebAPI.Services;
 namespace WebAPI.Controllers
 {
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "Employee, Admin")]
     [Route("api/[controller]")]
     public class VATController : ControllerBase
     {
