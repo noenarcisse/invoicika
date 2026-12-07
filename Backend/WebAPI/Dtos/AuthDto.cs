@@ -1,8 +1,11 @@
-﻿namespace WebAPI.Dtos
+﻿using WebAPI.Validation;
+
+namespace WebAPI.Dtos
 {
     public class SignupDto
     {
         public string Username { get; set; }
+        [ValidEmailAddress]
         public string EmailAddress { get; set; }
         public string Password { get; set; }
     }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using WebAPI.Validation;
 
 namespace WebAPI.Models
 {
@@ -17,8 +18,9 @@ namespace WebAPI.Models
         [StringLength(50)]
         public string? PhoneNumber { get; set; }
 
+        [Required]
         [StringLength(256)]
-        [EmailAddress]
+        [ValidEmailAddress]
         public string? Email { get; set; }
 
         [Required]
