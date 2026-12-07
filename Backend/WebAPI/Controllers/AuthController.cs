@@ -35,6 +35,10 @@ public class AuthController : ControllerBase
         {
             return BadRequest(ex.Message);
         }
+        catch (UserAlreadyExistsException ex)
+        {
+            return Conflict(ex.Message);
+        }
         catch (InvalidOperationException ex)
         {
             return BadRequest(ex.Message);

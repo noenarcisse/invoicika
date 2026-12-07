@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -33,7 +34,12 @@ namespace WebAPI.Services
                 .FirstOrDefaultAsync(u => u.Username == signupDto.Username);
             if (existingUser != null)
             {
-                throw new ArgumentException("Username already exists.");
+                throw new UserAlreadyExistsException("Username already exists.");
+            }
+
+            if (await _context.Users.AnyAsync(u => u.EmailAddress == signupDto.EmailAddress))
+            {
+                throw new UserAlreadyExistsException("Email already exists.");
             }
 
             var newUser = new User
@@ -46,7 +52,14 @@ namespace WebAPI.Services
             };
 
             _context.Users.Add(newUser);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "IX_Users_EmailAddress" })
+            {
+                throw new UserAlreadyExistsException("Email already exists.", ex);
+            }
 
             return newUser;
         }
