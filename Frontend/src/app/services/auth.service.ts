@@ -2,7 +2,7 @@ import { EventEmitter, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { jwtDecode } from 'jwt-decode';
 
@@ -52,6 +52,32 @@ export class AuthService {
 
   getToken(): string | null {
     return localStorage.getItem('token');
+  }
+
+  refreshToken(): Observable<string> {
+    return this.http
+      .post<any>(`${this.apiUrl}/refresh`, {})
+      .pipe(
+        tap((response) => {
+          if (response && response.token) {
+            localStorage.setItem('token', response.token);
+          }
+        }),
+        map((response) => response.token)
+      );
+  }
+
+  isTokenExpiringSoon(thresholdMs = 5 * 60 * 1000): boolean {
+    const token = this.getToken();
+    if (!token) {
+      return false;
+    }
+    try {
+      const decodedToken: any = jwtDecode(token);
+      return !!decodedToken?.exp && decodedToken.exp * 1000 - Date.now() < thresholdMs;
+    } catch (error) {
+      return false;
+    }
   }
 
   getUserInfo(): {
