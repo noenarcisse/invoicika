@@ -24,7 +24,13 @@ Les conditions de sortie de la charte de test globale ou la fin de la deadline a
 - Exécution de tests
 - Rapports de tests
 
-# Phase 3 : Bonus
+# Phase 3 : Correctifs
+
+À partir du Sprint 8, des correctifs d'un developpeur (DevinAI) ont été apporté progressivement aux features problématiques et aux tickets de rapport de bugs dans Jira.
+
+Les tests ont pu servir de base de TDD. Ils ont été lancés par l'agent avant de modifier du code, pour vérifier le comportement observé et attendu. Lors de corrections ou modifications plus poussées, d'autres tests étaient ajoutés pour confirmer le bon fonctionnement des composants de l'application.
+
+# Phase 4 : Bonus
 
 Cette phase bonus permet d'étendre les tests en dehors de l'application sur le produit délivré (la facture PDF).
 Elle se déroule en sprints et ne peut être lancée que sous des conditions bien précises : l'ensemble des critères de sortie sur les features à tester est rempli et il reste du temps suffisant dans le planning pour lancer la phase 3. 
