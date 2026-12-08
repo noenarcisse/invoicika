@@ -1,0 +1,38 @@
+info:
+  name: AFKIsEmployee
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{apiUrl}}Users"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Respose status 200", () => {
+          expect(res.status).to.eq(200)
+        })
+
+        test("AFK s'est vu refuser la promotion en tant qu'employé", () => {
+          const a = res.body.find(u => u.username == "AFK")
+          
+          expect(a).to.exist
+          
+          console.log(a.roleRank)
+          expect(a.roleRank).not.to.eq(1)
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>

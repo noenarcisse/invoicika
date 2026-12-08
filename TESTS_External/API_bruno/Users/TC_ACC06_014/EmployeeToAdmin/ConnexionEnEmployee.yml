@@ -1,0 +1,39 @@
+info:
+  name: ConnexionEnEmployee
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "Jacques Houille",
+        "password": "cestokay"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const t = res.body.token
+
+        const part2 = t.split(".")[1]
+
+
+        const jason = JSON.parse(atob(part2))
+        console.log(jason)
+
+        const id = jason.nameid
+        console.log(id)
+
+        bru.setVar("id",id)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
