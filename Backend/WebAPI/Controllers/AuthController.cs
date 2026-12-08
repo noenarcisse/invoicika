@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using WebAPI.Dtos;
 using WebAPI.Services;
 
@@ -66,6 +68,27 @@ public class AuthController : ControllerBase
         catch (ArgumentException ex)
         {
             return Unauthorized(ex.Message);
+        }
+    }
+
+    [HttpPost("refresh")]
+    [Authorize]
+    public async Task<IActionResult> Refresh()
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdClaim, out var userId))
+        {
+            return Unauthorized("Invalid token.");
+        }
+
+        try
+        {
+            var token = await _authService.RefreshAsync(userId);
+            return Ok(new { Token = token });
+        }
+        catch (KeyNotFoundException)
+        {
+            return Unauthorized("User not found.");
         }
     }
 }

@@ -39,7 +39,15 @@ export class AuthService {
 
   isAuthenticated(): boolean {
     const token = localStorage.getItem('token');
-    return !!token;
+    if (!token) {
+      return false;
+    }
+    try {
+      const decodedToken: any = jwtDecode(token);
+      return !!decodedToken?.exp && decodedToken.exp * 1000 > Date.now();
+    } catch (error) {
+      return false;
+    }
   }
 
   getToken(): string | null {

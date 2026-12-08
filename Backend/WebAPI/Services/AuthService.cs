@@ -15,6 +15,7 @@ namespace WebAPI.Services
     {
         Task<User> SignupAsync(SignupDto signupDto);
         Task<string> LoginAsync(LoginDto loginDto);
+        Task<string> RefreshAsync(Guid userId);
     }
 
     public class AuthService : IAuthService
@@ -77,6 +78,17 @@ namespace WebAPI.Services
             return GenerateJwtToken(user);
         }
 
+        public async Task<string> RefreshAsync(Guid userId)
+        {
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null)
+            {
+                throw new KeyNotFoundException("User not found.");
+            }
+
+            return GenerateJwtToken(user);
+        }
+
         private string HashPassword(string password)
         {
             using (var sha256 = SHA256.Create())
@@ -98,7 +110,7 @@ namespace WebAPI.Services
             new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
             new Claim(ClaimTypes.Role, user.RoleRank.ToString())
         }),
-                Expires = DateTime.UtcNow.AddDays(Convert.ToDouble(_configuration["Jwt:ExpireDays"])),
+                Expires = DateTime.UtcNow.AddHours(Convert.ToDouble(_configuration["Jwt:ExpireHours"])),
                 Issuer = _configuration["Jwt:Issuer"],
                 Audience = _configuration["Jwt:Audience"],
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
