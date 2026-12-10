@@ -1,0 +1,9 @@
+info:
+  name: TC_INV07_001_AjoutDeTVA_Ok
+  type: folder
+  seq: 1
+
+request:
+  auth:
+    type: bearer
+    token: "{{jwt}}"

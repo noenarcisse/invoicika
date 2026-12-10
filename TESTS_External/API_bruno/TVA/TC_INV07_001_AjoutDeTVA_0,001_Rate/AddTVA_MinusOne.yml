@@ -1,0 +1,30 @@
+info:
+  name: AddTVA_MinusOne
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{apiUrl}}vat"
+  body:
+    type: json
+    data: |-
+      {
+        "percentage" : 0.001
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Ajout d'un pourcentage de TVA à 0.001, refusé & statut 400", () => {
+          expect(res.status).to.eq(400)
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
