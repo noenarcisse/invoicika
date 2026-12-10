@@ -46,7 +46,14 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            await _vatService.AddVATAsync(vat);
+            try
+            {
+                await _vatService.AddVATAsync(vat);
+            }
+            catch (VATAlreadyExistsException ex)
+            {
+                return Conflict(ex.Message);
+            }
             return CreatedAtAction(nameof(GetVATById), new { id = vat.VatId }, vat);
         }
 
@@ -67,7 +74,14 @@ namespace WebAPI.Controllers
 
             existingVAT.Percentage = vat.Percentage;
 
-            await _vatService.UpdateVATAsync(existingVAT);
+            try
+            {
+                await _vatService.UpdateVATAsync(existingVAT);
+            }
+            catch (VATAlreadyExistsException ex)
+            {
+                return Conflict(ex.Message);
+            }
             return NoContent();
         }
 
