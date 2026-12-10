@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { SignupPage } from "@models/SignupPage.ts";
 import { randomUUID } from "node:crypto";
-import { LoginPage } from "@models/LoginPage.ts";
 
 const houille = {
     name: "Jacques Houille",
