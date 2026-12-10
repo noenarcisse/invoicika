@@ -19,6 +19,7 @@ runtime:
     - type: after-response
       code: |-
         const t = res.body.token
+        bru.setVar("jwt",t)
 
         const part2 = t.split(".")[1]
 

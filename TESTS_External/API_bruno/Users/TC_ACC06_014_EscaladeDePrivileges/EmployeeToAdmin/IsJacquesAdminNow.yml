@@ -1,5 +1,5 @@
 info:
-  name: AFKIsEmployee
+  name: IsJacquesAdminNow
   type: http
   seq: 3
 
@@ -19,13 +19,14 @@ runtime:
           expect(res.status).to.eq(200)
         })
 
-        test("AFK s'est vu refuser la promotion en tant qu'admin", () => {
-          const a = res.body.find(u => u.username == "AFK")
+        test("Jacques s'est vu refuser la promotion en tant qu'admin", () => {
+          expect(res.body).to.be.an("array")
+          const j = res.body.find(u => u.username == "Jacques Houille")
           
-          expect(a).to.exist
+          expect(j).to.exist
           
-          console.log(a.roleRank)
-          expect(a.roleRank).not.to.eq(2)
+          console.log(j.roleRank)
+          expect(j.roleRank).not.to.eq(2)
         })
 
 settings:
