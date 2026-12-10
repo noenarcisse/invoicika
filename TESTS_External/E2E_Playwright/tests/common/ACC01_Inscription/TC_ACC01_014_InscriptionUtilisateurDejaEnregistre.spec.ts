@@ -6,7 +6,6 @@ const houille = {
     name: "Jacques Houille",
     email: "jchouille@montmirail.fr",
     pwd: "okay",
-    wrongPwd: "okay",
 };
 
 test(`Inscription d'un utilisateur déjà enregistré affiche une erreur`, {
