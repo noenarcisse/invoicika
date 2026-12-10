@@ -28,6 +28,10 @@ namespace WebAPI.Data
                 .HasIndex(u => u.EmailAddress)
                 .IsUnique();
 
+            modelBuilder.Entity<VAT>()
+                .HasIndex(v => v.Percentage)
+                .IsUnique();
+
             modelBuilder.Entity<CustomerInvoiceLine>()
                 .HasOne(cil => cil.Item)
                 .WithMany(i => i.CustomerInvoiceLines)

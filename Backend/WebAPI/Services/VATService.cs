@@ -1,6 +1,7 @@
 ﻿using WebAPI.Models;
 using WebAPI.Data;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace WebAPI.Services
 {
@@ -34,14 +35,38 @@ namespace WebAPI.Services
 
         public async Task AddVATAsync(VAT vat)
         {
+            if (await _context.VATs.AnyAsync(v => v.Percentage == vat.Percentage))
+            {
+                throw new VATAlreadyExistsException("VAT percentage already exists.");
+            }
+
             _context.VATs.Add(vat);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "IX_VATs_Percentage" })
+            {
+                throw new VATAlreadyExistsException("VAT percentage already exists.", ex);
+            }
         }
 
         public async Task UpdateVATAsync(VAT vat)
         {
+            if (await _context.VATs.AnyAsync(v => v.Percentage == vat.Percentage && v.VatId != vat.VatId))
+            {
+                throw new VATAlreadyExistsException("VAT percentage already exists.");
+            }
+
             _context.VATs.Update(vat);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "IX_VATs_Percentage" })
+            {
+                throw new VATAlreadyExistsException("VAT percentage already exists.", ex);
+            }
         }
 
         public async Task DeleteVATAsync(Guid id)

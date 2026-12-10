@@ -333,6 +333,9 @@ namespace WebAPI.Migrations
 
                     b.HasKey("VatId");
 
+                    b.HasIndex("Percentage")
+                        .IsUnique();
+
                     b.ToTable("VATs");
                 });
 
