@@ -69,15 +69,17 @@ namespace WebAPI.Controllers
                 return BadRequest("Username already exists");
             }
 
-            // An employee cannot change their own role
-            if (Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var callerId)
-                && callerId == id)
+            var target = await _userService.GetUserByIdAsync(id);
+            if (target == null)
             {
-                var caller = await _userService.GetUserByIdAsync(callerId);
-                if (caller is { RoleRank: RoleRank.Employee })
-                {
-                    userDto.RoleRank = caller.RoleRank;
-                }
+                return NotFound();
+            }
+
+            // Only an admin can change a user's role
+            if (User.FindFirstValue(ClaimTypes.Role) != RoleRank.Admin.ToString()
+                && userDto.RoleRank != target.RoleRank)
+            {
+                return Forbid();
             }
 
             if (photo != null)
