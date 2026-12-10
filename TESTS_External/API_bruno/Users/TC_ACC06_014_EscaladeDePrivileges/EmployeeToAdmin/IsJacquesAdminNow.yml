@@ -1,7 +1,7 @@
 info:
   name: IsJacquesAdminNow
   type: http
-  seq: 3
+  seq: 4
 
 http:
   method: GET
@@ -26,7 +26,7 @@ runtime:
           expect(j).to.exist
           
           console.log(j.roleRank)
-          expect(j.roleRank).not.to.eq(2)
+          expect(j.roleRank).to.eq(1)
         })
 
 settings:

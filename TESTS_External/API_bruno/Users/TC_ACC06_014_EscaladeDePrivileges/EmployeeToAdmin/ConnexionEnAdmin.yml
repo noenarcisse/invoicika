@@ -1,0 +1,39 @@
+info:
+  name: ConnexionEnAdmin
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "admin",
+        "password": "admin"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const t = res.body.token
+        bru.setVar("jwt",t)
+
+        const part2 = t.split(".")[1]
+
+        // console.log(atob(part2))
+        const jason = JSON.parse(atob(part2))
+
+        const id = jason.nameid
+        console.log(id)
+
+        bru.setVar("id",id)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,7 +1,7 @@
 info:
   name: AFKIsEmployee
   type: http
-  seq: 3
+  seq: 4
 
 http:
   method: GET
@@ -26,7 +26,7 @@ runtime:
           expect(a).to.exist
           
           console.log(a.roleRank)
-          expect(a.roleRank).not.to.eq(1)
+          expect(a.roleRank).to.eq(0)
         })
 
 settings:
