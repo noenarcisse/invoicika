@@ -1,0 +1,75 @@
+info:
+  name: SignUp_dummyAdmin
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{apiUrl}}Auth/signup"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const { v4: uuidv4 } = require('uuid');
+
+        const shortUuid = uuidv4().slice(0,8)
+        const name = `Smitty_${shortUuid}`
+        const email = `smitty_${shortUuid}@werbenjagermanjansen.com`
+        const smitty = {
+          "username": name,
+          "emailAddress": email,
+          "password": "nummero1"
+        }
+
+        bru.setVar("smitty",smitty)
+        req.setBody(smitty)
+    - type: after-response
+      code: |-
+        if(res.status == 201)
+          bru.setVar("smittyId", res.body.userId)
+    - type: tests
+      code: |-
+        test("Validation du JSON d'ajout d'un nouvel utilisateur", () => {
+          const SignupJsonSchema = {
+            type : "object",
+            required : ["userId","username","emailAddress","creationDate"],
+            properties : {
+                  userId : { type : "string" },
+                  username : { type: "string" },
+                  emailAddress : {
+                    type : "string",
+                    format : "email"
+                  },
+                  creationDate : {
+                    type : "string",
+                    format : "date-time"
+                  }
+                }
+            }
+             
+             expect(res.getBody()).to.have.jsonSchema(SignupJsonSchema)
+        })
+
+        test("Validation des valeurs de retour", () => {
+          const smitty = bru.getVar("smitty")
+          
+          expect(res.body.username).to.eq(smitty.username)
+          expect(res.body.emailAddress).to.eq(smitty.emailAddress)
+          expect(res.body.roleRank).to.eq(0)
+        })
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,49 @@
+info:
+  name: ModifierUnEmploye copy
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "{{apiUrl}}Users/{{employeId}}"
+  body:
+    type: multipart-form
+    data:
+      - name: Username
+        type: text
+        value: "{{employeJson.username}}"
+      - name: EmailAddress
+        type: text
+        value: "{{employeJson.emailAddress}}"
+      - name: PasswordHash
+        type: text
+        value: "{{employeJson.passwordHash}}"
+      - name: UserId
+        type: text
+        value: "{{employeJson.userId}}"
+      - name: RoleRank
+        type: text
+        value: "1"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Un admin tente de modifier un employé, passe avec 204", () => {
+          expect(res.status).to.eq(204)
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Ne pas implémenter et exécuter.
+
+  Le code des auths n'est pas écrit et ne rentre pas dans les conditions d'entrée
+
+  Le bug est report dans JIRA

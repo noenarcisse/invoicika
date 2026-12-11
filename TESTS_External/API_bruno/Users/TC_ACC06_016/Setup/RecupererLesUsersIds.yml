@@ -1,0 +1,66 @@
+info:
+  name: RecupererLesUsersIds
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{apiUrl}}Users"
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{jwt}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if(res.status != 200) return
+
+        const admin = res.body.find(u => u.roleRank == 2)
+        const employe = res.body.find(u => u.roleRank == 1)
+        const inactive = res.body.find(u => u.roleRank == 0)
+
+        const employeRev = {
+          "username" : employe.username.split("").toReversed().join(""),
+          "passwordHash" : employe.passwordHash.split("").toReversed().join(""),
+          "emailAddress" : employe.emailAddress
+        }
+
+        const inactiveRev = {
+          "username" : inactive.username.split("").toReversed().join(""),
+          "passwordHash" : inactive.passwordHash.split("").toReversed().join(""),
+          "emailAddress" : inactive.emailAddress
+        }
+
+
+        if (admin == undefined) {
+          console.log("No admin role found")
+          return
+        }
+
+        bru.setVar("adminId",admin.userId)
+
+        bru.setVar("employeId",employe.userId)
+        bru.setVar("employeJson", employe)
+        bru.setVar("employeChangedJson", employeRev)
+
+        bru.setVar("inactiveId",inactive.userId)
+        bru.setVar("inactiveJson", inactive)
+        bru.setVar("inactiveChangedJson", inactiveRev)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Ne pas implémenter et exécuter.
+
+  Le code des auths n'est pas écrit et ne rentre pas dans les conditions d'entrée
+
+  Le bug est report dans JIRA

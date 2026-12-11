@@ -1,0 +1,36 @@
+info:
+  name: ElevationSmittyEnAdmin copy copy
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{apiUrl}}Users/{{smittyId}}"
+  body:
+    type: multipart-form
+    data:
+      - name: Username
+        type: text
+        value: "{{smitty.username}}"
+      - name: EmailAddress
+        type: text
+        value: "{{smitty.emailAddress}}"
+      - name: PasswordHash
+        type: text
+        value: "{{smitty.password}}"
+      - name: UserId
+        type: text
+        value: "{{smittyId}}"
+      - name: RoleRank
+        type: text
+        value: "1"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: <br/>

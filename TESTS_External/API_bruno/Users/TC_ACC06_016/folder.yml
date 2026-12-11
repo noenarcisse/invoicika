@@ -1,0 +1,7 @@
+info:
+  name: TC_ACC06_016
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
