@@ -76,10 +76,17 @@ namespace WebAPI.Controllers
             }
 
             var isAdmin = User.FindFirstValue(ClaimTypes.Role) == RoleRank.Admin.ToString();
+            var hasCallerId = Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var callerGuid);
+            var isSelf = hasCallerId && callerGuid == id;
 
             // An employee can only update their own profile
-            var callerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!isAdmin && (!Guid.TryParse(callerId, out var callerGuid) || callerGuid != id))
+            if (!isAdmin && !isSelf)
+            {
+                return Forbid();
+            }
+
+            // Nobody can update another admin's profile
+            if (target.RoleRank >= RoleRank.Admin && !isSelf)
             {
                 return Forbid();
             }
