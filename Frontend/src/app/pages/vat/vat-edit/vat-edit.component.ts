@@ -21,7 +21,7 @@ export class VatEditComponent implements OnInit {
     private message: NzMessageService
   ) {
     this.editVatForm = this.fb.group({
-      percentage: new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(100)]), // Percentage field
+      percentage: new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(99.99)]), // Percentage field
     });
   }
 
@@ -49,7 +49,7 @@ export class VatEditComponent implements OnInit {
           this.router.navigate(['/vat/all']); // Navigate back to VAT list
         },
         error: (err) => {
-          this.message.error('Error updating VAT');
+          this.message.error(err?.error?.errors?.Percentage?.[0] ?? 'Error updating VAT');
           console.error('Error updating VAT:', err);
         }
       });
