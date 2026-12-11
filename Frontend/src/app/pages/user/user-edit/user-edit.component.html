@@ -58,7 +58,11 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>Role</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback [nzErrorTip]="roleErrorTpl">
-        <nz-select formControlName="roleRank" nzPlaceHolder="Select role">
+        <nz-select
+          formControlName="roleRank"
+          nzPlaceHolder="Select role"
+          [disabled]="!isAdmin"
+        >
           <nz-option
             *ngFor="let option of roleOptions"
             [nzValue]="option.value"

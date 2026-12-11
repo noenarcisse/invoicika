@@ -75,9 +75,17 @@ namespace WebAPI.Controllers
                 return NotFound();
             }
 
+            var isAdmin = User.FindFirstValue(ClaimTypes.Role) == RoleRank.Admin.ToString();
+
+            // An employee can only update their own profile
+            var callerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!isAdmin && (!Guid.TryParse(callerId, out var callerGuid) || callerGuid != id))
+            {
+                return Forbid();
+            }
+
             // Only an admin can change a user's role
-            if (User.FindFirstValue(ClaimTypes.Role) != RoleRank.Admin.ToString()
-                && userDto.RoleRank != target.RoleRank)
+            if (!isAdmin && userDto.RoleRank != target.RoleRank)
             {
                 return Forbid();
             }
