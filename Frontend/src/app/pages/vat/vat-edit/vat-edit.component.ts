@@ -21,7 +21,7 @@ export class VatEditComponent implements OnInit {
     private message: NzMessageService
   ) {
     this.editVatForm = this.fb.group({
-      percentage: new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(100)]), // Percentage field
+      percentage: new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(99.99)]), // Percentage field
     });
   }
 
