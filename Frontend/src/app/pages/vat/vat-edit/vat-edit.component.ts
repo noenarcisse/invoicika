@@ -49,7 +49,7 @@ export class VatEditComponent implements OnInit {
           this.router.navigate(['/vat/all']); // Navigate back to VAT list
         },
         error: (err) => {
-          this.message.error('Error updating VAT');
+          this.message.error(err?.error?.errors?.Percentage?.[0] ?? 'Error updating VAT');
           console.error('Error updating VAT:', err);
         }
       });

@@ -9,7 +9,7 @@
   <nz-form-item>
     <nz-form-label [nzSpan]="7" nzRequired>VAT Percentage (0-99)</nz-form-label>
     <nz-form-control [nzSpan]="12" nzHasFeedback [nzErrorTip]="percentageErrorTpl">
-      <input nz-input type="number" formControlName="percentage" placeholder="Enter VAT percentage" />
+      <input nz-input type="number" step="0.01" min="0" max="100" formControlName="percentage" placeholder="Enter VAT percentage" />
       <ng-template #percentageErrorTpl let-control>
         <ng-container *ngIf="control.errors?.['required']">
           Please input the VAT percentage!

@@ -35,7 +35,7 @@ export class VatAddComponent {
           this.router.navigate(['/vat/all']); // Navigate back to VAT list
         },
         error: (err) => {
-          this.message.error('Error adding VAT');
+          this.message.error(err?.error?.errors?.Percentage?.[0] ?? 'Error adding VAT');
           console.error('Error adding VAT:', err);
         },
       });
