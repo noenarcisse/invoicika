@@ -1,0 +1,49 @@
+info:
+  name: ModifierUnInactif
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{apiUrl}}Users/{{inactiveId}}"
+  body:
+    type: multipart-form
+    data:
+      - name: Username
+        type: text
+        value: Jeannot
+      - name: EmailAddress
+        type: text
+        value: papou@poupa.com
+      - name: PasswordHash
+        type: text
+        value: unmdpsecure
+      - name: UserId
+        type: text
+        value: "{{inactiveJson.userId}}"
+      - name: RoleRank
+        type: text
+        value: "1"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Un employé tente de modifier un admin, rate avec 403", () => {
+          expect(res.status).to.eq(403)
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Ne pas implémenter et exécuter.
+
+  Le code des auths n'est pas écrit et ne rentre pas dans les conditions d'entrée
+
+  Le bug est report dans JIRA
