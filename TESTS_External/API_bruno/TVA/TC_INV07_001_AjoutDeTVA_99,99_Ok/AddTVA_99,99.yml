@@ -1,5 +1,5 @@
 info:
-  name: AddTVA_MinusOne
+  name: AddTVA_99,99
   type: http
   seq: 2
 
@@ -10,16 +10,20 @@ http:
     type: json
     data: |-
       {
-        "percentage" : 0.001
+        "percentage" : 99.99
       }
   auth: inherit
 
 runtime:
   scripts:
+    - type: after-response
+      code: |-
+        const tvaId = res.body.vatId
+        bru.setVar("tvaId", tvaId)
     - type: tests
       code: |-
-        test("Ajout d'un pourcentage de TVA à 0.001, refusé & statut 400", () => {
-          expect(res.status).to.eq(400)
+        test("Ajout d'un pourcentage de TVA à 99.99% -> Ok", () => {
+          expect(res.status).to.eq(201)
         })
 
 settings:

@@ -20,6 +20,10 @@ runtime:
         req.setBody({
           percentage : tva
         })
+    - type: after-response
+      code: |-
+        const tvaId = res.body.vatId
+        bru.setVar("tvaId", tvaId)
   assertions:
     - expression: res.status
       operator: eq
