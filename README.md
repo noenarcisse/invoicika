@@ -49,9 +49,15 @@ voir : https://github.com/noenarcisse/invoicika/blob/main/README_alt_install.md
 | admin | admin | Admin
 | Jacques Houille | cestokay | Employee
 | Godefroy De Montmirail | quetrepassesijefaiblis | Employee
+| Jacques Henri | ??? | Inactive
+| AFK | zzz | Inactive
 
 ## SquashTM
 https://github.com/noenarcisse/squash_invoicika
+
+## PrompTS
+https://github.com/noenarcisse/invoicika_prompt
+
 
 ## Présentation de l'application
 https://github.com/noenarcisse/invoicika/blob/main/TESTS_TestingCampaign/00_Presentation/Application.md
