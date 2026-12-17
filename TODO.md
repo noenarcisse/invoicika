@@ -1,5 +1,7 @@
 # PREP:
 
+rebuild, remettre a jour les datasets et le cli + inject dans la git release
+
 Michael : il faut montrer des exemples de corrections -> de codes, avec IA pour montrer des tests quu reportent et corrigent les problemes
 
 report les vulnes en tant que bugs
@@ -31,8 +33,8 @@ a ouvrir a long terme pour la presa?
 - [ ] ramener la config du ci.yml terminée et testé sur la branche training/cicd vers main
 - [ ] finir le fmt.yml et tester sur training/cicd
 - [ ] prep les vulne.yml pour les audit npm et dotnet
-- [ ] preparer le AGENTS.MD pour le petit Devin
-- [ ] preparer une branche agents/devin
+- [x] preparer le AGENTS.MD pour le petit Devin
+- [x] preparer une branche agents/devin
 
 - [ ] Aller tester l'envoie de mail si ca marche vraiment avec le SMPT (for fun, c'est hors scope anw)
 
@@ -49,13 +51,13 @@ a ouvrir a long terme pour la presa?
 ## _TOOLS
 - [x] DB Injector
 - [x] CLI autonome qui empeche les cmd a la main (cd /truc ; ./do.exe ; cd .. ; docker compose truc)
-- [ ] Prep des states de DB alternatifs (non pushés, a donner en release?)
+- [x] Prep des states de DB alternatifs (non pushés, a donner en release?)
 - [x] Erreur si psql lance une err dans le cas de l'utilisation de state ?
 - [x] Build du CLI
 - [x] Distribution en Github Release
 - [x] Preparer l'injection de depart de la DB sans relance avec une cmd direct dans le docker, ca enleve des dependance externe ou des attente de db par la machine locale (see squash ps1 script)
-- [ ] Refacto et taper un bon coup de balai dans le CLI 
-- [ ] Arreter l'absorbtion des json de données et en faire des vrai datasets, ils sont utiles pour tester des hypotheses / explorer sur la DB avant d'écrire un test plus officiels auto dans Db.tests
+- [x] Refacto et taper un bon coup de balai dans le CLI 
+- [x] Arreter l'absorbtion des json de données et en faire des vrai datasets, ils sont utiles pour tester des hypotheses / explorer sur la DB avant d'écrire un test plus officiels auto dans Db.tests
 
 ## BACKEND
 - [x] Branche de fix/backend-architecture
