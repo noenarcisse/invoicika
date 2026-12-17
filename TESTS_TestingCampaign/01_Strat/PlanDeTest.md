@@ -68,6 +68,7 @@ Dans SquashTM les notes plus petites que 4 sont mineures, de 4 à 6 majeure et a
 | **R-02** | RM02 | **Customers** | Le téléphone d'un client est invalide, impossible de le contacter | 3 | 1 | 3 |
 | **R-03** | RM04 | **Items** | Un client tente de commander plus d'objets que disponibles dans les stocks | 3 | 2 | 6 |
 | **R-04** | RM04 | **Items** | Plusieurs clients tentent d'acheter trop d'objets en meme temps et dépasse le stock d'objet maximum (race condition) | 2 | 2 | 4 |
+<!-- draft -->
 | **R-05** | RM?? | **Invoices** | Erreur d'arrondi entre l'arrondi bancaire et l'arrondi mathématique | 3 | 3 | 9 |
 | **R-06** | RM05 | **Invoices** | Duplicata de facture, 2 mêmes sets de données donnent 2 factures différentes | 2 | 3 | 6 |
 | **R-07** | RM06 | **Users** | Plusieurs utilisateurs s'insrivent avec le même emails et créent des collisions. | 2 | 3 | 6 |
