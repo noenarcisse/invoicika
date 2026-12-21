@@ -27,7 +27,7 @@ export class CustomerAddComponent {
       name: new FormControl<string | null>(null, [Validators.required]),
       address: new FormControl<string | null>(null),
       phoneNumber: new FormControl<string | null>(null),
-      email: new FormControl<string | null>(null, [Validators.email]),
+      email: new FormControl<string | null>(null, [Validators.required, Validators.email]),
     });
   }
 
