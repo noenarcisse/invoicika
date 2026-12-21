@@ -139,6 +139,10 @@ export class InvoiceAddComponent implements OnInit {
   }
 
   submitForm(): void {
+    if (this.lineItems.length === 0) {
+      this.message.error('An invoice must contain at least one item');
+      return;
+    }
     if (this.validateForm.valid) {
       const formValue = this.validateForm.value;
       const payload = {
