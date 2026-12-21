@@ -256,7 +256,8 @@ test(`Parcours typique d'un administrateur`, {
     await expect(page.getByText(data.customer.phone)).toBeVisible();
 
     await expect(page.getByText(data.item.name)).toBeVisible();
-    await expect(page.getByText(data.item.salePrice).first()).toBeVisible();
+    //weak, l'affichage met une virgule a la place d'un point dans le prix
+    await expect(page.getByText(data.item.salePrice.replace(".", ",")).first()).toBeVisible();
     await expect(page.getByText(data.item.qty, { exact: true })).toBeVisible();
 
     await expect(page.getByText(`VAT (${data.vat}%)`, { exact: true }))
