@@ -37,8 +37,9 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
 
     }
 
+
     [Fact]
-    public async Task TC_ACC01_010_AjoutUser_RoleIdNull_Rejete()
+    public async Task TC_ACC01_010_AjoutUser_RoleRankNull_Rejete()
     {
         await using var ctx = db.CreateContext();
 
@@ -47,47 +48,36 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
         var e = await Should.ThrowAsync<PostgresException>(async () =>
             await ctx.Database.ExecuteSqlInterpolatedAsync($@"
             INSERT INTO ""Users""
-                (""UserId"", ""Username"", ""EmailAddress"", ""PasswordHash"", ""Role_id"", ""CreationDate"", ""UpdateDate"")
+                (""UserId"", ""Username"", ""EmailAddress"", ""PasswordHash"", ""RoleRank"", ""CreationDate"", ""UpdateDate"")
             VALUES
                 ({Guid.NewGuid()}, {username}, {username + "@test.com"}, {"hash"}, NULL, {DateTime.UtcNow}, {DateTime.UtcNow})",
                 TestContext.Current.CancellationToken),
-            "La base a accepté un user avec Role_id NULL : la colonne est nullable");
+            "La base a accepté un user avec RoleRank NULL : la colonne est nullable");
 
         e.SqlState.ShouldBe(PostgresErrorCodes.NotNullViolation,
             $"Rejet pour une autre raison : {e.SqlState} - {e.MessageText}");
-        e.ColumnName.ShouldBe("Role_id");
+        e.ColumnName.ShouldBe("RoleRank");
     }
 
-    [Fact(Skip = "Ignoré, l'ORM et le DTO empechent le check du null en DB, passé en test SQL pur")]
-    public async Task TC_ACC01_010_AjoutUser_SansRole_Rejete()
+    [Fact]
+    public async Task TC_ACC01_010_AjoutUser_RoleRankOmis_Unactive()
     {
         await using var ctx = db.CreateContext();
 
+        var username = $"smitty-{Guid.NewGuid():N}";
 
-        Guid id = Guid.NewGuid();
-        string username = "Smitty Werbenjägermenjensen";
+        int rows = await ctx.Database.ExecuteSqlInterpolatedAsync($@"
+            INSERT INTO ""Users""
+                (""UserId"", ""Username"", ""EmailAddress"", ""PasswordHash"", ""CreationDate"", ""UpdateDate"")
+            VALUES
+                ({Guid.NewGuid()}, {username}, {username + "@test.com"}, {"hash"}, {DateTime.UtcNow}, {DateTime.UtcNow})",
+                TestContext.Current.CancellationToken);
 
-        ctx.Users.Add(new User()
-        {
-            UserId = id,
-            Username = username,
-            EmailAddress = "smitty@test.com",
-            PasswordHash = "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg="
-        });
+        rows.ShouldBe(1);
 
-
-
-        var e = await Should.ThrowAsync<Microsoft.EntityFrameworkCore.DbUpdateException>(
-            async () =>
-            {
-                await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
-            },
-            "La base de donnée n'a pas levé d'exception"
-        );
-
-        e.InnerException.ShouldBeOfType<PostgresException>().SqlState
-            .ShouldBe(PostgresErrorCodes.ForeignKeyViolation);
-
+        var smitty = await ctx.Users.FirstOrDefaultAsync(u => u.Username == username, TestContext.Current.CancellationToken);
+        smitty.ShouldNotBeNull();
+        smitty.RoleRank.ShouldBe(RoleRank.Unactive);
     }
 
     [Fact]
@@ -226,7 +216,7 @@ public class TC_ACC01_InscriptionUser(PostgresFixture db)
         var e = await Should.ThrowAsync<Microsoft.EntityFrameworkCore.DbUpdateException>(
         async () =>
         {
-            await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
+            await ctx2.SaveChangesAsync(TestContext.Current.CancellationToken);
         },
         "La base de donnée n'a pas levé d'exception"
         );

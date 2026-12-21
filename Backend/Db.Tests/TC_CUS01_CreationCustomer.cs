@@ -80,7 +80,7 @@ public class TC_CUS01_CreationCustomer(PostgresFixture db)
         var e = await Should.ThrowAsync<Microsoft.EntityFrameworkCore.DbUpdateException>(
         async () =>
         {
-            await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
+            await ctx2.SaveChangesAsync(TestContext.Current.CancellationToken);
         },
         "La base de donnée n'a pas levé d'exception"
         );
