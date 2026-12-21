@@ -69,7 +69,7 @@ If no role is given, ask before acting. Never mix both roles in the same session
 Hard rules:
 - `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `main` or `develop`, when the user starts a new cycle.
 - Never edit `AGENTS.md` unless asked.
-- Only the user creates, merges or deletes branches.
+- Only the user merges or deletes branches.
 
 ## Switching role (same worktree)
 
