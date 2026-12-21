@@ -296,6 +296,11 @@ namespace WebAPI.Services
             var lines = dto.CustomerInvoiceLines ?? new List<CustomerInvoiceLineDto>();
             var groups = dto.CustomerInvoiceGroupLines ?? new List<CustomerInvoiceGroupLineDto>();
 
+            var itemCount = lines.Count + groups.Sum(g =>
+                (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>()).Count);
+            if (itemCount == 0)
+                throw new ArgumentException("An invoice must contain at least one item.");
+
             var linesSubTotal = lines.Sum(l => l.Quantity * l.Price);
             var groupsSubTotal = groups.Sum(g =>
                 (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>())
