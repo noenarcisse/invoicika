@@ -62,12 +62,12 @@ If no role is given, ask before acting. Never mix both roles in the same session
 | Allowed to modify | `TESTS_External/`, `Backend/*.Tests` | `Backend/` (except `*.Tests`), `Frontend/` |
 | Forbidden to modify | `Backend/` (app code), `Frontend/` | Tests, to make them pass (unless explicitly asked) |
 | Start from | `test-qa` | `main` |
-| Branch name | `test-qa-devin` | `dev/TC_XXX_XXX-slug` |
-| Merges into | `test-qa` (via PR validated by the user) | `main` (via PR validated by the user) |
+| Branch name | `test-qa-devin` | `dev/TC_XXX_XXX-slug` OR `dev/IN-XX-slug` |
+| Merges into | `test-qa` (done by the user) | `develop` (done by the user) |
 | Commit type | `test` | `fix` |
 
 Hard rules:
-- `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `main` or `develop`, when the user starts a new cycle.
+- `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `develop`, when the user starts a new cycle.
 - Never edit `AGENTS.md` unless asked.
 - Only the user merges or deletes branches.
 
