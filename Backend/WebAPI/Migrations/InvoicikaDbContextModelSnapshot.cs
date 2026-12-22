@@ -76,6 +76,7 @@ namespace WebAPI.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("Address")
+                        .IsRequired()
                         .HasMaxLength(512)
                         .HasColumnType("character varying(512)");
 
@@ -100,6 +101,9 @@ namespace WebAPI.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("CustomerId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Customers");
                 });

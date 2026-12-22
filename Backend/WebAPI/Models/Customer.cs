@@ -12,6 +12,7 @@ namespace WebAPI.Models
         [StringLength(256)]
         public string Name { get; set; }
 
+        [Required]
         [StringLength(512)]
         public string? Address { get; set; }
 
