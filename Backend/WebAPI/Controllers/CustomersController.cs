@@ -48,7 +48,14 @@ namespace WebAPI.Controllers
                 return BadRequest();
             }
 
-            await _customerService.AddCustomerAsync(customer);
+            try
+            {
+                await _customerService.AddCustomerAsync(customer);
+            }
+            catch (CustomerAlreadyExistsException ex)
+            {
+                return Conflict(ex.Message);
+            }
             return CreatedAtAction(nameof(GetCustomerById), new { id = customer.CustomerId }, customer);
         }
 
@@ -74,7 +81,14 @@ namespace WebAPI.Controllers
             existingCustomer.Email = customer.Email;
             existingCustomer.UpdateDate = DateTime.UtcNow;
 
-            await _customerService.UpdateCustomerAsync(existingCustomer);
+            try
+            {
+                await _customerService.UpdateCustomerAsync(existingCustomer);
+            }
+            catch (CustomerAlreadyExistsException ex)
+            {
+                return Conflict(ex.Message);
+            }
             return NoContent();
         }
 
