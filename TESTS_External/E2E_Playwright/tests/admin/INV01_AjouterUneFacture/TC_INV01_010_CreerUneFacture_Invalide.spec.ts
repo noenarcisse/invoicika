@@ -53,9 +53,10 @@ test.describe("Tests négatifs d'ajout d'une facture", {
 
         //soft temp, honnetement je laisse juste prouver plus loin que ca passe
         //mais en cas d'err le bouton est en général disabled dans l'app donc
-        await invAdd.expectSubmitDisabled(true);
+        // await invAdd.expectSubmitDisabled(true);
 
         await invAdd.submit();
+        await invAdd.expectNoItemError();
 
         //pas de redir
         await expect(page).toHaveURL("/invoices/add");

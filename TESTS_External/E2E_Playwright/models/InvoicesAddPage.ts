@@ -10,10 +10,10 @@ export class InvoicesAddPage {
     readonly vatList: Locator;
 
     readonly subTotalInput: Locator;
-
     readonly submitButton: Locator;
-
     readonly minusButton: Locator;
+
+    readonly noItemErrorMsg = /An invoice must contain at least one item/i;
 
     //todo : voir comms dans le ctor
     constructor(p: Page) {
@@ -72,5 +72,20 @@ export class InvoicesAddPage {
             return;
         }
         await expect.soft(this.submitButton).toBeDisabled();
+    }
+
+    //ERRORS
+    async expectErrorMsg(error: string | RegExp, soft: boolean = false) {
+        const err = this.page.getByText(error);
+
+        if (!soft) {
+            await expect(err).toBeVisible({ timeout: 1_000 });
+            return;
+        }
+        await expect.soft(err).toBeVisible({ timeout: 1_000 });
+    }
+
+    async expectNoItemError(soft: boolean = false) {
+        await this.expectErrorMsg(this.noItemErrorMsg, soft);
     }
 }
