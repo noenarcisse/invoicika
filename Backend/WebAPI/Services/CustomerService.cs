@@ -54,6 +54,11 @@ namespace WebAPI.Services
                 throw new CustomerAlreadyExistsException("Customer email already exists.");
             }
 
+            if (await _context.Customers.AnyAsync(c => c.CustomerId == customer.CustomerId))
+            {
+                throw new CustomerAlreadyExistsException("Customer id already exists.");
+            }
+
             _context.Customers.Add(customer);
             try
             {
