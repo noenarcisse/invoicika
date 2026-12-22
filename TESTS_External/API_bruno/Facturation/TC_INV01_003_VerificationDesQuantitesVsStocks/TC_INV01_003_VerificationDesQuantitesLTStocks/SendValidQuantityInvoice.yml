@@ -29,7 +29,7 @@ runtime:
 
         data.customerInvoiceLines[0].quantity = item.quantity-1
         const tva = data.subTotalAmount / data.vatAmount
-        data.subTotalAmount = item.salePrice * item.quantity-1
+        data.subTotalAmount = item.salePrice * (item.quantity-1)
         data.vatAmount = data.subTotalAmount * tva / 100
         data.totalAmount = data.subTotalAmount + data.vatAmount
 
