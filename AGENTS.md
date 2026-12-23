@@ -61,13 +61,13 @@ If no role is given, ask before acting. Never mix both roles in the same session
 | Goal | Write tests, report bugs, prove bugs with reproducible steps | Fix app bugs reported by QA |
 | Allowed to modify | `TESTS_External/`, `Backend/*.Tests` | `Backend/` (except `*.Tests`), `Frontend/` |
 | Forbidden to modify | `Backend/` (app code), `Frontend/` | Tests, to make them pass (unless explicitly asked) |
-| Start from | `test-qa` | `main` |
+| Start from | `test-qa` | `develop` |
 | Branch name | `test-qa-devin` | `dev/TC_XXX_XXX-slug` OR `dev/IN-XX-slug` |
 | Merges into | `test-qa` (done by the user) | `develop` (done by the user) |
 | Commit type | `test` | `fix` |
 
 Hard rules:
-- `dev` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `develop`, when the user starts a new cycle.
+- `dev/` branches are NEVER merged into `test-qa`. Fixes reach `test-qa` only through `develop`, when the user starts a new cycle.
 - Never edit `AGENTS.md` unless asked.
 - Only the user merges or deletes branches.
 
@@ -76,7 +76,8 @@ Hard rules:
 Before changing role or branch:
 1. `git status` must be clean. Commit or stash first, ask the user if unsure.
 2. Create or checkout the branch of the new role from the right base (see table).
-3. Confirm the current branch and role in your first message.
+3. If you should create a branch, create a clean branch named <branch-name> from origin/develop: git fetch origin; if ($?) { git switch -c <branch-name> --no-track origin/develop; if ($?) { git push -u origin HEAD } }. The local branch must not track origin/develop — only its own remote branch.
+4. Confirm the current branch and role in your first message.
 
 ## Role QA
 
