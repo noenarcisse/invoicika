@@ -99,8 +99,7 @@ Dans SquashTM les notes plus petites que 4 sont mineures, de 4 à 6 majeure et a
 Suite au constat d'un nombre conséquent d'échecs face à des risques critiques et de bugs catégorisés comme critiques, j'ai ajouté deux méthodes afin d'affiner le tri des tests prioritaires :
 
 #### Priorisation basée sur les exigences
-<!-- draft -->
-Une stratégie une priorisation par exigence. Les exigences faisant partie du parcours heureux et typique pour un utilisateur seront testées en premier.
+Une stratégie de priorisation par exigence. Les exigences faisant partie du parcours heureux et typique pour un utilisateur seront testées en premier. Au vu de la grande quantité de bugs critiques, cela permettrea d'assurer une application avec un chemin heureux fonctionnel comme priorité absolue.
 
 #### Priorisation basée sur l'expérience
 Une grande partie des tests est faite en boite noire mais il arrive que pour chercher la source exacte je passe par de la fouille et de la lecture du code. Pour donner un axe de priorité sur base de mes connaissances en developpement, je compte mettre une priorité sur les tests de "derniers remparts." Si une données fautive passe par l'API puis la base de données, je considère qu'un rejet de la base de données peut encore servir d'ultime blocage, possiblement plus importante a vérifier qu'une defaillance de l'API.
@@ -109,12 +108,6 @@ De par mon expérience en développement, je compte parfois pouvoir prioriser un
 Par exemple : la suppression d'un élément entraîne celle d'éléments liés.
 L'expérience en développement permet d'émettre une hypothèse sur la couche fautive (ex. : règle de suppression en cascade). L'hypothèse est confirmée manuellement en base de données (par un script SQL) et ensuite consolidée avec un cas de test répétable
 (test d'intégration avec Testcontainers par exemple) pour la validation puis la non-régression.
-
-<!-- draft -->
-Stratégie de test / type de test (unitaire, intégration, E2E, sécurité)
-Cas de test associé / référence (TC-xx)
-Priorité ou niveau de couverture dérivé de C (ex. C ≥ 6 → test obligatoire)
-Statut / responsable
 
 
 ## 4. Checklist de Compliance
@@ -128,7 +121,7 @@ Pour permettre de sortir une version de l'application deja utilisable dans le ca
 
 Les manquements envers les regles de B2B et B2G seront répertoriés pour une évolution ultérieure de l'application mais seront hors scope pour cette campagne.
 
-<!-- draft : review! -->
+Une facture doit absolument comporter certains élémements et respecter des règles de base : 
 - Idempotence
 - Numérotation
 - Identification du vendeur (nom, coordonnées, statut juridique, numéro de TVA etc.)

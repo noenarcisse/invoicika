@@ -17,12 +17,12 @@ Tests a considerer :
 - Épuisement des stocks : les produits encodés dans la base de données sont limités. On ne doit jamais pouvoir descendre en négatif et acheter des stocks inexistants.
 - Traçabilité : chaque facture doit être immuable une fois émise (contraintes légales dans beaucoup de pays)
 
-<!-- DRAFT -->
+<!-- DRAFT : la section qui suit a verifier. mentionner ? -->
 - Utilisation de Peppol (obligation B2B, B2G) -> 
 - Respect de la norme EN 16931 : Numérotation séquentielle des factures (obligatoire dans plusieurs juridictions, dont la France/Belgique)
 - Mentions légales obligatoires sur le document (règles d’arrondis utilisés si nécéssaire)
 - Race conditions sur les stocks des produits enregistrés
-- Conservation et archivage (durée légale) - jusqu'a 10 ans en Belgique pour les indépendants et entreprises (hors immobilié). au moins 2 ans du coté du particulier (assurance de base)
+- Conservation et archivage (durée légale) - jusqu'a 10 ans en Belgique pour les indépendants et entreprises (hors immobilier). au moins 2 ans du coté du particulier (assurance de base)
 
 - Facturation en masse (fin de mois, tous les abonnements le même jour) (load test)
 
