@@ -178,7 +178,7 @@ namespace WebAPI.Services
                 VatAmount = dto.VatAmount,
                 TotalAmount = dto.TotalAmount,
                 Status = invoiceStatus,
-                CustomerInvoiceLines = dto.CustomerInvoiceLines.Select(l => new CustomerInvoiceLine
+                CustomerInvoiceLines = (dto.CustomerInvoiceLines ?? new List<CustomerInvoiceLineDto>()).Select(l => new CustomerInvoiceLine
                 {
                     InvoiceLineId = l.InvoiceLineId == Guid.Empty ? Guid.NewGuid() : l.InvoiceLineId,
                     CustomerInvoice_id = l.CustomerInvoice_id,
@@ -186,7 +186,7 @@ namespace WebAPI.Services
                     Quantity = l.Quantity,
                     Price = l.Price
                 }).ToList(),
-                CustomerInvoiceGroupLines = dto.CustomerInvoiceGroupLines.Select(g => new CustomerInvoiceGroupLine
+                CustomerInvoiceGroupLines = (dto.CustomerInvoiceGroupLines ?? new List<CustomerInvoiceGroupLineDto>()).Select(g => new CustomerInvoiceGroupLine
                 {
                     InvoiceGroupLineId = g.InvoiceGroupLineId == Guid.Empty ? Guid.NewGuid() : g.InvoiceGroupLineId,
                     CustomerInvoice_id = g.CustomerInvoice_id,
@@ -195,7 +195,7 @@ namespace WebAPI.Services
                     SubTotalAmount = g.SubTotalAmount,
                     VatAmount = g.VatAmount,
                     TotalAmount = g.TotalAmount,
-                    GroupItemLines = g.GroupItemLines.Select(gi => new CustomerInvoiceGroupItemLine
+                    GroupItemLines = (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>()).Select(gi => new CustomerInvoiceGroupItemLine
                     {
                         GroupItemLineId = gi.GroupItemLineId == Guid.Empty ? Guid.NewGuid() : gi.GroupItemLineId,
                         CustomerInvoiceGroupLine_id = gi.CustomerInvoiceGroupLine_id,
@@ -243,7 +243,7 @@ namespace WebAPI.Services
 
             // Update invoice lines
             existingInvoice.CustomerInvoiceLines.Clear(); //
-            foreach (var line in updatedInvoice.CustomerInvoiceLines)
+            foreach (var line in updatedInvoice.CustomerInvoiceLines ?? new List<CustomerInvoiceLineDto>())
             {
                 existingInvoice.CustomerInvoiceLines.Add(new CustomerInvoiceLine
                 {
@@ -257,7 +257,7 @@ namespace WebAPI.Services
 
             // Update group lines
             existingInvoice.CustomerInvoiceGroupLines.Clear();
-            foreach (var groupLineDto in updatedInvoice.CustomerInvoiceGroupLines)
+            foreach (var groupLineDto in updatedInvoice.CustomerInvoiceGroupLines ?? new List<CustomerInvoiceGroupLineDto>())
             {
                 existingInvoice.CustomerInvoiceGroupLines.Add(new CustomerInvoiceGroupLine
                 {
@@ -270,7 +270,7 @@ namespace WebAPI.Services
                     SubTotalAmount = groupLineDto.SubTotalAmount,
                     VatAmount = groupLineDto.VatAmount,
                     TotalAmount = groupLineDto.TotalAmount,
-                    GroupItemLines = groupLineDto.GroupItemLines.Select(gi => new CustomerInvoiceGroupItemLine
+                    GroupItemLines = (groupLineDto.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>()).Select(gi => new CustomerInvoiceGroupItemLine
                     {
                         GroupItemLineId = gi.GroupItemLineId == Guid.Empty ? Guid.NewGuid() : gi.GroupItemLineId,
                         CustomerInvoiceGroupLine_id = gi.CustomerInvoiceGroupLine_id,
@@ -288,6 +288,10 @@ namespace WebAPI.Services
         private async Task ValidateInvoiceCalculationAsync(CustomerInvoiceDto dto)
         {
             if (dto == null) throw new ArgumentException("Invoice data is required.");
+            if (dto.Customer_id == Guid.Empty) throw new ArgumentException("Customer is required.");
+            if (dto.User_id == Guid.Empty) throw new ArgumentException("User is required.");
+            if (dto.InvoiceDate == default) throw new ArgumentException("Invoice date is required.");
+            if (dto.Vat_id == Guid.Empty) throw new ArgumentException("VAT is required.");
 
             var vat = await _context.VATs.AsNoTracking()
                 .FirstOrDefaultAsync(v => v.VatId == dto.Vat_id)
@@ -297,12 +301,16 @@ namespace WebAPI.Services
             var groups = dto.CustomerInvoiceGroupLines ?? new List<CustomerInvoiceGroupLineDto>();
 
             var itemCount = lines.Count + groups.Sum(g =>
-                (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>()).Count);
+                (g?.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>()).Count);
             if (itemCount == 0)
                 throw new ArgumentException("An invoice must contain at least one item.");
+            if (groups.Any(g => g == null))
+                throw new ArgumentException("Invoice group line is invalid.");
 
             foreach (var line in lines)
             {
+                if (line == null) throw new ArgumentException("Invoice line is invalid.");
+                if (line.Item_id == Guid.Empty) throw new ArgumentException("Line item is required.");
                 if (line.Quantity <= 0)
                     throw new ArgumentException("Line quantity must be greater than zero.");
                 if (line.Price < 0)
@@ -313,6 +321,9 @@ namespace WebAPI.Services
             {
                 foreach (var groupItem in group.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>())
                 {
+                    if (groupItem == null) throw new ArgumentException($"Group line '{group.Title}' item is invalid.");
+                    if (groupItem.Item_id == Guid.Empty)
+                        throw new ArgumentException($"Group line '{group.Title}' item is required.");
                     if (groupItem.Quantity <= 0)
                         throw new ArgumentException($"Group line '{group.Title}' item quantity must be greater than zero.");
                     if (groupItem.Price < 0)
