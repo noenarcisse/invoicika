@@ -23,7 +23,15 @@ runtime:
         console.log(data.customerInvoiceId)
         data.customerInvoiceLines[0].invoiceLineId = uuidv4()
 
-        data.customerInvoiceLines[0].quantity = 'a'
+        const quantity = 'a'
+        const price = data.customerInvoiceLines[0].price
+
+        data.customerInvoiceLines[0].quantity = quantity
+
+        const tva = data.subTotalAmount / data.vatAmount
+        data.subTotalAmount = price * quantity
+        data.vatAmount = data.subTotalAmount * tva / 100
+        data.totalAmount = data.subTotalAmount + data.vatAmount
 
         req.setHeader("Content-type", "application/json")
         req.setBody(data)
