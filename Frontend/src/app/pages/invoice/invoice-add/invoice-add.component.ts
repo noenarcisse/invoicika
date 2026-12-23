@@ -166,10 +166,15 @@ export class InvoiceAddComponent implements OnInit {
           this.router.navigate(['/invoices/all']); // Redirect after success
         },
         error: (err) => {
-          this.message.error('Error adding invoice');
+          this.message.error(
+            typeof err.error === 'string' ? err.error : 'Error adding invoice'
+          );
           console.error('Error adding invoice:', err);
         },
       });
+    } else {
+      this.validateForm.markAllAsTouched();
+      this.message.error('Please fill in all required fields');
     }
   }
 
