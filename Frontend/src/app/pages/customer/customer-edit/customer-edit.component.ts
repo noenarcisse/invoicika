@@ -1,18 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AbstractControl, FormControl, FormGroup, NonNullableFormBuilder, ValidatorFn, Validators } from '@angular/forms';
+import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { CustomerService } from 'src/app/services/customer.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
-
-const EMAIL_REGEX = /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~-]+)*@[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?(?:\.[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?)+$/u;
-
-const customerEmailValidator: ValidatorFn = (control: AbstractControl) => {
-  const value = control.value;
-  if (!value) {
-    return null;
-  }
-  return typeof value === 'string' && EMAIL_REGEX.test(value) ? null : { email: true };
-};
+import { customerEmailValidator } from 'src/app/utils/validators';
 
 @Component({
   selector: 'app-customer-edit',
