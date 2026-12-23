@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict qhff90ICc7aKi6Gtc6bOgMgNRflhnw7w7K9pCEUh80fjQHRMoxuMfm5VzEvyMjJ
+\restrict C4vTp094pL1H4in6hviZlvS4eIRo6ynEYIa4IF7dO79ovCMDycJAoEwYcdNmKAz
 
 -- Dumped from database version 16.15 (Debian 16.15-1.pgdg13+2)
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-12-04 08:45:48
+-- Started on 2026-12-10 17:11:58
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -22,7 +22,7 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- TOC entry 5 (class 2615 OID 17536)
+-- TOC entry 5 (class 2615 OID 21790)
 -- Name: public; Type: SCHEMA; Schema: -; Owner: postgres
 --
 
@@ -32,7 +32,7 @@ SET row_security = off;
 ALTER SCHEMA public OWNER TO postgres;
 
 --
--- TOC entry 3513 (class 0 OID 0)
+-- TOC entry 3515 (class 0 OID 0)
 -- Dependencies: 5
 -- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: postgres
 --
@@ -45,7 +45,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- TOC entry 215 (class 1259 OID 17537)
+-- TOC entry 215 (class 1259 OID 21791)
 -- Name: CustomerInvoiceGroupItemLines; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -61,7 +61,7 @@ CREATE TABLE public."CustomerInvoiceGroupItemLines" (
 ALTER TABLE public."CustomerInvoiceGroupItemLines" OWNER TO postgres;
 
 --
--- TOC entry 216 (class 1259 OID 17540)
+-- TOC entry 216 (class 1259 OID 21794)
 -- Name: CustomerInvoiceGroupLines; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -79,7 +79,7 @@ CREATE TABLE public."CustomerInvoiceGroupLines" (
 ALTER TABLE public."CustomerInvoiceGroupLines" OWNER TO postgres;
 
 --
--- TOC entry 217 (class 1259 OID 17545)
+-- TOC entry 217 (class 1259 OID 21799)
 -- Name: CustomerInvoiceLines; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -95,7 +95,7 @@ CREATE TABLE public."CustomerInvoiceLines" (
 ALTER TABLE public."CustomerInvoiceLines" OWNER TO postgres;
 
 --
--- TOC entry 218 (class 1259 OID 17548)
+-- TOC entry 218 (class 1259 OID 21802)
 -- Name: CustomerInvoices; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -117,7 +117,7 @@ CREATE TABLE public."CustomerInvoices" (
 ALTER TABLE public."CustomerInvoices" OWNER TO postgres;
 
 --
--- TOC entry 219 (class 1259 OID 17552)
+-- TOC entry 219 (class 1259 OID 21806)
 -- Name: Customers; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -126,7 +126,7 @@ CREATE TABLE public."Customers" (
     "Name" character varying(256) NOT NULL,
     "Address" character varying(512),
     "PhoneNumber" character varying(50),
-    "Email" character varying(256),
+    "Email" character varying(256) NOT NULL,
     "CreationDate" timestamp with time zone NOT NULL,
     "UpdateDate" timestamp with time zone
 );
@@ -135,7 +135,7 @@ CREATE TABLE public."Customers" (
 ALTER TABLE public."Customers" OWNER TO postgres;
 
 --
--- TOC entry 220 (class 1259 OID 17557)
+-- TOC entry 220 (class 1259 OID 21811)
 -- Name: ItemGroupItems; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -149,7 +149,7 @@ CREATE TABLE public."ItemGroupItems" (
 ALTER TABLE public."ItemGroupItems" OWNER TO postgres;
 
 --
--- TOC entry 221 (class 1259 OID 17560)
+-- TOC entry 221 (class 1259 OID 21814)
 -- Name: ItemGroups; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -164,7 +164,7 @@ CREATE TABLE public."ItemGroups" (
 ALTER TABLE public."ItemGroups" OWNER TO postgres;
 
 --
--- TOC entry 222 (class 1259 OID 17565)
+-- TOC entry 222 (class 1259 OID 21819)
 -- Name: Items; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -184,7 +184,7 @@ CREATE TABLE public."Items" (
 ALTER TABLE public."Items" OWNER TO postgres;
 
 --
--- TOC entry 223 (class 1259 OID 17570)
+-- TOC entry 223 (class 1259 OID 21824)
 -- Name: Users; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -203,7 +203,7 @@ CREATE TABLE public."Users" (
 ALTER TABLE public."Users" OWNER TO postgres;
 
 --
--- TOC entry 224 (class 1259 OID 17576)
+-- TOC entry 224 (class 1259 OID 21830)
 -- Name: VATs; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -217,7 +217,7 @@ CREATE TABLE public."VATs" (
 ALTER TABLE public."VATs" OWNER TO postgres;
 
 --
--- TOC entry 225 (class 1259 OID 17579)
+-- TOC entry 225 (class 1259 OID 21833)
 -- Name: __EFMigrationsHistory; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -230,7 +230,7 @@ CREATE TABLE public."__EFMigrationsHistory" (
 ALTER TABLE public."__EFMigrationsHistory" OWNER TO postgres;
 
 --
--- TOC entry 3497 (class 0 OID 17537)
+-- TOC entry 3499 (class 0 OID 21791)
 -- Dependencies: 215
 -- Data for Name: CustomerInvoiceGroupItemLines; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -240,7 +240,7 @@ COPY public."CustomerInvoiceGroupItemLines" ("GroupItemLineId", "CustomerInvoice
 
 
 --
--- TOC entry 3498 (class 0 OID 17540)
+-- TOC entry 3500 (class 0 OID 21794)
 -- Dependencies: 216
 -- Data for Name: CustomerInvoiceGroupLines; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -250,7 +250,7 @@ COPY public."CustomerInvoiceGroupLines" ("InvoiceGroupLineId", "CustomerInvoice_
 
 
 --
--- TOC entry 3499 (class 0 OID 17545)
+-- TOC entry 3501 (class 0 OID 21799)
 -- Dependencies: 217
 -- Data for Name: CustomerInvoiceLines; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -263,7 +263,7 @@ b9801767-f10f-412f-ac8c-0e8e86735baa	02e64fac-d396-46f0-866c-3c9449269e52	322bd6
 
 
 --
--- TOC entry 3500 (class 0 OID 17548)
+-- TOC entry 3502 (class 0 OID 21802)
 -- Dependencies: 218
 -- Data for Name: CustomerInvoices; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -276,7 +276,7 @@ COPY public."CustomerInvoices" ("CustomerInvoiceId", "Customer_id", "User_id", "
 
 
 --
--- TOC entry 3501 (class 0 OID 17552)
+-- TOC entry 3503 (class 0 OID 21806)
 -- Dependencies: 219
 -- Data for Name: Customers; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -294,7 +294,7 @@ e0d85513-d268-4495-8281-e17da2d7dee9	Tony Soprano	14 Aspen Drive, North Caldwell
 
 
 --
--- TOC entry 3502 (class 0 OID 17557)
+-- TOC entry 3504 (class 0 OID 21811)
 -- Dependencies: 220
 -- Data for Name: ItemGroupItems; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -304,7 +304,7 @@ COPY public."ItemGroupItems" ("ItemGroupItemId", "ItemGroup_id", "Item_id") FROM
 
 
 --
--- TOC entry 3503 (class 0 OID 17560)
+-- TOC entry 3505 (class 0 OID 21814)
 -- Dependencies: 221
 -- Data for Name: ItemGroups; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -316,7 +316,7 @@ e6ca72a9-5b8d-47df-a125-51ef649ce77e	Meubles	Ce sont des meubles	7d9ac886-5d80-4
 
 
 --
--- TOC entry 3504 (class 0 OID 17565)
+-- TOC entry 3506 (class 0 OID 21819)
 -- Dependencies: 222
 -- Data for Name: Items; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -331,7 +331,7 @@ ce0cc21f-fcf6-44e3-8661-ce88c6037ce1	Pokemon bleu	Attrapez les tous	100.00	370.0
 
 
 --
--- TOC entry 3505 (class 0 OID 17570)
+-- TOC entry 3507 (class 0 OID 21824)
 -- Dependencies: 223
 -- Data for Name: Users; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -346,7 +346,7 @@ feb17510-0053-497e-932c-6257d1948c39	AFK	afk@google.be	/uploads/invoicika.png	F/
 
 
 --
--- TOC entry 3506 (class 0 OID 17576)
+-- TOC entry 3508 (class 0 OID 21830)
 -- Dependencies: 224
 -- Data for Name: VATs; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -359,7 +359,7 @@ e816b291-c5c2-4b85-96e6-b59c825d17dc	5.00	2026-09-11 10:00:00.056445+00
 
 
 --
--- TOC entry 3507 (class 0 OID 17579)
+-- TOC entry 3509 (class 0 OID 21833)
 -- Dependencies: 225
 -- Data for Name: __EFMigrationsHistory; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -369,11 +369,13 @@ COPY public."__EFMigrationsHistory" ("MigrationId", "ProductVersion") FROM stdin
 20251225205236_item-groups	10.0.0
 20251228233312_introduce-invoice-status	10.0.0
 20261130110944_RemoveRolesTable	10.0.0
+20261207122350_UniqueUserEmail	10.0.0
+20261210143922_UniqueVatPercentage	10.0.0
 \.
 
 
 --
--- TOC entry 3311 (class 2606 OID 17583)
+-- TOC entry 3311 (class 2606 OID 21837)
 -- Name: CustomerInvoiceGroupItemLines PK_CustomerInvoiceGroupItemLines; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -382,7 +384,7 @@ ALTER TABLE ONLY public."CustomerInvoiceGroupItemLines"
 
 
 --
--- TOC entry 3314 (class 2606 OID 17585)
+-- TOC entry 3314 (class 2606 OID 21839)
 -- Name: CustomerInvoiceGroupLines PK_CustomerInvoiceGroupLines; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -391,7 +393,7 @@ ALTER TABLE ONLY public."CustomerInvoiceGroupLines"
 
 
 --
--- TOC entry 3318 (class 2606 OID 17587)
+-- TOC entry 3318 (class 2606 OID 21841)
 -- Name: CustomerInvoiceLines PK_CustomerInvoiceLines; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -400,7 +402,7 @@ ALTER TABLE ONLY public."CustomerInvoiceLines"
 
 
 --
--- TOC entry 3323 (class 2606 OID 17589)
+-- TOC entry 3323 (class 2606 OID 21843)
 -- Name: CustomerInvoices PK_CustomerInvoices; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -409,7 +411,7 @@ ALTER TABLE ONLY public."CustomerInvoices"
 
 
 --
--- TOC entry 3325 (class 2606 OID 17591)
+-- TOC entry 3325 (class 2606 OID 21845)
 -- Name: Customers PK_Customers; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -418,7 +420,7 @@ ALTER TABLE ONLY public."Customers"
 
 
 --
--- TOC entry 3329 (class 2606 OID 17593)
+-- TOC entry 3329 (class 2606 OID 21847)
 -- Name: ItemGroupItems PK_ItemGroupItems; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -427,7 +429,7 @@ ALTER TABLE ONLY public."ItemGroupItems"
 
 
 --
--- TOC entry 3332 (class 2606 OID 17595)
+-- TOC entry 3332 (class 2606 OID 21849)
 -- Name: ItemGroups PK_ItemGroups; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -436,7 +438,7 @@ ALTER TABLE ONLY public."ItemGroups"
 
 
 --
--- TOC entry 3335 (class 2606 OID 17597)
+-- TOC entry 3335 (class 2606 OID 21851)
 -- Name: Items PK_Items; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -445,7 +447,7 @@ ALTER TABLE ONLY public."Items"
 
 
 --
--- TOC entry 3337 (class 2606 OID 17599)
+-- TOC entry 3338 (class 2606 OID 21853)
 -- Name: Users PK_Users; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -454,7 +456,7 @@ ALTER TABLE ONLY public."Users"
 
 
 --
--- TOC entry 3339 (class 2606 OID 17601)
+-- TOC entry 3341 (class 2606 OID 21855)
 -- Name: VATs PK_VATs; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -463,7 +465,7 @@ ALTER TABLE ONLY public."VATs"
 
 
 --
--- TOC entry 3341 (class 2606 OID 17603)
+-- TOC entry 3343 (class 2606 OID 21857)
 -- Name: __EFMigrationsHistory PK___EFMigrationsHistory; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -472,7 +474,7 @@ ALTER TABLE ONLY public."__EFMigrationsHistory"
 
 
 --
--- TOC entry 3308 (class 1259 OID 17604)
+-- TOC entry 3308 (class 1259 OID 21858)
 -- Name: IX_CustomerInvoiceGroupItemLines_CustomerInvoiceGroupLine_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -480,7 +482,7 @@ CREATE INDEX "IX_CustomerInvoiceGroupItemLines_CustomerInvoiceGroupLine_id" ON p
 
 
 --
--- TOC entry 3309 (class 1259 OID 17605)
+-- TOC entry 3309 (class 1259 OID 21859)
 -- Name: IX_CustomerInvoiceGroupItemLines_Item_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -488,7 +490,7 @@ CREATE INDEX "IX_CustomerInvoiceGroupItemLines_Item_id" ON public."CustomerInvoi
 
 
 --
--- TOC entry 3312 (class 1259 OID 17606)
+-- TOC entry 3312 (class 1259 OID 21860)
 -- Name: IX_CustomerInvoiceGroupLines_CustomerInvoice_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -496,7 +498,7 @@ CREATE INDEX "IX_CustomerInvoiceGroupLines_CustomerInvoice_id" ON public."Custom
 
 
 --
--- TOC entry 3315 (class 1259 OID 17607)
+-- TOC entry 3315 (class 1259 OID 21861)
 -- Name: IX_CustomerInvoiceLines_CustomerInvoice_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -504,7 +506,7 @@ CREATE INDEX "IX_CustomerInvoiceLines_CustomerInvoice_id" ON public."CustomerInv
 
 
 --
--- TOC entry 3316 (class 1259 OID 17608)
+-- TOC entry 3316 (class 1259 OID 21862)
 -- Name: IX_CustomerInvoiceLines_Item_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -512,7 +514,7 @@ CREATE INDEX "IX_CustomerInvoiceLines_Item_id" ON public."CustomerInvoiceLines" 
 
 
 --
--- TOC entry 3319 (class 1259 OID 17609)
+-- TOC entry 3319 (class 1259 OID 21863)
 -- Name: IX_CustomerInvoices_Customer_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -520,7 +522,7 @@ CREATE INDEX "IX_CustomerInvoices_Customer_id" ON public."CustomerInvoices" USIN
 
 
 --
--- TOC entry 3320 (class 1259 OID 17610)
+-- TOC entry 3320 (class 1259 OID 21864)
 -- Name: IX_CustomerInvoices_User_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -528,7 +530,7 @@ CREATE INDEX "IX_CustomerInvoices_User_id" ON public."CustomerInvoices" USING bt
 
 
 --
--- TOC entry 3321 (class 1259 OID 17611)
+-- TOC entry 3321 (class 1259 OID 21865)
 -- Name: IX_CustomerInvoices_Vat_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -536,7 +538,7 @@ CREATE INDEX "IX_CustomerInvoices_Vat_id" ON public."CustomerInvoices" USING btr
 
 
 --
--- TOC entry 3326 (class 1259 OID 17612)
+-- TOC entry 3326 (class 1259 OID 21866)
 -- Name: IX_ItemGroupItems_ItemGroup_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -544,7 +546,7 @@ CREATE INDEX "IX_ItemGroupItems_ItemGroup_id" ON public."ItemGroupItems" USING b
 
 
 --
--- TOC entry 3327 (class 1259 OID 17613)
+-- TOC entry 3327 (class 1259 OID 21867)
 -- Name: IX_ItemGroupItems_Item_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -552,7 +554,7 @@ CREATE INDEX "IX_ItemGroupItems_Item_id" ON public."ItemGroupItems" USING btree 
 
 
 --
--- TOC entry 3330 (class 1259 OID 17614)
+-- TOC entry 3330 (class 1259 OID 21868)
 -- Name: IX_ItemGroups_User_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -560,7 +562,7 @@ CREATE INDEX "IX_ItemGroups_User_id" ON public."ItemGroups" USING btree ("User_i
 
 
 --
--- TOC entry 3333 (class 1259 OID 17615)
+-- TOC entry 3333 (class 1259 OID 21869)
 -- Name: IX_Items_User_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -568,7 +570,23 @@ CREATE INDEX "IX_Items_User_id" ON public."Items" USING btree ("User_id");
 
 
 --
--- TOC entry 3342 (class 2606 OID 17616)
+-- TOC entry 3336 (class 1259 OID 21931)
+-- Name: IX_Users_EmailAddress; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE UNIQUE INDEX "IX_Users_EmailAddress" ON public."Users" USING btree ("EmailAddress");
+
+
+--
+-- TOC entry 3339 (class 1259 OID 21932)
+-- Name: IX_VATs_Percentage; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE UNIQUE INDEX "IX_VATs_Percentage" ON public."VATs" USING btree ("Percentage");
+
+
+--
+-- TOC entry 3344 (class 2606 OID 21870)
 -- Name: CustomerInvoiceGroupItemLines FK_CustomerInvoiceGroupItemLines_CustomerInvoiceGroupLines_Cus~; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -577,7 +595,7 @@ ALTER TABLE ONLY public."CustomerInvoiceGroupItemLines"
 
 
 --
--- TOC entry 3343 (class 2606 OID 17621)
+-- TOC entry 3345 (class 2606 OID 21875)
 -- Name: CustomerInvoiceGroupItemLines FK_CustomerInvoiceGroupItemLines_Items_Item_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -586,7 +604,7 @@ ALTER TABLE ONLY public."CustomerInvoiceGroupItemLines"
 
 
 --
--- TOC entry 3344 (class 2606 OID 17626)
+-- TOC entry 3346 (class 2606 OID 21880)
 -- Name: CustomerInvoiceGroupLines FK_CustomerInvoiceGroupLines_CustomerInvoices_CustomerInvoice_~; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -595,7 +613,7 @@ ALTER TABLE ONLY public."CustomerInvoiceGroupLines"
 
 
 --
--- TOC entry 3345 (class 2606 OID 17631)
+-- TOC entry 3347 (class 2606 OID 21885)
 -- Name: CustomerInvoiceLines FK_CustomerInvoiceLines_CustomerInvoices_CustomerInvoice_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -604,7 +622,7 @@ ALTER TABLE ONLY public."CustomerInvoiceLines"
 
 
 --
--- TOC entry 3346 (class 2606 OID 17636)
+-- TOC entry 3348 (class 2606 OID 21890)
 -- Name: CustomerInvoiceLines FK_CustomerInvoiceLines_Items_Item_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -613,7 +631,7 @@ ALTER TABLE ONLY public."CustomerInvoiceLines"
 
 
 --
--- TOC entry 3347 (class 2606 OID 17641)
+-- TOC entry 3349 (class 2606 OID 21895)
 -- Name: CustomerInvoices FK_CustomerInvoices_Customers_Customer_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -622,7 +640,7 @@ ALTER TABLE ONLY public."CustomerInvoices"
 
 
 --
--- TOC entry 3348 (class 2606 OID 17646)
+-- TOC entry 3350 (class 2606 OID 21900)
 -- Name: CustomerInvoices FK_CustomerInvoices_Users_User_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -631,7 +649,7 @@ ALTER TABLE ONLY public."CustomerInvoices"
 
 
 --
--- TOC entry 3349 (class 2606 OID 17651)
+-- TOC entry 3351 (class 2606 OID 21905)
 -- Name: CustomerInvoices FK_CustomerInvoices_VATs_Vat_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -640,7 +658,7 @@ ALTER TABLE ONLY public."CustomerInvoices"
 
 
 --
--- TOC entry 3350 (class 2606 OID 17656)
+-- TOC entry 3352 (class 2606 OID 21910)
 -- Name: ItemGroupItems FK_ItemGroupItems_ItemGroups_ItemGroup_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -649,7 +667,7 @@ ALTER TABLE ONLY public."ItemGroupItems"
 
 
 --
--- TOC entry 3351 (class 2606 OID 17661)
+-- TOC entry 3353 (class 2606 OID 21915)
 -- Name: ItemGroupItems FK_ItemGroupItems_Items_Item_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -658,7 +676,7 @@ ALTER TABLE ONLY public."ItemGroupItems"
 
 
 --
--- TOC entry 3352 (class 2606 OID 17666)
+-- TOC entry 3354 (class 2606 OID 21920)
 -- Name: ItemGroups FK_ItemGroups_Users_User_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -667,7 +685,7 @@ ALTER TABLE ONLY public."ItemGroups"
 
 
 --
--- TOC entry 3353 (class 2606 OID 17671)
+-- TOC entry 3355 (class 2606 OID 21925)
 -- Name: Items FK_Items_Users_User_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -676,7 +694,7 @@ ALTER TABLE ONLY public."Items"
 
 
 --
--- TOC entry 3514 (class 0 OID 0)
+-- TOC entry 3516 (class 0 OID 0)
 -- Dependencies: 5
 -- Name: SCHEMA public; Type: ACL; Schema: -; Owner: postgres
 --
@@ -684,11 +702,11 @@ ALTER TABLE ONLY public."Items"
 REVOKE USAGE ON SCHEMA public FROM PUBLIC;
 
 
--- Completed on 2026-12-04 08:45:48
+-- Completed on 2026-12-10 17:11:58
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict qhff90ICc7aKi6Gtc6bOgMgNRflhnw7w7K9pCEUh80fjQHRMoxuMfm5VzEvyMjJ
+\unrestrict C4vTp094pL1H4in6hviZlvS4eIRo6ynEYIa4IF7dO79ovCMDycJAoEwYcdNmKAz
 
