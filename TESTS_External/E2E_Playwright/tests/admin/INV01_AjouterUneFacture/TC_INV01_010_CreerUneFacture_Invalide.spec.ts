@@ -1,5 +1,6 @@
 import { InvoicesAddPage } from "@models/InvoicesAddPage.ts";
 import { expect, test } from "@playwright/test";
+import { getToken } from "@helpers/adminToken.ts";
 
 /***
  * The frontend doesn't display any errors. Should be added later in the tests
@@ -8,6 +9,7 @@ test.describe("Tests négatifs d'ajout d'une facture", {
     tag: "@invoices",
 }, () => {
     let guuidsSeenBefore = new Set<string>();
+    const token = getToken();
 
     test.beforeEach(async ({ page }) => {
         await page.goto("/invoices/all");
@@ -33,6 +35,11 @@ test.describe("Tests négatifs d'ajout d'une facture", {
             if (!guuidsSeenBefore.has(id)) {
                 const res = await request.delete(
                     `http://localhost:5000/api/CustomerInvoices/${id}`,
+                    {
+                        headers: {
+                            ["Authorization"]: `Bearer ${token}`,
+                        },
+                    },
                 );
                 // console.log(res.status());
                 expect(res.ok()).toBeTruthy();
@@ -51,10 +58,6 @@ test.describe("Tests négatifs d'ajout d'une facture", {
 
         await invAdd.minusButton.click();
 
-        //soft temp, honnetement je laisse juste prouver plus loin que ca passe
-        //mais en cas d'err le bouton est en général disabled dans l'app donc
-        // await invAdd.expectSubmitDisabled(true);
-
         await invAdd.submit();
         await invAdd.expectNoItemError();
 
@@ -69,8 +72,9 @@ test.describe("Tests négatifs d'ajout d'une facture", {
         await invAdd.selectCustomer(/jotaro/i);
         await invAdd.fillDate();
 
-        await invAdd.expectSubmitDisabled(true);
         await invAdd.submit();
+        await invAdd.expectRequiredFieldsError();
+
         //pas de redir
         await expect(page).toHaveURL("/invoices/add");
     });
@@ -81,8 +85,8 @@ test.describe("Tests négatifs d'ajout d'une facture", {
         await invAdd.fillDate();
         await invAdd.selectItem(/billy/i);
 
-        await invAdd.expectSubmitDisabled(true);
         await invAdd.submit();
+        await invAdd.expectRequiredFieldsError();
         //pas de redir
         await expect(page).toHaveURL("/invoices/add");
     });
@@ -93,8 +97,8 @@ test.describe("Tests négatifs d'ajout d'une facture", {
         await invAdd.selectCustomer(/jotaro/i);
         await invAdd.selectItem(/billy/i);
 
-        await invAdd.expectSubmitDisabled(true);
         await invAdd.submit();
+        await invAdd.expectRequiredFieldsError();
         //pas de redir
         await expect(page).toHaveURL("/invoices/add");
     });

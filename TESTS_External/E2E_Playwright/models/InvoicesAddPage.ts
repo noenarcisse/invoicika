@@ -14,6 +14,7 @@ export class InvoicesAddPage {
     readonly minusButton: Locator;
 
     readonly noItemErrorMsg = /An invoice must contain at least one item/i;
+    readonly requiredFieldsErrorMsg = /Please fill in all required fields/i;
 
     //todo : voir comms dans le ctor
     constructor(p: Page) {
@@ -87,5 +88,9 @@ export class InvoicesAddPage {
 
     async expectNoItemError(soft: boolean = false) {
         await this.expectErrorMsg(this.noItemErrorMsg, soft);
+    }
+
+    async expectRequiredFieldsError(soft: boolean = false) {
+        await this.expectErrorMsg(this.requiredFieldsErrorMsg, soft);
     }
 }
