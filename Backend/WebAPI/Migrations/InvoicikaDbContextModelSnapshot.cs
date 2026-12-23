@@ -132,7 +132,12 @@ namespace WebAPI.Migrations
 
                     b.HasIndex("Item_id");
 
-                    b.ToTable("CustomerInvoiceGroupItemLines");
+                    b.ToTable("CustomerInvoiceGroupItemLines", t =>
+                        {
+                            t.HasCheckConstraint("CK_CustomerInvoiceGroupItemLines_Price_NonNegative", "\"Price\" >= 0");
+
+                            t.HasCheckConstraint("CK_CustomerInvoiceGroupItemLines_Quantity_NonNegative", "\"Quantity\" >= 0");
+                        });
                 });
 
             modelBuilder.Entity("WebAPI.Models.CustomerInvoiceGroupLine", b =>
@@ -193,7 +198,12 @@ namespace WebAPI.Migrations
 
                     b.HasIndex("Item_id");
 
-                    b.ToTable("CustomerInvoiceLines");
+                    b.ToTable("CustomerInvoiceLines", t =>
+                        {
+                            t.HasCheckConstraint("CK_CustomerInvoiceLines_Price_NonNegative", "\"Price\" >= 0");
+
+                            t.HasCheckConstraint("CK_CustomerInvoiceLines_Quantity_NonNegative", "\"Quantity\" >= 0");
+                        });
                 });
 
             modelBuilder.Entity("WebAPI.Models.Item", b =>
