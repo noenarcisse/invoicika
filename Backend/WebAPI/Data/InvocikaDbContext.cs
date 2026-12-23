@@ -41,6 +41,20 @@ namespace WebAPI.Data
                 .WithMany(i => i.CustomerInvoiceLines)
                 .HasForeignKey(cil => cil.Item_id)
                 .OnDelete(DeleteBehavior.Restrict); // Prevent cascade delete, keeps foreign key reference intact
+
+            modelBuilder.Entity<CustomerInvoiceLine>()
+                .ToTable(t =>
+                {
+                    t.HasCheckConstraint("CK_CustomerInvoiceLines_Quantity_NonNegative", "\"Quantity\" >= 0");
+                    t.HasCheckConstraint("CK_CustomerInvoiceLines_Price_NonNegative", "\"Price\" >= 0");
+                });
+
+            modelBuilder.Entity<CustomerInvoiceGroupItemLine>()
+                .ToTable(t =>
+                {
+                    t.HasCheckConstraint("CK_CustomerInvoiceGroupItemLines_Quantity_NonNegative", "\"Quantity\" >= 0");
+                    t.HasCheckConstraint("CK_CustomerInvoiceGroupItemLines_Price_NonNegative", "\"Price\" >= 0");
+                });
         }
 
     }

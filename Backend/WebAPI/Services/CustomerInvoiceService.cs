@@ -301,6 +301,25 @@ namespace WebAPI.Services
             if (itemCount == 0)
                 throw new ArgumentException("An invoice must contain at least one item.");
 
+            foreach (var line in lines)
+            {
+                if (line.Quantity <= 0)
+                    throw new ArgumentException("Line quantity must be greater than zero.");
+                if (line.Price < 0)
+                    throw new ArgumentException("Line price cannot be negative.");
+            }
+
+            foreach (var group in groups)
+            {
+                foreach (var groupItem in group.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>())
+                {
+                    if (groupItem.Quantity <= 0)
+                        throw new ArgumentException($"Group line '{group.Title}' item quantity must be greater than zero.");
+                    if (groupItem.Price < 0)
+                        throw new ArgumentException($"Group line '{group.Title}' item price cannot be negative.");
+                }
+            }
+
             var linesSubTotal = lines.Sum(l => l.Quantity * l.Price);
             var groupsSubTotal = groups.Sum(g =>
                 (g.GroupItemLines ?? new List<CustomerInvoiceGroupItemLineDto>())
