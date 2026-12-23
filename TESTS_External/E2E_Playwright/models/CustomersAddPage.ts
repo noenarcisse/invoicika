@@ -72,6 +72,6 @@ export class CustomersAddPage {
     }
 
     async expectErrorMessage(e: string | RegExp, timeout?: number) {
-        await expect(this.page.getByText(e)).not.toBeVisible({ timeout });
+        await expect(this.page.getByText(e)).toBeVisible({ timeout });
     }
 }

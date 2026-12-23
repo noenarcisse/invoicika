@@ -11,6 +11,7 @@ test("ajouter un client avec email réussit", {
 
     await cusadd.addCustomer({
         name: "Smitty Werbenjägermanjansen",
+        address: "Bikini Bottom",
         email: "smitty@werberjagermanjansen.com",
     });
 
@@ -29,6 +30,7 @@ test("ajouter un client sans email échoue", {
 
     await cusadd.addCustomer({
         name: "Smitty Werbenjägermanjansen",
+        address: "Bikini Bottom",
         email: "",
     });
     cusadd.expectSubmitDisabled();
