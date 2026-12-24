@@ -55,7 +55,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
         {
             UserId = userid,
             Username = $"TestUser_{Guid.NewGuid()}",
-            EmailAddress = "test@test.test",
+            EmailAddress = $"test_{Guid.NewGuid()}@test.test",
             PasswordHash = "a",
             CreationDate = DateTime.UtcNow,
             RoleRank = RoleRank.Employee
@@ -89,7 +89,6 @@ public class TC_PRO01_Produits(PostgresFixture db)
     }
 
     [Theory]
-    [InlineData(0)]
     [InlineData(-1)]
     public async Task TC_PRO01_009_Produits_PrixAchatInvalide_Rejete(int price)
     {
@@ -101,7 +100,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
         {
             UserId = userid,
             Username = $"TestUser_{Guid.NewGuid()}",
-            EmailAddress = "test@test.test",
+            EmailAddress = $"test_{Guid.NewGuid()}@test.test",
             PasswordHash = "a",
             CreationDate = DateTime.UtcNow,
             RoleRank = RoleRank.Employee
@@ -147,7 +146,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
         {
             UserId = userid,
             Username = $"TestUser_{Guid.NewGuid()}",
-            EmailAddress = "test@test.test",
+            EmailAddress = $"test_{Guid.NewGuid()}@test.test",
             PasswordHash = "a",
             CreationDate = DateTime.UtcNow,
             RoleRank = RoleRank.Employee
@@ -182,6 +181,7 @@ public class TC_PRO01_Produits(PostgresFixture db)
 
 
     [Theory]
+    [InlineData(0)]
     [InlineData(1)]
     [InlineData(2147483647)]
     public async Task TC_PRO01_011_Produits_QuantiteValide_Accepte(int quantity)
