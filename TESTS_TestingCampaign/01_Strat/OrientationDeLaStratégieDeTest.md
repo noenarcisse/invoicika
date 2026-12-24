@@ -97,6 +97,10 @@ La catégorie "PDF" en scope bonus ne sera exécutée que si les conditions pour
 | INV02 | Consulter, modifier, lister les factures |
 | INV03 | Gérer le statut d'une facture (brouillon, envoyée...) |
 | INV04 | Appliquer une TVA à une facture |
+| INV05 | Upload d'une photo de profil |
+| INV06 | Authorisations différenciées entre administrateurs et employés |
+| INV07 | Politique de mot de passe |
+| INV08 | Brute force |
 
 | PRO01 | Créer et gérer des produits |
 
