@@ -88,7 +88,11 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
                 PasswordHash = "hash",
                 RoleRank = RoleRank.Employee
             };
-            var customer = new Customer { Name = $"Customer_{Guid.NewGuid()}" };
+            var customer = new Customer { 
+                Name = $"Customer_{Guid.NewGuid()}",
+                Email = $"test_{Guid.NewGuid()}@gouv.be",
+                Address = "Allan Smitty st. 99"
+            };
             var vat = new VAT { Percentage = 20.00m };
             var invoice = new CustomerInvoice
             {

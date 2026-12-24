@@ -27,7 +27,8 @@ public class TC_DB01_004_SuppressionClient(PostgresFixture db)
         var customer = new Customer
         {
             Name = $"Customer_{Guid.NewGuid()}",
-            Email = $"{Guid.NewGuid()}@test.com"
+            Email = $"{Guid.NewGuid()}@test.com", 
+            Address = "Allan Smitty st. 99"
         };
         var vat = new VAT { Percentage = 20.00m };
 
