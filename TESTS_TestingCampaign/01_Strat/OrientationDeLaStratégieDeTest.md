@@ -117,7 +117,7 @@ La catégorie "PDF" en scope bonus ne sera exécutée que si les conditions pour
 | RM08 | Facture imuable | Facture émise figée : modification de l'article ou du client sans effet sur elle |
 | RM09 | Calcul de la TVA apppliquée | Cohérence des montants : total lignes + groupes = sous-total, sous-total + TVA = total |
 | RM10 | Erreur d'arrondi | Erreur d'arrondi entre arrondi bancaire et mathématique |
-| RM11 | Quantités en nombres naturels et prix en nombre positif | Facture avec quantité ≤ 0 ou prix négatif  |
+| RM11 | Quantités en nombres non négatifs et prix en nombre positif | Facture avec quantité ≤ 0 ou prix négatif  |
 | RM12 | Intégrité des références | Suppression d’un client ou d’un item référencé par une facture |
 | RM13 | Cohérence devise / TVA | Les montants sont exprimés en euros, cohérence devise / TVA |
 | RM14 | Validation des inscrits | L'inscription s'effectue par un simple lien, il faut une validation d'un admin avant de laisser un utilisateur modifier des données sur le site / un statut intermédiaire bloqué |
