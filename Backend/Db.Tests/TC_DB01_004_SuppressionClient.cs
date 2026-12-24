@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Shouldly;
-using WebAPI.Models;
 
 namespace Db.Tests;
 
@@ -13,46 +12,14 @@ namespace Db.Tests;
 [Collection("db")]
 public class TC_DB01_004_SuppressionClient(PostgresFixture db)
 {
-    private async Task<(Guid CustomerId, Guid VatId, Guid InvoiceId)> SeedInvoiceAsync()
-    {
-        await using var ctx = db.CreateContext();
-
-        var user = new User
-        {
-            Username = $"user_{Guid.NewGuid()}",
-            EmailAddress = $"{Guid.NewGuid()}@test.com",
-            PasswordHash = "hash",
-            RoleRank = RoleRank.Employee
-        };
-        var customer = new Customer
-        {
-            Name = $"Customer_{Guid.NewGuid()}",
-            Email = $"{Guid.NewGuid()}@test.com"
-        };
-        var vat = new VAT { Percentage = 20.00m };
-
-        var invoice = new CustomerInvoice
-        {
-            Customer = customer,
-            User = user,
-            VAT = vat,
-            SubTotalAmount = 100.00m,
-            VatAmount = 20.00m,
-            TotalAmount = 120.00m
-        };
-
-        ctx.CustomerInvoices.Add(invoice);
-        await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
-
-        return (customer.CustomerId, vat.VatId, invoice.CustomerInvoiceId);
-    }
-
     [Fact]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_004_SuppressionClient_FactureSupprimee_Bug()
     {
-        var (customerId, _, invoiceId) = await SeedInvoiceAsync();
+        var seed = await db.SeedCustomerInvoiceAsync();
+        var customerId = seed.Customer.CustomerId;
+        var invoiceId = seed.Invoice.CustomerInvoiceId;
 
         await using (var ctx = db.CreateContext())
         {

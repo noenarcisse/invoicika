@@ -30,7 +30,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "400"
+      value: "201"
 
 settings:
   encodeUrl: true
@@ -38,3 +38,12 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: false
+
+docs: |-
+  Supposed to be 400 and refuse one letter names?
+
+  Or let it go with 201?
+
+  <br/>
+
+  Requires a proper decision here

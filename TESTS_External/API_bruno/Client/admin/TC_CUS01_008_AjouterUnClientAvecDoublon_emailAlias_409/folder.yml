@@ -5,3 +5,13 @@ info:
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();
+
+docs:
+  content: |-
+    Skipped
+
+    Currently tolerated to have multiple account
+  type: text/markdown

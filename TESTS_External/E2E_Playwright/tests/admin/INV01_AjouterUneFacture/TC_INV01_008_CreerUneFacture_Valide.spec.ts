@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { InvoicesAddPage } from "@models/InvoicesAddPage.ts";
 import { InvoicesAllPage } from "@models/InvoicesAllPage.ts";
+import { getToken } from "@helpers/adminToken.ts";
 
 test.describe("Test positif d'ajout d'une facture", {
     tag: ["@invoices"],
@@ -27,8 +28,13 @@ test.describe("Test positif d'ajout d'une facture", {
             if (!guuidsSeenBefore.has(id)) {
                 const res = await request.delete(
                     `http://localhost:5000/api/CustomerInvoices/${id}`,
+                    {
+                        headers: {
+                            ["Authorization"]: `Bearer ${getToken()}`,
+                        },
+                    },
                 );
-                // console.log(res.status());
+                console.log(res.status());
                 expect(res.ok()).toBeTruthy();
             }
         }

@@ -122,7 +122,7 @@ test.describe("Tests positifs de modification de client", {
 
         await cusedit.addCustomer({
             name: `${await cusedit.nameInput.inputValue()} 2`,
-            email: `${await cusedit.emailInput.inputValue()} 2`,
+            email: `${await cusedit.emailInput.inputValue()}2`,
             address: `${await cusedit.addressInput.inputValue()} 2`,
         });
 
@@ -144,7 +144,7 @@ test.describe("Tests positifs de modification de client", {
         await cusedit.expectReached();
 
         await cusedit.addEmail("smitty@werberjägermanjensen.com");
-        await cusedit.expectSubmitDisabled();
+        await cusedit.submit();
 
         await cusall.expectReached();
         await cusall.expectErrorMessage(cusall.validationMessage.edit);

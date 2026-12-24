@@ -24,13 +24,13 @@ a ouvrir a long terme pour la presa?
 - [x] DL le cli sur les 2 machines : https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner#windows
 - [x] setup le docker sonar at home :d
 - [ ] Referencer et publier le repo du Squash
-- [-] RM Légales a faire pour la checkist
+- [x] RM Légales a faire pour la checkist
 - [-] Ecriture de la checklist
 - [x] Mettre a jour la docu par rapport au squash (RM, etc.)
-- [ ] Refaire une phase d'explo en front pur, tester les manipulations de claviers j'ai repéré des bugs en passant par PW pour les tests components front
-- [ ] Faire un passage de screenshots et videos intermédiaires pour la présa (squash, jira, bug visuels)
+- [x] Refaire une phase d'explo en front pur, tester les manipulations de claviers j'ai repéré des bugs en passant par PW pour les tests components front
+- [-] Faire un passage de screenshots et videos intermédiaires pour la présa (squash, jira, bug visuels)
 - [x] CI/CD a mettre en place
-- [ ] ramener la config du ci.yml terminée et testé sur la branche training/cicd vers main
+- [-] ramener la config du ci.yml terminée et testé sur la branche training/cicd vers main
 - [ ] finir le fmt.yml et tester sur training/cicd
 - [ ] prep les vulne.yml pour les audit npm et dotnet
 - [x] preparer le AGENTS.MD pour le petit Devin
@@ -70,7 +70,7 @@ a ouvrir a long terme pour la presa?
     https://github.com/noenarcisse/invoicika/blob/main/docker-compose.yml <br>
     https://github.com/noenarcisse/invoicika/blob/main/WebAPI/Dockerfile
     
-- [ ] Add https://github.com/noenarcisse/CS_Flaui/blob/main/.vscode/settings.json
+- [x] Add https://github.com/noenarcisse/CS_Flaui/blob/main/.vscode/settings.json
 - [x] Ajouter NSubstitute (ou Moq pour souffrir)
 - [x] Ajouter Shouldly
 - [x] Install VS a BF, la fenetre de test est loin au dessus de vscode

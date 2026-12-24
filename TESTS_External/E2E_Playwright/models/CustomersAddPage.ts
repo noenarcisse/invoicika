@@ -42,10 +42,10 @@ export class CustomersAddPage {
         await this.addressInput.fill(a);
     }
     async addPhone(p: string) {
-        await this.addressInput.fill(p);
+        await this.phoneInput.fill(p);
     }
     async addEmail(e: string) {
-        await this.addressInput.fill(e);
+        await this.emailInput.fill(e);
     }
 
     async addCustomer(c: Customer) {
@@ -72,6 +72,6 @@ export class CustomersAddPage {
     }
 
     async expectErrorMessage(e: string | RegExp, timeout?: number) {
-        await expect(this.page.getByText(e)).not.toBeVisible({ timeout });
+        await expect(this.page.getByText(e)).toBeVisible({ timeout });
     }
 }

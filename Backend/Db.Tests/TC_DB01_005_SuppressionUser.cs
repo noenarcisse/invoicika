@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Shouldly;
-using WebAPI.Models;
 
 namespace Db.Tests;
 
@@ -16,7 +15,9 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_005_SuppressionUser_ItemSupprime_Bug()
     {
-        var (userId, itemId, _) = await SeedUserItemGroupAsync();
+        var (seedUser, seedItem, _) = await db.SeedUserItemGroupAsync();
+        var userId = seedUser.UserId;
+        var itemId = seedItem.ItemId;
 
         await using (var ctx = db.CreateContext())
         {
@@ -46,7 +47,9 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_005_SuppressionUser_ItemGroupSupprime_Bug()
     {
-        var (userId, _, itemGroupId) = await SeedUserItemGroupAsync();
+        var (seedUser, _, seedGroup) = await db.SeedUserItemGroupAsync();
+        var userId = seedUser.UserId;
+        var itemGroupId = seedGroup.ItemGroupId;
 
         await using (var ctx = db.CreateContext())
         {
@@ -76,36 +79,9 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_005_SuppressionUser_FactureSupprime_Bug()
     {
-        Guid userId;
-        Guid invoiceId;
-
-        await using (var ctx = db.CreateContext())
-        {
-            var user = new User
-            {
-                Username = $"user_{Guid.NewGuid()}",
-                EmailAddress = $"{Guid.NewGuid()}@test.com",
-                PasswordHash = "hash",
-                RoleRank = RoleRank.Employee
-            };
-            var customer = new Customer { Name = $"Customer_{Guid.NewGuid()}" };
-            var vat = new VAT { Percentage = 20.00m };
-            var invoice = new CustomerInvoice
-            {
-                Customer = customer,
-                User = user,
-                VAT = vat,
-                SubTotalAmount = 100.00m,
-                VatAmount = 20.00m,
-                TotalAmount = 120.00m
-            };
-
-            ctx.CustomerInvoices.Add(invoice);
-            await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
-
-            userId = user.UserId;
-            invoiceId = invoice.CustomerInvoiceId;
-        }
+        var seed = await db.SeedCustomerInvoiceAsync();
+        var userId = seed.User.UserId;
+        var invoiceId = seed.Invoice.CustomerInvoiceId;
 
         await using (var ctx = db.CreateContext())
         {
@@ -130,36 +106,4 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
         );
     }
 
-    //PRIVATES
-    private async Task<(Guid UserId, Guid ItemId, Guid ItemGroupId)> SeedUserItemGroupAsync()
-    {
-        await using var ctx = db.CreateContext();
-
-        var user = new User
-        {
-            Username = $"user_{Guid.NewGuid()}",
-            EmailAddress = $"{Guid.NewGuid()}@test.com",
-            PasswordHash = "hash",
-            RoleRank = RoleRank.Employee
-        };
-        var item = new Item
-        {
-            Name = $"Item_{Guid.NewGuid()}",
-            PurchasePrice = 10.00m,
-            SalePrice = 15.00m,
-            Quantity = 1,
-            User = user
-        };
-        var itemGroup = new ItemGroup
-        {
-            Title = $"Group_{Guid.NewGuid()}",
-            User = user
-        };
-
-        ctx.Items.Add(item);
-        ctx.ItemGroups.Add(itemGroup);
-        await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
-
-        return (user.UserId, item.ItemId, itemGroup.ItemGroupId);
-    }
 }

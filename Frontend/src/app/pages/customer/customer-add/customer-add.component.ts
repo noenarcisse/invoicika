@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { CustomerService } from 'src/app/services/customer.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { customerEmailValidator } from 'src/app/utils/validators';
 
 @Component({
   selector: 'app-customer-add',
@@ -27,7 +28,7 @@ export class CustomerAddComponent {
       name: new FormControl<string | null>(null, [Validators.required]),
       address: new FormControl<string | null>(null),
       phoneNumber: new FormControl<string | null>(null),
-      email: new FormControl<string | null>(null, [Validators.email]),
+      email: new FormControl<string | null>(null, [Validators.required, customerEmailValidator]),
     });
   }
 

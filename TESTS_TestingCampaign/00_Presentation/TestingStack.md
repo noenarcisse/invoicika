@@ -12,10 +12,6 @@
 | Bruno | tests API
 | Playwright | tests E2E, tests de composants Frontend
 
-<!-- draft : to be removed entirely? -->
-<!-- | OUT Jasmine, Karma | tests unitaires
-| OUT?Testing Library Angular | tests unitaires -->
-
 ## Exploration
 | outil | utilisation
 |---|---|
@@ -33,8 +29,7 @@
 | outil | utilisation
 |---|---|
 | Git, GitHub, Fork, GitHub Desktop | Source control
-<!-- draft : still missing? -->
-<!-- | GitHub Actions ? | CI/CD -->
+| GitHub Actions | CI/CD
 
 
 ## Dépendences

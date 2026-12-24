@@ -1,6 +1,7 @@
 ﻿using WebAPI.Models;
 using WebAPI.Data;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using WebAPI.Helpers;
 
 namespace WebAPI.Services
@@ -48,14 +49,43 @@ namespace WebAPI.Services
 
         public async Task AddCustomerAsync(Customer customer)
         {
+            if (await _context.Customers.AnyAsync(c => c.Email == customer.Email))
+            {
+                throw new CustomerAlreadyExistsException("Customer email already exists.");
+            }
+
+            if (await _context.Customers.AnyAsync(c => c.CustomerId == customer.CustomerId))
+            {
+                throw new CustomerAlreadyExistsException("Customer id already exists.");
+            }
+
             _context.Customers.Add(customer);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "IX_Customers_Email" })
+            {
+                throw new CustomerAlreadyExistsException("Customer email already exists.", ex);
+            }
         }
 
         public async Task UpdateCustomerAsync(Customer customer)
         {
+            if (await _context.Customers.AnyAsync(c => c.Email == customer.Email && c.CustomerId != customer.CustomerId))
+            {
+                throw new CustomerAlreadyExistsException("Customer email already exists.");
+            }
+
             _context.Customers.Update(customer);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "IX_Customers_Email" })
+            {
+                throw new CustomerAlreadyExistsException("Customer email already exists.", ex);
+            }
         }
 
         public async Task DeleteCustomerAsync(Guid id)

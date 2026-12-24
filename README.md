@@ -5,14 +5,6 @@
 Installer Docker<br>
 https://www.docker.com/products/docker-desktop/
 
-<!-- todo : plus nécéssaire pour l'installer, j'ai redirigé par docker et le psql intenre :D -->
-<!-- Il sert encore pour le statedb.exe par contre -->
-<!-- Installer PostGreSQL<br>
-https://www.postgresql.org/download/ 
-
-Ajouter psql au PATH de la machine
-(C:\Program Files\PostgreSQL\18\bin) -->
-
 ```ps
 git clone https://github.com/noenarcisse/invoicika.git ; cd invoicika
 ```

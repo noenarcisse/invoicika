@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 // vu en manuel, test pour fix et verifier une validation/regression eventuelle
-test("un client est créé quand l'email est rempli, puis vidé", {
-    tag: ["@bugs", "@customers"],
+test.fail("un client est créé quand l'email est rempli, puis vidé", {
+    tag: ["@bugs", "@customers", "@jira-IN-111", "@failed"],
 }, async ({ page }) => {
     await page.goto("/customers/add");
 

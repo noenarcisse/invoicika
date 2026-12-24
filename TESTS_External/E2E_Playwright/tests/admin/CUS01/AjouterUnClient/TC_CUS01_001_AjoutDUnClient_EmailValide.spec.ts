@@ -2,6 +2,7 @@ import { API_BASEURL } from "@data/constants.ts";
 import { CustomersAddPage } from "@models/CustomersAddPage.ts";
 import { CustomersAllPage } from "@models/CustomersAllPage.ts";
 import { test } from "@playwright/test";
+import { getToken } from "@helpers/adminToken.ts";
 
 test.describe("Tests positifs d'ajout d'un client", {
     tag: "@customers",
@@ -21,6 +22,11 @@ test.describe("Tests positifs d'ajout d'un client", {
         for (const s of smitties) {
             await request.delete(
                 `${API_BASEURL}/Customers/${s.customerId}`,
+                {
+                    headers: {
+                        ["Authorization"]: `Bearer ${getToken()}`,
+                    },
+                },
             );
         }
     });
@@ -42,6 +48,7 @@ test.describe("Tests positifs d'ajout d'un client", {
 
             await cusadd.addCustomer({
                 name: "smitty",
+                address: "Bikini bottom",
                 email,
             });
 
@@ -61,6 +68,7 @@ test("entrer un email invalide sans @ echoue", {
 
     await cusadd.addCustomer({
         name: "smitty",
+        address: "Bikini bottom",
         email: "smitty-werberjägermanjansen.com",
     });
 

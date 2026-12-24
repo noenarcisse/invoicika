@@ -4,6 +4,7 @@ namespace WebAPI.Dtos
 {
     public class SignupDto
     {
+        [NoWhitespace]
         public string Username { get; set; }
         [ValidEmailAddress]
         public string EmailAddress { get; set; }

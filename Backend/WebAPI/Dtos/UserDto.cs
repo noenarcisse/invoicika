@@ -6,6 +6,7 @@ namespace WebAPI.Dtos
     public class UserDto
     {
         public Guid UserId { get; set; }
+        [NoWhitespace]
         public string Username { get; set; }
         [ValidEmailAddress]
         public string EmailAddress { get; set; }

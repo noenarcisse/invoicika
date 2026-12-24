@@ -1,7 +1,7 @@
 info:
   name: SendValidQuantityInvoice
   type: http
-  seq: 4
+  seq: 3
 
 http:
   method: POST
@@ -28,6 +28,12 @@ runtime:
         console.log(item)
 
         data.customerInvoiceLines[0].quantity = item.quantity-1
+        const tva = data.subTotalAmount / data.vatAmount
+        data.subTotalAmount = item.salePrice * (item.quantity-1)
+        data.vatAmount = data.subTotalAmount * tva / 100
+        data.totalAmount = data.subTotalAmount + data.vatAmount
+
+        console.log(data)
 
         req.setHeader("Content-type", "application/json")
         req.setBody(data)

@@ -1,12 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Shouldly;
-using WebAPI.Models;
 
 namespace Db.Tests;
-
-//todo
-//passer en private seed la creation d'item et les refs attachées ?
 
 //devin
 
@@ -20,56 +16,9 @@ public class TC_DB01_006_SuppressionItem(PostgresFixture db)
     [Fact]
     public async Task TC_DB01_006_SuppressionItem_CustomerInvoiceLines_Rejete()
     {
-        Guid itemId;
-        Guid invoiceLineId;
-
-        await using (var ctx = db.CreateContext())
-        {
-            var user = new User
-            {
-                Username = $"user_{Guid.NewGuid()}",
-                EmailAddress = $"{Guid.NewGuid()}@test.com",
-                PasswordHash = "hash",
-                RoleRank = RoleRank.Employee
-
-            };
-            var customer = new Customer
-            {
-                Name = $"Customer_{Guid.NewGuid()}",
-                Email = $"{Guid.NewGuid()}@test.com"
-            };
-            var vat = new VAT { Percentage = 20.00m };
-            var item = new Item
-            {
-                Name = $"Item_{Guid.NewGuid()}",
-                PurchasePrice = 10.00m,
-                SalePrice = 15.00m,
-                Quantity = 1,
-                User = user
-            };
-            var invoice = new CustomerInvoice
-            {
-                Customer = customer,
-                User = user,
-                VAT = vat,
-                SubTotalAmount = 100.00m,
-                VatAmount = 20.00m,
-                TotalAmount = 120.00m
-            };
-            var line = new CustomerInvoiceLine
-            {
-                CustomerInvoice = invoice,
-                Item = item,
-                Quantity = 1,
-                Price = 15.00m
-            };
-
-            ctx.CustomerInvoiceLines.Add(line);
-            await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
-
-            itemId = item.ItemId;
-            invoiceLineId = line.InvoiceLineId;
-        }
+        var seed = await db.SeedInvoiceLineAsync();
+        var itemId = seed.Item.ItemId;
+        var invoiceLineId = seed.Line.InvoiceLineId;
 
         await using (var ctx = db.CreateContext())
         {

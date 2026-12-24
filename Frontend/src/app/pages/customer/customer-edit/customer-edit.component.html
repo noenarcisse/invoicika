@@ -23,9 +23,14 @@
     </nz-form-item>
 
     <nz-form-item>
-      <nz-form-label [nzSpan]="7">Address</nz-form-label>
-      <nz-form-control [nzSpan]="12" nzHasFeedback>
+      <nz-form-label [nzSpan]="7" nzRequired>Address</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback [nzErrorTip]="addressErrorTpl">
         <textarea nz-input formControlName="address" rows="3" placeholder="Enter address"></textarea>
+        <ng-template #addressErrorTpl let-control>
+          <ng-container *ngIf="control.errors?.['required']">
+            Please input the customer address!
+          </ng-container>
+        </ng-template>
       </nz-form-control>
     </nz-form-item>
 
@@ -37,10 +42,13 @@
     </nz-form-item>
 
     <nz-form-item>
-      <nz-form-label [nzSpan]="7">Email</nz-form-label>
+      <nz-form-label [nzSpan]="7" nzRequired>Email</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback [nzErrorTip]="emailErrorTpl">
         <input nz-input formControlName="email" placeholder="Enter email" />
         <ng-template #emailErrorTpl let-control>
+          <ng-container *ngIf="control.errors?.['required']">
+            Please input the customer email!
+          </ng-container>
           <ng-container *ngIf="control.errors?.['email']">
             Please input a valid email address!
           </ng-container>

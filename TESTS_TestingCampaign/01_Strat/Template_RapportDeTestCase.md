@@ -22,13 +22,3 @@ quel setup de départ ? environnement specifique ?
 - Logs de sortie
 ## Résultat
 PASS or FAILED ?
-
-
-<!-- 
-ID du Test	Identifiant unique (ex: TC_AUTH_001)
-Titre / Nom du Test	Description courte du scénario testé
-Module / Fonctionnalité	Section concernée (ex: Connexion, Panier, Profil)
-Priorité	Haute / Moyenne / Basse
-Type de Test	Fonctionnel / Régression / Sécurité / Performance
-Prérequis	Conditions nécessaires avant de démarrer (ex: Compte actif créé)
-Données de Test	Identifiants, textes ou fichiers utilisés durant le test -->
