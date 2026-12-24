@@ -49,17 +49,8 @@ public class TC_PRO01_Produits(PostgresFixture db)
     {
         await using var ctx = db.CreateContext();
 
-        Guid userid = Guid.NewGuid();
-
-        ctx.Users.Add(new User
-        {
-            UserId = userid,
-            Username = $"TestUser_{Guid.NewGuid()}",
-            EmailAddress = $"test_{Guid.NewGuid()}@test.test",
-            PasswordHash = "a",
-            CreationDate = DateTime.UtcNow,
-            RoleRank = RoleRank.Employee
-        });
+        var user = await db.SeedUserAsync();
+        Guid userid = user.UserId;
 
         ctx.Items.Add(new Item
         {
@@ -94,17 +85,8 @@ public class TC_PRO01_Produits(PostgresFixture db)
     {
         await using var ctx = db.CreateContext();
 
-        Guid userid = Guid.NewGuid();
-
-        ctx.Users.Add(new User
-        {
-            UserId = userid,
-            Username = $"TestUser_{Guid.NewGuid()}",
-            EmailAddress = $"test_{Guid.NewGuid()}@test.test",
-            PasswordHash = "a",
-            CreationDate = DateTime.UtcNow,
-            RoleRank = RoleRank.Employee
-        });
+        var user = await db.SeedUserAsync();
+        Guid userid = user.UserId;
 
         ctx.Items.Add(new Item
         {
@@ -140,17 +122,8 @@ public class TC_PRO01_Produits(PostgresFixture db)
     {
         await using var ctx = db.CreateContext();
 
-        Guid userid = Guid.NewGuid();
-
-        ctx.Users.Add(new User
-        {
-            UserId = userid,
-            Username = $"TestUser_{Guid.NewGuid()}",
-            EmailAddress = $"test_{Guid.NewGuid()}@test.test",
-            PasswordHash = "a",
-            CreationDate = DateTime.UtcNow,
-            RoleRank = RoleRank.Employee
-        });
+        var user = await db.SeedUserAsync();
+        Guid userid = user.UserId;
 
         ctx.Items.Add(new Item
         {
@@ -186,44 +159,13 @@ public class TC_PRO01_Produits(PostgresFixture db)
     [InlineData(2147483647)]
     public async Task TC_PRO01_011_Produits_QuantiteValide_Accepte(int quantity)
     {
-        var itemId = await CreateItemWithStockAsync(quantity);
+        var item = await db.SeedItemAsync(quantity: quantity);
+        var itemId = item.ItemId;
 
         await using var ctx = db.CreateContext();
-        var item = await ctx.Items.FindAsync([itemId], TestContext.Current.CancellationToken);
+        var savedItem = await ctx.Items.FindAsync([itemId], TestContext.Current.CancellationToken);
 
-        item.ShouldNotBeNull();
-        item.Quantity.ShouldBe(quantity);
+        savedItem.ShouldNotBeNull();
+        savedItem.Quantity.ShouldBe(quantity);
     }
-
-    //INTERNAL HELPERS
-    private async Task<Guid> CreateItemWithStockAsync(int quantity)
-    {
-        await using var ctx = db.CreateContext();
-
-        var item = new Item
-        {
-            ItemId = Guid.NewGuid(),
-            Name = $"TestObject_{Guid.NewGuid()}",
-            Description = "Nothing to see here",
-            PurchasePrice = 1,
-            SalePrice = 1,
-            Quantity = quantity,
-            User = new User
-            {
-                UserId = Guid.NewGuid(),
-                Username = $"TestUser_{Guid.NewGuid()}",
-                EmailAddress = $"{Guid.NewGuid()}@test.com",
-                PasswordHash = "a",
-                CreationDate = DateTime.UtcNow,
-                RoleRank = RoleRank.Employee
-            }
-        };
-
-        ctx.Items.Add(item);
-        await ctx.SaveChangesAsync(TestContext.Current.CancellationToken);
-
-        return item.ItemId;
-    }
-
-
 }
