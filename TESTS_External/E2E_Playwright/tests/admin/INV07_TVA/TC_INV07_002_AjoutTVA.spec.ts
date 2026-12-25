@@ -1,11 +1,17 @@
 import { VATAllPage } from "@models/VATAllPage.ts";
 import { VATAddPage } from "@models/VATAddPage.ts";
 import { expect, test } from "@playwright/test";
+import { getToken } from "../../../helpers/adminToken.ts";
 
+// 0 est deja dans les valeurs de base,
+// rate car doublon interdit -> 409
 test.describe("Tests positifs d'ajout de TVA", {
     tag: "@invoices",
 }, () => {
-    type vatDTO = { vatId: string };
+    type vatDTO = {
+        vatId: string;
+        percentage: number;
+    };
 
     let vatIdToClean: string = "";
 
@@ -24,17 +30,56 @@ test.describe("Tests positifs d'ajout de TVA", {
         },
     ];
 
+    test.beforeEach(async ({ request }) => {
+        const res = await request.get(
+            `http://localhost:5000/api/vat`,
+            {
+                headers: {
+                    ["Authorization"]: `Bearer ${getToken()}`,
+                },
+            },
+        );
+        if (res.status() != 200) return;
+
+        const vats: vatDTO[] = await res.json();
+        const casesVats = new Set(cases.map((c) => c.vat));
+
+        const vatToRemove = vats.filter((v) => casesVats.has(v.percentage));
+
+        if (vatToRemove.length <= 0) return;
+        vatIdToClean = vatToRemove[0].vatId;
+
+        await request.delete(
+            `http://localhost:5000/api/vat/${vatIdToClean}`,
+            {
+                headers: {
+                    ["Authorization"]: `Bearer ${getToken()}`,
+                },
+            },
+        );
+    });
+
     //teardown
     test.afterEach(async ({ request }) => {
         if (vatIdToClean == "") return;
 
         const res = await request.get(
             `http://localhost:5000/api/vat/${vatIdToClean}`,
+            {
+                headers: {
+                    ["Authorization"]: `Bearer ${getToken()}`,
+                },
+            },
         );
         if (res.status() != 200) return;
 
         await request.delete(
             `http://localhost:5000/api/vat/${vatIdToClean}`,
+            {
+                headers: {
+                    ["Authorization"]: `Bearer ${getToken()}`,
+                },
+            },
         );
     });
 
@@ -106,7 +151,7 @@ test.describe("Tests négatifs d'ajout de TVA", {
 });
 
 test("Ajouter une valeur a 0.001% rate", {
-    tag: "@invoices",
+    tag: ["@invoices", "@bugs"],
 }, async ({ page }) => {
     const vatadd = new VATAddPage(page);
     await vatadd.goto();
@@ -116,7 +161,7 @@ test("Ajouter une valeur a 0.001% rate", {
     await vatadd.submit();
 
     //must fail, bad format, expect a VAT with XX,XX%
-    await vatadd.expectErrorMessage(vatadd.errMessages.add, 3_000);
+    await vatadd.expectErrorMessage(/more than 2 decimal/, 3_000);
 });
 
 test.describe("Tests valides liés a la localisation", {
@@ -136,7 +181,8 @@ test.describe("Tests valides liés a la localisation", {
         await vatall.expectAddValidationMessage();
     });
 
-    test("Ajouter une valeur 'a' rate", async ({ page }) => {
+    // le field etait trop large, c'est reduit a number depuis -> fixed et obsolete
+    test.skip("Ajouter une valeur 'a' rate", async ({ page }) => {
         const vatadd = new VATAddPage(page);
         await vatadd.goto();
         await vatadd.vatInput.pressSequentially("aaa");

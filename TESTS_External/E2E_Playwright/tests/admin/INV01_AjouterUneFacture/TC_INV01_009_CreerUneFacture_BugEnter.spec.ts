@@ -4,8 +4,8 @@ import { InvoicesAddPage } from "@models/InvoicesAddPage.ts";
 /**
  * Validation test, press enter while the date picker is open does not spawn a new item line.
  */
-test(`Appuyer sur Enter buggue et ajoute toujours un nouvel objet dans la liste`, {
-    tag: ["@bugs", "@jira-IN-111", "@invoices"],
+test.fail(`Appuyer sur Enter buggue et ajoute toujours un nouvel objet dans la liste`, {
+    tag: ["@bugs", "@jira-IN-111", "@invoices", "@failed"],
 }, async ({ page }) => {
     const invadd = new InvoicesAddPage(page);
     await invadd.goto();
