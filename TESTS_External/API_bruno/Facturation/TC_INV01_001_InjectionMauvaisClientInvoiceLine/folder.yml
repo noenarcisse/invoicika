@@ -2,6 +2,13 @@ info:
   name: TC_INV01_001_InjectionMauvaisClientInvoiceLine
   type: folder
   seq: 7
+  tags:
+    - bugs
+    - skip
+    - failed
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();

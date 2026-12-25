@@ -1,24 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { test } from "@playwright/test";
+
+import { SeedCustomer } from "@helpers/SeedData.ts";
+import { CustomersAddPage } from "@models/CustomersAddPage.ts";
 
 // vu en manuel, test pour fix et verifier une validation/regression eventuelle
-test.fail("un client est créé quand l'email est rempli, puis vidé", {
-    tag: ["@bugs", "@customers", "@jira-IN-111", "@failed"],
+test("bug : bug d'email rempli puis vidé", {
+    tag: ["@bugs", "@customers", "@jira-IN-172"],
 }, async ({ page }) => {
-    await page.goto("/customers/add");
+    const cusadd = new CustomersAddPage(page);
+    await cusadd.goto();
+    await cusadd.expectReached();
 
-    const nameInput = page.getByPlaceholder(/customer name/);
-    const emailInput = page.getByPlaceholder(/email/);
-    const createButton = page.getByRole("button", { name: /create/i });
-    await expect(nameInput).toBeVisible();
-    await expect(emailInput).toBeVisible();
+    const customer = SeedCustomer();
 
-    await nameInput.fill("Smitty Werbenjägermanjansen");
-    await emailInput.fill("smitty@werberjagermanjansen.com");
-    await emailInput.fill("");
+    await cusadd.addCustomer(customer);
+    await cusadd.addEmail("");
 
-    await expect(createButton).not.toBeDisabled();
-    await createButton.click();
-
-    await expect(page).toHaveURL(/customers\/all/, { timeout: 6_000 });
-    await expect(page.getByText(/customer added successfully/i)).toBeVisible();
+    await cusadd.expectSubmitDisabled();
+    await cusadd.expectErrorMessage(/Please input your email!/i);
 });

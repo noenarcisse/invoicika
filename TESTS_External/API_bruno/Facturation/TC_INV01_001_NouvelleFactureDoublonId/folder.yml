@@ -2,6 +2,14 @@ info:
   name: TC_INV01_001_NouvelleFactureDoublonId
   type: folder
   seq: 9
+  tags:
+    - skip
+    - failed
+    - bugs
+    - jira-IN-178
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();

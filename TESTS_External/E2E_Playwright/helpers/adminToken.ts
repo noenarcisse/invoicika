@@ -1,4 +1,9 @@
 import { readFileSync } from "node:fs";
+import { Page } from "@playwright/test";
+
+export async function getTokenFromPage(page: Page) {
+    return await page.evaluate(() => localStorage.getItem("token"));
+}
 
 export function getToken() {
     const session = JSON.parse(

@@ -55,8 +55,8 @@ export class CustomersAllPage implements IDataList {
         await this.page.goto("/customers/all");
     }
 
-    async expectReached() {
-        await expect(this.page).toHaveURL("/customers/all");
+    async expectReached(timeout: number = 1_000) {
+        await expect(this.page).toHaveURL("/customers/all", { timeout: timeout });
     }
 
     async expectErrorMessage(e: string | RegExp, timeout?: number) {

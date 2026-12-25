@@ -79,9 +79,18 @@ test.describe("Tests négatifs de modifications de client", {
     });
 });
 
-test.describe("Tests positifs de modification de client", {
+// erreur de méthode, il faut creer son propre client et le modifier beforeEach
+// pas utilisé un client ramassé au pif (qui est possiblement un client de test lancé en parrallele)
+test.describe.fixme("Tests positifs de modification de client", {
     tag: "@customers",
 }, () => {
+    //ids a garder ici
+    const clientsToRemove: string[] = [];
+
+    //todo : impl la creation de donnée
+    test.beforeEach(async () => {
+    });
+
     test("modifier un client réussit", async ({ page }) => {
         const cusall = new CustomersAllPage(page);
         const cusedit = new CustomersEditPage(page);
@@ -128,7 +137,7 @@ test.describe("Tests positifs de modification de client", {
 
         await cusedit.submit();
 
-        await cusall.expectReached();
+        await cusall.expectReached(3_000);
         await cusall.expectErrorMessage(cusall.validationMessage.add);
     });
 

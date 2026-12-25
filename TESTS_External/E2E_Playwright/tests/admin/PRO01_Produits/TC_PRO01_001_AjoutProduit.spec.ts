@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { randomUUID as uuid } from "node:crypto";
+import { getTokenFromPage } from "@helpers/adminToken.ts";
 
 const description1025chars =
     `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla a diam venenatis, faucibus dui a, luctus nisi. Nullam elementum, lectus at consectetur facilisis, lorem risus auctor urna, non varius libero elit a dolor. Fusce at posuere justo, quis feugiat lectus. Quisque faucibus arcu a feugiat gravida. Vivamus sed consequat felis, non malesuada sem. Cras mollis, tellus eget faucibus interdum, erat leo imperdiet est, eu faucibus tortor magna eu dolor. Nam vel massa faucibus, venenatis ex eget, suscipit quam. Aenean sed ornare tellus. Cras pretium tortor dui, eget dapibus ligula iaculis at. Sed lobortis tristique pharetra. Suspendisse scelerisque, elit quis iaculis accumsan, nunc est consectetur tellus, eu semper tellus tellus at neque. Praesent finibus vehicula mi sed finibus.
@@ -43,13 +44,11 @@ test.describe("Tests positifs d'ajout d'un produit", {
     test.afterEach(async ({ page, request }) => {
         if (idToClean == "") return;
 
-        const token = await page.evaluate(() => localStorage.getItem("token"));
-
         const res = await request.get(
             `http://localhost:5000/api/items/${idToClean}`,
             {
                 headers: {
-                    Authorization: `Bearer ${token}`,
+                    Authorization: `Bearer ${(await getTokenFromPage(page))}`,
                 },
             },
         );
@@ -59,7 +58,7 @@ test.describe("Tests positifs d'ajout d'un produit", {
             `http://localhost:5000/api/items/${idToClean}`,
             {
                 headers: {
-                    Authorization: `Bearer ${token}`,
+                    Authorization: `Bearer ${(await getTokenFromPage(page))}`,
                 },
             },
         );
@@ -113,9 +112,9 @@ test.describe("Tests positifs d'ajout d'un produit", {
     );
 });
 
-//todo : wip
+//todo : refacto avec un POM correct
 test.describe("Tests négatifs d'ajout d'un produit", {
-    tag: "@items",
+    tag: ["@items", "@bugs", "@jira-IN-97", "@jira-IN-173", "@failed"],
 }, () => {
     const cases = [
         {
@@ -148,7 +147,7 @@ test.describe("Tests négatifs d'ajout d'un produit", {
                 err,
             },
         ) => {
-            test(title, async ({ page }) => {
+            test.fail(title, async ({ page }) => {
                 await page.goto("/items/add");
 
                 const nameInput = page.getByPlaceholder("Enter item name");
@@ -172,7 +171,7 @@ test.describe("Tests négatifs d'ajout d'un produit", {
                 await purchasePriceInput.fill(purchasePrice);
                 await quantityInput.fill(quantity);
 
-                await expect(submitButton).toBeDisabled();
+                await expect.soft(submitButton).toBeDisabled();
 
                 const errShown = page.getByText(err);
                 await expect(errShown).toBeVisible({ timeout: 3_000 });

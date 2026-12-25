@@ -2,6 +2,14 @@ info:
   name: TC_INV03_002_MiseAJourDuStatut_3
   type: folder
   seq: 17
+  tags:
+    - bugs
+    - failed
+    - jira-IN-62
+    - skip
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();

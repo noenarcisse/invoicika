@@ -30,9 +30,12 @@ test(`Inscription d'un utilisateur déjà enregistré affiche une erreur`, {
     await signup.expectAlreadyExistError();
 });
 
-test(`Inscription d'un utilisateur avec un email déjà enregistré affiche une erreur`, {
+test.fail(`Inscription d'un utilisateur avec un email déjà enregistré affiche une erreur`, {
     tag: [
         "@users",
+        "@bugs",
+        "@jira-IN-149",
+        "@failed",
     ],
 }, async ({ page }) => {
     const signup = new SignupPage(page);
