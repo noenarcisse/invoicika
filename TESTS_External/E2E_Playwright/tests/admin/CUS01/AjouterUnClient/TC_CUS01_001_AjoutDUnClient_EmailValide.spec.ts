@@ -1,8 +1,10 @@
+import { test } from "@playwright/test";
+
 import { API_BASEURL } from "@data/constants.ts";
 import { CustomersAddPage } from "@models/CustomersAddPage.ts";
 import { CustomersAllPage } from "@models/CustomersAllPage.ts";
-import { test } from "@playwright/test";
 import { getToken } from "@helpers/adminToken.ts";
+import { SeedCustomer } from "@helpers/SeedData.ts";
 
 test.describe("Tests positifs d'ajout d'un client", {
     tag: "@customers",
@@ -11,7 +13,14 @@ test.describe("Tests positifs d'ajout d'un client", {
     test.afterEach(async ({ request }) => {
         type Customer = { customerId: string; name: string };
 
-        const res = await request.get(`${API_BASEURL}/Customers`);
+        const res = await request.get(
+            `${API_BASEURL}/Customers`,
+            {
+                headers: {
+                    ["Authorization"]: `Bearer ${getToken()}`,
+                },
+            },
+        );
         if (res.status() != 200) return;
 
         const customers = (await res.json()).items;
@@ -46,11 +55,9 @@ test.describe("Tests positifs d'ajout d'un client", {
             const cusall = new CustomersAllPage(page);
             await cusadd.goto();
 
-            await cusadd.addCustomer({
-                name: "smitty",
-                address: "Bikini bottom",
-                email,
-            });
+            const customer = SeedCustomer();
+            customer.email = email;
+            await cusadd.addCustomer(customer);
 
             await cusadd.submit();
 

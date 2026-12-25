@@ -1,7 +1,9 @@
 import { CustomersAddPage } from "@models/CustomersAddPage.ts";
 import { CustomersAllPage } from "@models/CustomersAllPage.ts";
 import { test } from "@playwright/test";
+import { SeedCustomer } from "@helpers/SeedData.ts";
 
+//todo : il manque un teardown ici
 test("ajouter un client avec email réussit", {
     tag: "@customers",
 }, async ({ page }) => {
@@ -9,11 +11,7 @@ test("ajouter un client avec email réussit", {
     const cusall = new CustomersAllPage(page);
     await cusadd.goto();
 
-    await cusadd.addCustomer({
-        name: "Smitty Werbenjägermanjansen",
-        address: "Bikini Bottom",
-        email: "smitty@werberjagermanjansen.com",
-    });
+    await cusadd.addCustomer(SeedCustomer());
 
     await cusadd.submit();
 
@@ -28,10 +26,9 @@ test("ajouter un client sans email échoue", {
     const cusadd = new CustomersAddPage(page);
     await cusadd.goto();
 
-    await cusadd.addCustomer({
-        name: "Smitty Werbenjägermanjansen",
-        address: "Bikini Bottom",
-        email: "",
-    });
+    const customer = SeedCustomer();
+    customer.email = "";
+
+    await cusadd.addCustomer(customer);
     cusadd.expectSubmitDisabled();
 });
