@@ -4,6 +4,18 @@ info:
   seq: 11
   tags:
     - devin
+    - fixme
+    - skip
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();
+
+docs:
+  content: |-
+    Test dependant d'un état de DB inadapté au CI et dépendant du nettoyage de la DB
+
+    Valeur hardcodées, a fix d'une autre maniere
+  type: text/markdown

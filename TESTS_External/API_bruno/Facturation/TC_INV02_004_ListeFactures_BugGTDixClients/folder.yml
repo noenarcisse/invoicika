@@ -4,12 +4,23 @@ info:
   seq: 12
   tags:
     - devin
+    - bugs
+    - fixme
+    - skip
+    - jira-IN-126
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest();
 
 docs:
   content: |-
+    Test correct mais dépendant de l'état de la DB. Ne peut pas tourner dans le CI, passé en skip pour cette raison pour le moment
+
+    <br/>
+
     Avant de lancer ce test, il faut lancer :
 
     cli -r
