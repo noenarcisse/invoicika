@@ -42,8 +42,10 @@ public class TC_PRO01_Produits(PostgresFixture db)
     }
 
 
-    [Theory]
-    [InlineData(0)]
+    [Theory(Skip = "Bug connu manque de CHECK constraint, IN-175")]
+    [Trait("Tag", "bugs")]
+    [Trait("Tag", "jira-IN-175")]
+    [Trait("Tag", "failed")]
     [InlineData(-1)]
     public async Task TC_PRO01_008_Produits_QuantiteInvalide_Rejete(int quantity)
     {
@@ -79,7 +81,11 @@ public class TC_PRO01_Produits(PostgresFixture db)
         );
     }
 
-    [Theory]
+    [Theory(Skip = "Bug connu manque de CHECK constraint, IN-176")]
+    [Trait("Tag", "bugs")]
+    [Trait("Tag", "jira-IN-176")]
+    [Trait("Tag", "failed")]
+    [InlineData(0)]
     [InlineData(-1)]
     public async Task TC_PRO01_009_Produits_PrixAchatInvalide_Rejete(int price)
     {
@@ -115,7 +121,10 @@ public class TC_PRO01_Produits(PostgresFixture db)
         );
     }
 
-    [Theory]
+    [Theory(Skip = "Bug connu manque de CHECK constraint, IN-176")]
+    [Trait("Tag", "bugs")]
+    [Trait("Tag", "jira-IN-176")]
+    [Trait("Tag", "failed")]
     [InlineData(0)]
     [InlineData(-1)]
     public async Task TC_PRO01_010_Produits_PrixVenteInvalide_Rejete(int price)

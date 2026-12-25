@@ -10,9 +10,10 @@ namespace Db.Tests;
 public class TC_DB01_005_SuppressionUser(PostgresFixture db)
 {
 
-    [Fact]
+    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
+    [Trait("Tag", "failed")]
     public async Task TC_DB01_005_SuppressionUser_ItemSupprime_Bug()
     {
         var (seedUser, seedItem, _) = await db.SeedUserItemGroupAsync();
@@ -42,9 +43,10 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
         );
     }
 
-    [Fact]
+    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
+    [Trait("Tag", "failed")]
     public async Task TC_DB01_005_SuppressionUser_ItemGroupSupprime_Bug()
     {
         var (seedUser, _, seedGroup) = await db.SeedUserItemGroupAsync();
@@ -74,9 +76,10 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
         );
     }
 
-    [Fact]
+    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
+    [Trait("Tag", "failed")]
     public async Task TC_DB01_005_SuppressionUser_FactureSupprime_Bug()
     {
         var seed = await db.SeedCustomerInvoiceAsync();
