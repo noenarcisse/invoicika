@@ -48,6 +48,7 @@ jobs:
     timeout-minutes: 30
     env:
       CI: true
+      JWT_KEY: ${{ secrets.JWT_KEY }}
       ADMIN_USER: ${{ secrets.ADMIN_USER }}
       ADMIN_PWD: ${{ secrets.ADMIN_PWD }}
       EMPLOYE_USER: ${{secrets.EMPLOYE_USER}}
