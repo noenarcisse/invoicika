@@ -30,5 +30,5 @@ test("ajouter un client sans email échoue", {
     customer.email = "";
 
     await cusadd.addCustomer(customer);
-    cusadd.expectSubmitDisabled();
+    await cusadd.expectSubmitDisabled();
 });
