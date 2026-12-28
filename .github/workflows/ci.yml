@@ -37,7 +37,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: backend-report
-          if-no-files-found: warn
+          # if-no-files-found: warn # c'est le default behavior, ligne useless
           retention-days: 7
           path: |
             **/db-tests.html
@@ -94,6 +94,7 @@ jobs:
       - run: ./cli -r
 
       - name: Tests API (Bruno)
+        id: bruno
         run: |
           npm install -g @usebruno/cli@4.3.0
           bru run --env Invoicika_API --reporter-html bruno-report.html --reporter-junit bruno-report.xml 
@@ -105,17 +106,19 @@ jobs:
       - run: npx playwright test --project=chromium-admin --project=chromium-employee --project=chromium
         working-directory: TESTS_External/E2E_Playwright
 
-      - if: failure()
+      - if: ${{!cancelled()}}
         run: docker compose logs > compose.log
-      - if: failure()
+      - if: ${{!cancelled()}}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 #v4
         with:
           name: e2e-debug
+          retention-days: 7
           path: |
             compose.log
-            **/db-tests.html
-            **/db-tests.xml
             TESTS_External/API_bruno/bruno-report.xml
             TESTS_External/API_bruno/bruno-report.html
             TESTS_External/E2E_Playwright/playwright-report/
             TESTS_External/E2E_Playwright/test-results/
+
+      - if: ${{ !cancelled() && steps.bruno.outcome == 'failure' }}
+        run: exit 1

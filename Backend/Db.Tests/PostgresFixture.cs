@@ -13,7 +13,7 @@ public class PostgresFixture : IAsyncLifetime
 
     // iasynclifetime contract :d
     // ca cree et dispose en fin de vie
-    public async ValueTask InitializeAsync() 
+    public async ValueTask InitializeAsync()
     {
         await _pg.StartAsync();
         await using var ctx = CreateContext();

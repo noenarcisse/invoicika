@@ -38,7 +38,7 @@ public class TC_INV07_AjoutTVA(PostgresFixture db)
 
         e.InnerException.ShouldBeOfType<PostgresException>()
             .SqlState.ShouldBe(
-                PostgresErrorCodes.UniqueViolation, 
+                PostgresErrorCodes.UniqueViolation,
                 "Erreur, pas de clause UNIQUE sur le VAT Percentage"
             );
     }
