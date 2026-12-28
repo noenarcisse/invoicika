@@ -1,4 +1,4 @@
-  # a tester
+# a tester
 format-ts:
   runs-on: ubuntu-24.04
   timeout-minutes: 10
@@ -6,7 +6,7 @@ format-ts:
     - uses: actions/checkout@v4
     - uses: denoland/setup-deno@v2
       with:
-        deno-version: v2.9.5      # verifier la version sur ma machine, ici c'est la version de deno a BF
+        deno-version: v2.9.8
     - run: deno fmt --check
       working-directory: TESTS_External/E2E_Playwright
 
