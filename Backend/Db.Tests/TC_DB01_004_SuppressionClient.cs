@@ -4,15 +4,13 @@ using Shouldly;
 
 namespace Db.Tests;
 
-//weak, il teste pas si la DB a throw DbUpdate exec et le code err de psql
-
-
 //devin
 
 [Collection("db")]
 public class TC_DB01_004_SuppressionClient(PostgresFixture db)
 {
-    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
+    //Bug connu ON CASCADE DELETE, IN-42
+    [Fact(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     [Trait("Tag", "failed")]

@@ -41,8 +41,8 @@ public class TC_PRO01_Produits(PostgresFixture db)
         );
     }
 
-
-    [Theory(Skip = "Bug connu manque de CHECK constraint, IN-175")]
+    //Bug connu manque de CHECK constraint, IN-175
+    [Theory(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-175")]
     [Trait("Tag", "failed")]
@@ -81,7 +81,8 @@ public class TC_PRO01_Produits(PostgresFixture db)
         );
     }
 
-    [Theory(Skip = "Bug connu manque de CHECK constraint, IN-176")]
+    //Bug connu manque de CHECK constraint, IN-176
+    [Theory(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-176")]
     [Trait("Tag", "failed")]
@@ -121,7 +122,8 @@ public class TC_PRO01_Produits(PostgresFixture db)
         );
     }
 
-    [Theory(Skip = "Bug connu manque de CHECK constraint, IN-176")]
+    //Bug connu manque de CHECK constraint, IN-176
+    [Theory(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-176")]
     [Trait("Tag", "failed")]

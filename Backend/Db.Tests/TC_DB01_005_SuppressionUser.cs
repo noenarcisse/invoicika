@@ -10,7 +10,8 @@ namespace Db.Tests;
 public class TC_DB01_005_SuppressionUser(PostgresFixture db)
 {
 
-    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
+    //Bug connu ON CASCADE DELETE, IN-42
+    [Fact(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     [Trait("Tag", "failed")]
@@ -43,7 +44,8 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
         );
     }
 
-    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
+    //Bug connu ON CASCADE DELETE, IN-42
+    [Fact(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     [Trait("Tag", "failed")]
@@ -76,7 +78,8 @@ public class TC_DB01_005_SuppressionUser(PostgresFixture db)
         );
     }
 
-    [Fact(Skip = "Bug connu ON CASCADE DELETE, IN-42")]
+    //Bug connu ON CASCADE DELETE, IN-42
+    [Fact(Explicit = true)]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     [Trait("Tag", "failed")]

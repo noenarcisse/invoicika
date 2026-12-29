@@ -6,10 +6,12 @@ namespace Db.Tests;
 
 //devin + corrections
 
+//tests obsoletes
+
 [Collection("db")]
 public class TC_DB01_002_SuppressionRole(PostgresFixture db)
 {
-    [Fact(Skip = "Test de cascade sur la table Role, celle-ci n'existe plus")]
+    [Fact(Skip = "OBSOLETE : Test de cascade sur la table Role, celle-ci n'existe plus")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_002_SuppressionRole_UserSupprime_Bug()
@@ -42,7 +44,7 @@ public class TC_DB01_002_SuppressionRole(PostgresFixture db)
         );
     }
 
-    [Fact(Skip = "Répétition du test précédent en SQL pur")]
+    [Fact(Skip = "OBSOLETE : Répétition du test précédent en SQL pur")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_002_SuppressionRole_SQL_UserSupprime_Bug()
@@ -68,7 +70,7 @@ public class TC_DB01_002_SuppressionRole(PostgresFixture db)
         );
     }
 
-    [Fact(Skip = "Test de cascade sur la table Role, celle-ci n'existe plus")]
+    [Fact(Skip = "OBSOLETE : Test de cascade sur la table Role, celle-ci n'existe plus")]
     [Trait("Tag", "bugs")]
     [Trait("Tag", "jira-IN-42")]
     public async Task TC_DB01_002_SuppressionRole_ItemSupprime_Bug()
