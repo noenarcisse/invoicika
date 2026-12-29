@@ -1,5 +1,13 @@
 # Installation sans le CLI
 
+Générer une clé unique pour le JWT directement dans le presse-papiers
+```ps
+$b = New-Object byte[] 64
+(New-Object System.Security.Cryptography.RNGCryptoServiceProvider).GetBytes($b)
+[Convert]::ToBase64String($b) | Set-Clipboard
+```
+Copier le fichier .env.example en .env et coller la clé après le 'JWT_KEY='
+
 ## Avec PostgreSQL
 
 ## Installation
