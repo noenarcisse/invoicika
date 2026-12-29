@@ -15,6 +15,16 @@ https://github.com/noenarcisse/invoicika/releases <br>
 ### Avec le CLI (recommandé)
 Requiert Docker installé
 
+Télécharger le CLI
+
+Générer une clé unique pour le JWT directement dans le clipboard
+```ps
+$b = New-Object byte[] 64
+(New-Object System.Security.Cryptography.RNGCryptoServiceProvider).GetBytes($b)
+[Convert]::ToBase64String($b) | Set-Clipboard
+```
+Reprendre le fichier .env.example en .env et coller après le 'JWT_KEY='
+
 Depuis la racine du projet invoicika :
 ```ps
 ./cli.exe -install
