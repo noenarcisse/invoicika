@@ -1,25 +1,25 @@
 # Installation sans le CLI
 
-## Avec PostGreSQL
+## Avec PostgreSQL
 
 ## Installation
 ```ps
 docker compose up -d --build
 ```
-### Reset de la base de données
+### Réinitialisation de la base de données
 ```ps
 psql "postgresql://postgres:invoicika!123@localhost:5433/invoicikaDb" -f ./_tools/db_backups/Backup_invoicika_004.sql
 ```
 
-## Sans PostGreSQL
+## Sans PostgreSQL
 Franchement ? Sans regret ?
 
 ## Installation
 ```ps
 docker compose up -d --build
 ```
-### Reset de la base de données
-Sans postgreSQL
+### Réinitialisation de la base de données
+Sans PostgreSQL
 ```ps
 docker compose down -v ; docker compose up -d --build
 ```
