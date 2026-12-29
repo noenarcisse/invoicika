@@ -144,7 +144,7 @@ La catégorie "PDF" en scope bonus ne sera exécutée que si les conditions pour
 
 # Structure du JIRA et SquashTM
 <!-- Relire dans 1 sem 15-10-26 voir si c'est du francais correct et compréhensible ;d -->
-Le JIRA sera structuré sur base des "slices" étant donné que l'application et son menu à une forte découpe par tranche (fort ressemblantes à une logique de VSD).
+Le JIRA sera structuré sur base des "slices" étant donné que l'application et son menu a une forte découpe par tranche (fort ressemblantes à une logique de VSD).
 Cela me permettra d'orienter les zones de l'application complètes en incluant aussi bien le frontend, backend, base de données et leur communication en API.
 Cela permet de se focaliser sur une tranche plus cadré et "spécialisée."
 Cette découpe rend le planning et la gestion de projet, plus instables, faciles à gérer, modifier, réorganiser, couper dans le pire des cas, si l'échéance approche, avec des morceaux plus digestes sur lesquels travailler.
