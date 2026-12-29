@@ -2,15 +2,17 @@
 
 Pour l'ensemble de la stratégie, je vais agir comme un testeur externe, amené à tester l'application selon le modèle "Waterflow" car c'est ce qui est le plus proche de la réalité en venant tester un produit Open-source délivré il y a déjà 2 ans sur Github.
 
-Avec cette approche, je n'aurai que peu de manière de vérifier la régression et le pesticid paradox, arrivant en fin de cycle sans correction de "l'équipe dev" imaginaire.
+<!-- c'est devenu faux, c'est pas a jour :d voir slide et adapter -->
 
-La stratégie principale va être axée sur du Risk Base Testing car même s’il n’y a pas de transfert d’argent direct, un service de facturation demande une rigueur absolue pour la justesse des données, maintenir un climat de confiance avec le client. Cela reste aussi un outil de communication qui permet de donner une image sérieuse et professionnelle de l’entreprise auprès des partis externes. <br/>
+Avec cette approche, je n'aurai que peu de façons de vérifier la régression et le pesticide paradox, arrivant en fin de cycle sans correction de "l'équipe dev" imaginaire.
+
+La stratégie principale va être axée sur du Risk Base Testing car même s’il n’y a pas de transfert d’argent direct, un service de facturation demande une rigueur absolue pour la justesse des données, maintenir un climat de confiance avec le client. Cela reste aussi un outil de communication qui permet de donner une image sérieuse et professionnelle de l'entreprise auprès des parties externes. <br/>
 De plus, une facture va entraîner en réaction un paiement de la part du client.
 
 Le Risk Based Testing permet aussi de mieux cadrer les priorités de la campagne de test dans un délai qui reste relativement court.
 
 ## Stratégie principale : RBT
-Tests a considerer :
+Tests à considérer :
 - Arrondis (règle bancaire vs arrondi classique)
 - Virgule flottante informatique vs finances
 - Idempotence : les mêmes données de facturation doivent toujours donner le même résultat et une facture unique.
@@ -20,58 +22,58 @@ Tests a considerer :
 <!-- DRAFT : la section qui suit a verifier. mentionner ? -->
 - Utilisation de Peppol (obligation B2B, B2G) -> 
 - Respect de la norme EN 16931 : Numérotation séquentielle des factures (obligatoire dans plusieurs juridictions, dont la France/Belgique)
-- Mentions légales obligatoires sur le document (règles d’arrondis utilisés si nécéssaire)
+- Mentions légales obligatoires sur le document (règles d'arrondis utilisés si nécessaire)
 - Race conditions sur les stocks des produits enregistrés
-- Conservation et archivage (durée légale) - jusqu'a 10 ans en Belgique pour les indépendants et entreprises (hors immobilier). au moins 2 ans du coté du particulier (assurance de base)
+- Conservation et archivage (durée légale) - jusqu'à 10 ans en Belgique pour les indépendants et entreprises (hors immobilier). au moins 2 ans du côté du particulier (assurance de base)
 
 - Facturation en masse (fin de mois, tous les abonnements le même jour) (load test)
 
 ### Test basé sur la conformité (Compliance-Based Testing)
 À cela doit être ajoutée une seconde stratégie pour vérifier le bon respect légal des factures émises sous la forme d'une liste de validation. <br>
-Même si les risques ici ne pas à proprement parler des règles métier, il s'agit quand même de risques légaux, obligatoires en fonction des pays où sont émises les factures et pouvant entrainer des amendes pour les clients utilisant l'application.
+Même si les risques ici ne sont pas à proprement parler des règles métier, il s'agit quand même de risques légaux, obligatoires en fonction des pays où sont émises les factures et pouvant entraîner des amendes pour les clients utilisant l'application.
 Les éléments dans cette liste sont liés à des règles fonctionnelles mais ne sont pas jamais optionnels.
 
-L'ensemble des règlementations et la documentation est listé dans le document de Base de Test. Dans le cadre de cette campagne, afin de cadrer et d'avoir un cas d'exemple, je vais m'attarder sur les reglementations en vigueur au niveau de la Belgique et de l'Union européenne.
-Pour réellement affiner la stratégie, il sera nécéssaire d'adapter cette liste de conformités en fonction des différents pays / régions du monde.
+L'ensemble des réglementations et la documentation est listé dans le document de Base de Test. Dans le cadre de cette campagne, afin de cadrer et d'avoir un cas d'exemple, je vais m'attarder sur les réglementations en vigueur au niveau de la Belgique et de l'Union européenne.
+Pour réellement affiner la stratégie, il sera nécessaire d'adapter cette liste de conformités en fonction des différents pays / régions du monde.
 
 ### Test basé sur les exigences
 Correctif apporté à la stratégie de RBT.
 Au vu de la grande quantité de bugs critiques et afin de permettre de trier au mieux les priorités, l'ordre de tri des TC et bugs critiques sera priorisé selon l'importance des exigences. 
-Les exigences clés parmis les critiques seront les features pour un parcours utilisateur E2E de base et les failles de sécurités graves (fuites de données, manques d'authorisations, etc.)
+Les exigences clés parmi les critiques seront les features pour un parcours utilisateur E2E de base et les failles de sécurité graves (fuites de données, manques d'autorisations, etc.)
 
 ## Stratégies secondaires :
-Je compte garder comme stratégie viable et intéressantes mais dépendantes du temps
+Je compte garder comme stratégie viable et intéressante mais dépendante du temps
 
 ### Test basé sur les données (Data-Driven / Boundary Testing)
-Cette approche serait à considérer dans le cas de refactoring par l'équipe de developpeurs ou des mises à jour d'environnement critiques.
-Les données affichées sur une factures doivent être justes. Des sets de données pour tester les fonctionnalités permettront d'accumuler les valeurs de tests et d'intervertir les données régulièrement suite à des modifications.
-Dans le cadre de cette campgne, cette approche ne sera pas appliquée.
+Cette approche serait à considérer dans le cas de refactoring par l'équipe de développeurs ou des mises à jour d'environnement critiques.
+Les données affichées sur une facture doivent être justes. Des sets de données pour tester les fonctionnalités permettront d'accumuler les valeurs de tests et d'intervertir les données régulièrement suite à des modifications.
+Dans le cadre de cette campagne, cette approche ne sera pas appliquée.
 
 ### Tests exploratoires
-Les tests exploratoires ponctuels complémentaires seront exécutés pour chercher des defauts possibles de manière plus créatives ou chercher les erreurs possibles basées sur de la documentation légal / métier lié au principe des facturations ou de règles financière possiblement non reprise dans les RM établies au départ.
-Ils peuvent permettre l'ajustement ou l'ajout de RM additionnelles si nécéssaire.
+Les tests exploratoires ponctuels complémentaires seront exécutés pour chercher des défauts possibles de manière plus créative ou chercher les erreurs possibles basées sur de la documentation légale / métier liée au principe des facturations ou de règles financières possiblement non reprises dans les RM établies au départ.
+Ils peuvent permettre l'ajustement ou l'ajout de RM additionnelles si nécessaire.
 
 ## Acteurs
 - **Employé** : Gère les produits, clients, stock, factures
-- **Administrateur** : Meme droits que les employés. <br>
+- **Administrateur** : Mêmes droits que les employés. <br>
 A des droits en plus comme modifier des profils des autres admins et employés.<br>
 Voient la partie “users”
 
-## Parcours typique par role
+## Parcours typique par rôle
 ### Employé
 S'inscrit sur la plateforme
 Se connecte
-Creer, modifie, supprime des clients
-Creer, modifie, supprime des factures
-Générer la facture en PDF ou envoyer la facture par email
+Crée, modifie, supprime des clients
+Crée, modifie, supprime des factures
+Génère la facture en PDF ou envoie la facture par email
 Modifie son profil pour changer son mot de passe ou sa photo
-### Administateur
+### Administrateur
 Se connecte
-Cree, modifie ou supprime des objets
-Creer, modifie, supprime des clients
-Creer, modifie, supprime des factures
-Générer la facture en PDF ou envoyer la facture par email
-Gère les autres users (role, changement d'informations)
+Crée, modifie ou supprime des objets
+Crée, modifie, supprime des clients
+Crée, modifie, supprime des factures
+Génère la facture en PDF ou envoie la facture par email
+Gère les autres utilisateurs (rôle, changement d'informations)
 
 ## Exigences fonctionnelles
 
@@ -104,25 +106,25 @@ La catégorie "PDF" en scope bonus ne sera exécutée que si les conditions pour
 | PRO02 | Gestion des stocks des produits (stock mis à jour à l'achat, jamais négatif) |
 | PAR01 | Parcours complet d'un administrateur |
 
-## Regles metier : RM
+## Règles métier : RM
 | ID | Nom de la règle métier | Descr |
 |---|---|---|
 | RM01 | Email valide | Format email et confirmation que l'email peut recevoir des emails |
 | RM02 | Format de numéro de téléphone valide | Numéro de téléphone format valide |
 | RM03 | TVA valeur limite et légale | TVA valeur limite et légale |
-| RM04 | Stocks disponibles avant commande | Produits avec stock de disponibilité, race condition / epuisement |
+| RM04 | Stocks disponibles avant commande | Produits avec stock de disponibilité, race condition / épuisement |
 | RM05 | Idempotence des factures | Idempotence, une facture doit être unique, traçable et reproductible |
-| RM06 | Email unique | L'email doit etre unique en base de données |
+| RM06 | Email unique | L'email doit être unique en base de données |
 | RM07 | Unicité des ID Utilisateurs/Clients | Un identifiant utilisateur/client est unique |
-| RM08 | Facture imuable | Facture émise figée : modification de l'article ou du client sans effet sur elle |
+| RM08 | Facture immuable | Facture émise figée : modification de l'article ou du client sans effet sur elle |
 | RM09 | Calcul de la TVA apppliquée | Cohérence des montants : total lignes + groupes = sous-total, sous-total + TVA = total |
 | RM10 | Erreur d'arrondi | Erreur d'arrondi entre arrondi bancaire et mathématique |
 | RM11 | Quantités en nombres non négatifs et prix en nombre positif | Facture avec quantité ≤ 0 ou prix négatif  |
 | RM12 | Intégrité des références | Suppression d’un client ou d’un item référencé par une facture |
 | RM13 | Cohérence devise / TVA | Les montants sont exprimés en euros, cohérence devise / TVA |
 | RM14 | Validation des inscrits | L'inscription s'effectue par un simple lien, il faut une validation d'un admin avant de laisser un utilisateur modifier des données sur le site / un statut intermédiaire bloqué |
-| LEG01 | Directive TVA 2006/112/C | UE, respect des regles d'une facture B2C |
-| LEG02 | norme EN 16931 | UE, respect des regles d'une facture B2B |
+| LEG01 | Directive TVA 2006/112/CE | UE, respect des règles d'une facture B2C |
+| LEG02 | norme EN 16931 | UE, respect des règles d'une facture B2B |
 
 <!-- | LEG03 | ? | US ? |
 | LEG04 | ? | regles sur le passage d'un produit entre UE et exterieur | -->
@@ -146,8 +148,8 @@ La catégorie "PDF" en scope bonus ne sera exécutée que si les conditions pour
 <!-- Relire dans 1 sem 15-10-26 voir si c'est du francais correct et compréhensible ;d -->
 Le JIRA sera structuré sur base des "slices" étant donné que l'application et son menu a une forte découpe par tranche (fort ressemblantes à une logique de VSD).
 Cela me permettra d'orienter les zones de l'application complètes en incluant aussi bien le frontend, backend, base de données et leur communication en API.
-Cela permet de se focaliser sur une tranche plus cadré et "spécialisée."
-Cette découpe rend le planning et la gestion de projet, plus instables, faciles à gérer, modifier, réorganiser, couper dans le pire des cas, si l'échéance approche, avec des morceaux plus digestes sur lesquels travailler.
+Cela permet de se focaliser sur une tranche plus cadrée et "spécialisée."
+Cette découpe rend le planning et la gestion de projet faciles à gérer, modifier, réorganiser, couper dans le pire des cas, si l'échéance approche, avec des morceaux plus digestes sur lesquels travailler.
 
 Le SquashTM et ses règles plus stables concernent l'orientation de la stratégie de test, les exigences fixes, les RM etc.
-Ce tableau de bord utilisera des catégories permettant de regrouper les exigences mais ne seront pas forcément liée a l'app qui pourrait bouger suite a des correctifs éventuels ou à l'ordre des sprints dans le JIRA.
+Ce tableau de bord utilisera des catégories permettant de regrouper les exigences mais ne seront pas forcément liées à l'application qui pourrait bouger suite à des correctifs éventuels ou à l'ordre des sprints dans le JIRA.
