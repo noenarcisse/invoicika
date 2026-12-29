@@ -3,19 +3,19 @@
 ## Création de tests
 | outil | utilisation
 |---|---|
-| xUnit | tests composants, tests integration db 
-| Shouldly | assertion, tests composants et integration
-| NSubstitute | mocks
-| Testcontainers & Docker | tests d'integration de db
-| Npgsql/EF Core | tests d'integration de db
-| NBomber | test de charge API
-| Bruno | tests API
-| Playwright | tests E2E, tests de composants Frontend
+| xUnit | tests composants, tests d'intégration DB |
+| Shouldly | assertion, tests composants et intégration |
+| NSubstitute | mocks |
+| Testcontainers & Docker | tests d'intégration de DB |
+| Npgsql/EF Core | tests d'intégration de DB |
+| NBomber | test de charge API |
+| Bruno | tests API |
+| Playwright | tests E2E, tests de composants Frontend |
 
 ## Exploration
 | outil | utilisation
 |---|---|
-| PostgreSQL & pgAdmin | exploration db
+| PostgreSQL & pgAdmin | exploration DB |
 | DevTools | exploration API 
 | SonarQube & Sonar scanners | analyse statique 
 
@@ -32,7 +32,7 @@
 | GitHub Actions | CI/CD
 
 
-## Dépendences
+## Dépendances
 | package |
 |---|
 | Microsoft.NET.Test.Sdk |
@@ -41,7 +41,7 @@
 | xUnit3 |
 | Shouldly |
 | NSubstitute |
-| pqgithub.com/lib/pq |
+| github.com/lib/pq |
 | github.com/google/uuid |
 <!-- | coverlet | -->
 <!-- | PDFPig? | -->

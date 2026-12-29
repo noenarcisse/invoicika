@@ -1,5 +1,5 @@
 # **Invoicika**
-Invoicika est une application de facturation qui permet à une entreprise de gérer des clients et des produits avec leur stocks pour générer et émettre des factures par email.
+Invoicika est une application de facturation qui permet à une entreprise de gérer des clients et des produits avec leur stock pour générer et émettre des factures par email.
 
 Documentation de l’app par le développeur :<br>
 https://github.com/noenarcisse/invoicika/blob/main/README_init.md
@@ -9,11 +9,11 @@ https://github.com/noenarcisse/invoicika/blob/main/README_init.md
 - Envoi par email
 - Génération de PDF
 - Gestion des clients
-- Authentification et authorization
+- Authentification et autorisation
 - Gestion de produits
 - Inscription, connexion et profils
 - Images de profils
-- Preparation et calculs de TVA automatiques
+- Préparation et calculs de TVA automatiques
 
 # Specs de l'application
 Architecture frontend, backend et base de données détachés, le tout est containerisé en une composition avec Docker.
@@ -36,4 +36,4 @@ Authentification avec jeton JWT.
 | backend | EF Core |
 | backend | QuestPDF |
 | backend | MailKit |
-| db | PostGreSQL |
+| db | PostgreSQL |
