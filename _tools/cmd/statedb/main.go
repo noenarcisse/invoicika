@@ -31,10 +31,18 @@ func main() {
 		panic(err)
 	}
 	console.Printcln(console.BLUE, dbStateMsg, state)
+
+	err = testcli.TruncDB(dblogs)
+	if err != nil {
+		console.Printcln(console.RED, "TRUNC ERR:"+err.Error())
+		os.Exit(1)
+	}
+
 	switch state {
 
 	// DB vide sauf les users de base
 	case 0:
+
 		err := testcli.ResetDB(dblogs)
 		if err != nil {
 			console.Printcln(console.RED, err.Error())
@@ -46,6 +54,7 @@ func main() {
 		database.NewDB(conn).Trunc("Customers")
 		database.NewDB(conn).Trunc("Items")
 		database.NewDB(conn).Trunc("Invoices")
+		database.NewDB(conn).Trunc("VATs")
 
 		database.NewDB(conn).Trunc("Users")
 

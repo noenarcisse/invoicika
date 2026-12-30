@@ -73,7 +73,7 @@ func Remove() error {
 
 // Reset the database to its original state. Dataset comes from the early fork, from the inital dev of the app.
 func ResetDB(dblogs *yamlparser.PsqlLogs) error {
-	return ApplyBackupFile2(dblogs, "Backup_invoicika_001.sql")
+	return ApplyBackupFile2(dblogs, "Backup_invoicika_004.sql")
 }
 
 // Wipe the data from the database.
