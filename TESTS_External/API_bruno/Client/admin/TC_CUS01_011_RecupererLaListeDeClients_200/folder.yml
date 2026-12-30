@@ -2,6 +2,18 @@ info:
   name: TC_CUS01_011_RecupererLaListeDeClients_200
   type: folder
   seq: 9
+  tags:
+    - fixme
 
 request:
   auth: inherit
+  scripts:
+    - type: before-request
+      code: bru.runner.skipRequest()
+
+docs:
+  content: |-
+    Le test est dependant d'un commande externe (cli -r) pour réussir.
+
+    Désactivé et passé en manuel
+  type: text/markdown
