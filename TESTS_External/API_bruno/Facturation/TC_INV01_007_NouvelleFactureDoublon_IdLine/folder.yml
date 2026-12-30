@@ -1,5 +1,5 @@
 info:
-  name: TC_INV01_001_NouvelleFactureDoublon_IdLine
+  name: TC_INV01_007_NouvelleFactureDoublon_IdLine
   type: folder
   seq: 10
   tags:

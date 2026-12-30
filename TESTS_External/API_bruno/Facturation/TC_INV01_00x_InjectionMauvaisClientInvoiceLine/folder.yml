@@ -1,5 +1,5 @@
 info:
-  name: TC_INV01_001_InjectionMauvaisClientInvoiceLine
+  name: TC_INV01_00x_InjectionMauvaisClientInvoiceLine
   type: folder
   seq: 7
   tags:
